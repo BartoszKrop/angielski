@@ -4,7 +4,7 @@ apartment|mieszkanie|I live in an [apartment].|Mieszkam w mieszkaniu.|apartment
 room|pokój|My [room] is bright.|Mój pokój jest jasny.|rum
 kitchen|kuchnia|I cook in the [kitchen].|Gotuję w kuchni.|kyczyn
 bedroom|sypialnia|The [bedroom] is upstairs.|Sypialnia jest na piętrze.|bedrum
-bathroom|łazienka|The [bathroom] is clean.|Łazienka jest czysta.|bethrum
+bathroom|łazienka|The [bathroom] is clean.|Łazienka jest czysta.|bathrum
 living room|salon|We watch TV in the [living room].|Oglądamy telewizję w salonie.|lywyn rum
 garden|ogród|I love my [garden].|Kocham mój ogród.|gardn
 door|drzwi|Please close the [door].|Proszę zamknąć drzwi.|dor
@@ -20,7 +20,7 @@ lamp|lampa|Turn on the [lamp].|Włącz lampę.|lemp
 book|książka|I read a [book] every week.|Czytam książkę co tydzień.|buk
 picture|obraz, zdjęcie|A [picture] hangs on the wall.|Obraz wisi na ścianie.|pykczer
 bag|torba|My [bag] is heavy.|Moja torba jest ciężka.|beg
-glasses|okulary, szklanki|I need my [glasses].|Potrzebuję moich okularów.|glesys
+glasses|okulary, szklanki|I need my [glasses].|Potrzebuję moich okularów.|glasys
 cup|filiżanka|A [cup] of tea, please.|Filiżankę herbaty, proszę.|kap
 plate|talerz|The [plate] is clean.|Talerz jest czysty.|plejt
 knife~knives|nóż|Be careful with the [knife].|Uważaj z nożem.|najf
@@ -67,8 +67,8 @@ soup|zupa|The [soup] is hot.|Zupa jest gorąca.|sup
 salad|sałatka|A green [salad], please.|Zieloną sałatkę, proszę.|selad
 vegetable|warzywo|Eat your [vegetables].|Jedz swoje warzywa.|wedżtabl
 fruit|owoc, owoce|I eat [fruit] every day.|Jem owoce codziennie.|frut
-apple|jabłko|An [apple] a day.|Jedno jabłko dziennie.|epl
-banana|banan|The [banana] is yellow.|Banan jest żółty.|benena
+apple|jabłko|An [apple] a day.|Jedno jabłko dziennie.|apl
+banana|banan|The [banana] is yellow.|Banan jest żółty.|banana
 tomato~tomatoes|pomidor|A fresh [tomato].|Świeży pomidor.|tomejtou
 onion|cebula|I cut the [onion].|Kroję cebulę.|anjon
 cake|ciasto, tort|A piece of [cake], please.|Kawałek ciasta, proszę.|kejk
@@ -92,7 +92,7 @@ tomorrow|jutro|See you [tomorrow].|Do zobaczenia jutro.|tumoroł
 yesterday|wczoraj|I was sick [yesterday].|Wczoraj byłam chora.|jesterdej
 now|teraz|I am busy [now].|Jestem teraz zajęta.|nau
 morning|rano, poranek|Good [morning]!|Dzień dobry!|mornyn
-afternoon|popołudnie|See you in the [afternoon].|Do zobaczenia po południu.|efternun
+afternoon|popołudnie|See you in the [afternoon].|Do zobaczenia po południu.|afternun
 evening|wieczór|We walk in the [evening].|Wieczorem spacerujemy.|iwnyn
 night|noc|The [night] is quiet.|Noc jest cicha.|najt
 day|dzień|Have a nice [day].|Miłego dnia.|dej
@@ -140,8 +140,8 @@ hear~heard, heard|słyszeć|I can [hear] you.|Słyszę cię.|hir
 speak~spoke, spoken|mówić|I [speak] a little English.|Mówię trochę po angielsku.|spik
 say~said, said|powiedzieć|What did you [say]?|Co powiedziałeś?|sej
 tell~told, told|powiedzieć komuś|[Tell] me, please.|Powiedz mi, proszę.|tel
-ask|pytać, prosić|I [ask] a question.|Zadaję pytanie.|esk
-answer|odpowiadać, odpowiedź|Please [answer] me.|Proszę mi odpowiedzieć.|enser
+ask|pytać, prosić|I [ask] a question.|Zadaję pytanie.|ask
+answer|odpowiadać, odpowiedź|Please [answer] me.|Proszę mi odpowiedzieć.|anser
 know~knew, known|znać, wiedzieć|I [know] him well.|Dobrze go znam.|nou
 think~thought, thought|myśleć|I [think] it is good.|Myślę, że to dobre.|thynk
 understand~understood, understood|rozumieć|I [understand] you.|Rozumiem cię.|anderstend
@@ -196,7 +196,7 @@ easy|łatwy|English is [easy] for me.|Angielski jest dla mnie łatwy.|izy
 difficult|trudny|This word is [difficult].|To słowo jest trudne.|dyfykalt
 cheap|tani|The bread is [cheap].|Chleb jest tani.|czip
 expensive|drogi|This coat is [expensive].|Ten płaszcz jest drogi.|ykspensyw
-fast|szybki|The train is [fast].|Pociąg jest szybki.|fest
+fast|szybki|The train is [fast].|Pociąg jest szybki.|fast
 slow|wolny|The bus is [slow].|Autobus jest wolny.|słou
 dirty|brudny|The car is [dirty].|Samochód jest brudny.|derty
 full|pełny|The bag is [full].|Torba jest pełna.|ful
@@ -228,7 +228,7 @@ station|stacja, dworzec|The [station] is near.|Dworzec jest blisko.|stejszn
 airport|lotnisko|The [airport] is big.|Lotnisko jest duże.|erport
 bus|autobus|I take the [bus].|Jadę autobusem.|bas
 train|pociąg|The [train] is late.|Pociąg się spóźnia.|trejn
-taxi|taksówka|I need a [taxi].|Potrzebuję taksówki.|teksy
+taxi|taksówka|I need a [taxi].|Potrzebuję taksówki.|taksy
 bicycle|rower|I ride a [bicycle].|Jeżdżę na rowerze.|bajsykl
 ticket|bilet|One [ticket], please.|Jeden bilet, proszę.|tykyt
 road|droga|The [road] is long.|Droga jest długa.|roud
@@ -274,7 +274,7 @@ this|ten, to|[This] is my husband.|To jest mój mąż.|dhys
 that|tamten, tamto|[That] is my house.|To jest mój dom.|dhet
 some|trochę, kilka|I need [some] bread.|Potrzebuję trochę chleba.|sam
 a lot of|dużo|We have [a lot of] time.|Mamy dużo czasu.|a lot ow
-a little|trochę, mało|I speak [a little] English.|Mówię trochę po angielsku.|e lydl
+a little|trochę, mało|I speak [a little] English.|Mówię trochę po angielsku.|a lytl
 all|wszystko, wszyscy|[All] is fine.|Wszystko jest dobrze.|ol
 very much|bardzo|Thank you [very much].|Dziękuję bardzo.|wery macz
 really|naprawdę|It is [really] good.|To jest naprawdę dobre.|ryly

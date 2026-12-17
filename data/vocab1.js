@@ -61,7 +61,7 @@ Tuesday|wtorek|See you on [Tuesday].|Do zobaczenia we wtorek.|tuzdej
 Wednesday|środa|[Wednesday] is market day.|Środa to dzień targowy.|łenzdej
 Thursday|czwartek|The doctor is open on [Thursday].|Lekarz przyjmuje w czwartek.|thersdej
 Friday|piątek|Fish on [Friday].|Ryba w piątek.|frajdej
-Saturday|sobota|We rest on [Saturday].|W sobotę odpoczywamy.|saterdej
+Saturday|sobota|We rest on [Saturday].|W sobotę odpoczywamy.|saturdej
 Sunday|niedziela|We visit family on [Sunday].|W niedzielę odwiedzamy rodzinę.|sandej
 January|styczeń|It is cold in [January].|W styczniu jest zimno.|dżenjuery
 February|luty|[February] is short.|Luty jest krótki.|februery

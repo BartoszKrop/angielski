@@ -13,7 +13,7 @@ window.SOUNDS=[
 ['Krótkie i długie i','ship (krótkie "y") a sheep (długie "i"). Różnica zmienia znaczenie słowa.',['ship|szyp','sheep|szip','live|lyw','leave|liw']],
 ['Końcówka -ed','Czytamy jako t, d albo id: walked (łokt), played (plejd), wanted (łontyd).',['walked|łokt','played|plejd','wanted|łontyd','visited|wyzytyd']],
 ['Niemy znak','Niektóre litery się nie czyta: know (nou), write (rajt), walk (łok), Wednesday (łenzdej).',['know|nou','write|rajt','walk|łok','island|ajlend']],
-['Akcent w słowie','Zwykle jedna sylaba jest mocniejsza. Po polsku akcent jest na przedostatniej, po angielsku bywa inaczej: hotel (hou-TEL), doctor (DOK-ter), banana (be-NA-na).',['hotel|houtel','doctor|dokter','banana|benena','Wednesday|łenzdej']]
+['Akcent w słowie','Zwykle jedna sylaba jest mocniejsza. Po polsku akcent jest na przedostatniej, po angielsku bywa inaczej: hotel (hou-TEL), doctor (DOK-ter), banana (ba-NA-na).',['hotel|houtel','doctor|dokter','banana|banana','Wednesday|łenzdej']]
 ];
 window.MINIMAL=[['ship','szyp','sheep','szip'],['full','ful','fool','ful (dłuższe u)'],['bad','bed (szerokie e)','bed','bed'],['cat','ket','cut','kat'],['think','thynk','sink','synk'],['three','thri','tree','tri'],['west','łest','vest','west'],['wine','łajn','vine','wajn'],['hat','het','hot','hot'],['live','lyw','leave','liw'],['bit','byt','beat','bit']];
 // Jak syntezator ma "powiedzieć" nazwę litery (samo "A" czytałby jako "capital A")
