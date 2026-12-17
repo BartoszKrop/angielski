@@ -276,13 +276,14 @@ const vCzytanki=(id,sub)=>{
 };
 
 /* ================= WYMOWA ================= */
+const spellOut=w=>w.toLowerCase().split('').filter(c=>LETTERSAY[c]).map(c=>(c==='z'&&S.accent==='en-US')?'zee':LETTERSAY[c]).join(', ');
 const vWymowa=()=>{
   view.innerHTML=head('Wymowa','Przy każdym słówku w aplikacji jest zapis wymowy po polsku. Tutaj najważniejsze zasady.','wiecej')+`
-  <section class="card"><h2>Alfabet</h2><p class="muted">Dotknij litery, żeby usłyszeć. Pod literą jest jej nazwa po polsku.</p><div class="alpha">${ALPHABET.map(([l,n])=>`<button class="letter" data-say="${l}" data-slow="1"><b>${l}</b><span>${n}</span></button>`).join('')}</div>
+  <section class="card"><h2>Alfabet</h2><p class="muted">Dotknij litery, żeby usłyszeć. Pod literą jest jej nazwa po polsku.</p><div class="alpha">${ALPHABET.map(([l,n])=>`<button class="letter" data-spell="${l}"><b>${l}</b><span>${n}</span></button>`).join('')}</div>
   <p class="muted">Literowanie przez telefon: wpisz słowo i posłuchaj.</p><div class="row"><input id="sp" placeholder="np. Kowalska" autocapitalize="none"><button class="btn primary" id="spb">Przeliteruj</button></div></section>
   ${SOUNDS.map(s=>`<section class="card"><h2>${esc(s[0])}</h2><p>${esc(s[1])}</p><div class="row">${s[2].map(x=>{const [w,p]=x.split('|');return `<button class="btn" data-say="${esc(w)}">${esc(w)} <span class="pr">${esc(p)}</span></button>`;}).join('')}</div></section>`).join('')}
   <section class="card"><h2>Podobne słowa, inne znaczenie</h2><p class="muted">Dotknij, żeby posłuchać różnicy.</p>${MINIMAL.map(m=>`<div class="row pair"><button class="btn" data-say="${m[0]}">${m[0]} <span class="pr">${esc(m[1])}</span></button><span>≠</span><button class="btn" data-say="${m[2]}">${m[2]} <span class="pr">${esc(m[3])}</span></button></div>`).join('')}</section>`;
-  $('#spb').onclick=()=>{const w=$('#sp').value.trim();if(w)speak(w.toUpperCase().split('').join(', '),true);};
+  $('#spb').onclick=()=>{const w=$('#sp').value.trim();if(w)speak(spellOut(w),true);};
 };
 const vIdiomy=()=>{
   const tags=[...new Set(IDIOMS.map(x=>x.tag))];
@@ -332,6 +333,7 @@ function route(){
 window.addEventListener('hashchange',route);
 if(ME){route();if(!location.hash)location.hash='#/start';}
 document.addEventListener('click',e=>{
+  const sp=e.target.closest('[data-spell]');if(sp){speak(spellOut(sp.dataset.spell),true);return;}
   const s=e.target.closest('[data-say]');if(s){speak(s.dataset.say,!!s.dataset.slow);return;}
   const st=e.target.closest('[data-star]');if(st){const id=st.dataset.star;S.stars[id]=!S.stars[id]||undefined;if(!S.stars[id])delete S.stars[id];st.classList.toggle('on',!!S.stars[id]);save();return;}
   const w=e.target.closest('.w');

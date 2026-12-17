@@ -61,7 +61,9 @@ if('speechSynthesis' in window){const lv=()=>voices=speechSynthesis.getVoices();
 function speak(text,slow){
   if(!('speechSynthesis' in window))return toast('Ta przeglądarka nie czyta na głos.');
   speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(String(text).replace(/[\[\]]/g,''));
+  let t=String(text).replace(/[\[\]]/g,'');
+  if(/^[A-Za-z]$/.test(t)&&window.LETTERSAY)t=t.toLowerCase()==='a'?'uh':LETTERSAY[t.toLowerCase()];
+  const u=new SpeechSynthesisUtterance(t);
   u.lang=S.accent;u.rate=slow?0.6:S.rate;
   const re=new RegExp('^'+S.accent.replace('-','[-_]'));
   const v=voices.find(v=>re.test(v.lang)&&/Google|Natural|Daniel|Samantha|Serena|Libby/.test(v.name))||voices.find(v=>re.test(v.lang))||voices.find(v=>/^en/.test(v.lang));

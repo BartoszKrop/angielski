@@ -16,3 +16,5 @@ window.SOUNDS=[
 ['Akcent w słowie','Zwykle jeden sylaba jest mocniejsza. Po polsku akcent jest na przedostatniej, po angielsku bywa inaczej: hotel (hou-TEL), doctor (DOK-ter), banana (be-NA-na).',['hotel|houtel','doctor|dokter','banana|benana','Wednesday|łenzdej']]
 ];
 window.MINIMAL=[['ship','szyp','sheep','szip'],['full','ful','fool','ful (dłuższe u)'],['bad','bed (szerokie e)','bed','bed'],['cat','ket','cut','kat'],['think','thynk','sink','synk'],['three','thri','tree','tri'],['west','łest','vest','west'],['wine','łajn','vine','wajn'],['hat','het','hot','hot'],['live','lyw','leave','liw'],['bit','byt','beat','bit']];
+// Jak syntezator ma "powiedzieć" nazwę litery (samo "A" czytałby jako "capital A")
+window.LETTERSAY={a:'ay',b:'bee',c:'sea',d:'dee',e:'ee',f:'eff',g:'gee',h:'aitch',i:'eye',j:'jay',k:'kay',l:'el',m:'em',n:'en',o:'oh',p:'pea',q:'cue',r:'are',s:'ess',t:'tea',u:'you',v:'vee',w:'double you',x:'ex',y:'why',z:'zed'};
