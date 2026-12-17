@@ -26,10 +26,10 @@ plate|talerz|The [plate] is clean.|Talerz jest czysty.|plejt
 knife~knives|nóż|Be careful with the [knife].|Uważaj z nożem.|najf
 fork|widelec|I need a [fork].|Potrzebuję widelca.|fork
 spoon|łyżka|Take a [spoon].|Weź łyżkę.|spun
-bottle|butelka|A [bottle] of water.|Butelka wody.|badl
+bottle|butelka|A [bottle] of water.|Butelka wody.|botl
 washing machine|pralka|The [washing machine] is broken.|Pralka jest zepsuta.|łoszyn maszin
 fridge|lodówka|The milk is in the [fridge].|Mleko jest w lodówce.|frydż
-clock|zegar|The [clock] is slow.|Zegar się spóźnia.|klak
+clock|zegar|The [clock] is slow.|Zegar się spóźnia.|klok
 towel|ręcznik|Here is a clean [towel].|Oto czysty ręcznik.|tałel
 soap|mydło|I need [soap].|Potrzebuję mydła.|soup
 shower|prysznic|I take a [shower] every morning.|Co rano biorę prysznic.|szaur
@@ -88,7 +88,7 @@ wine|wino|A glass of red [wine].|Kieliszek czerwonego wina.|łajn
 addDeck('czas','Czas i pogoda','A1',`
 time|czas, godzina|What [time] is it?|Która jest godzina?|tajm
 today|dziś|I am free [today].|Dziś jestem wolna.|tudej
-tomorrow|jutro|See you [tomorrow].|Do zobaczenia jutro.|tumarou
+tomorrow|jutro|See you [tomorrow].|Do zobaczenia jutro.|tumoroł
 yesterday|wczoraj|I was sick [yesterday].|Wczoraj byłam chora.|jesterdej
 now|teraz|I am busy [now].|Jestem teraz zajęta.|nau
 morning|rano, poranek|Good [morning]!|Dzień dobry!|mornyn
@@ -114,7 +114,7 @@ rain|deszcz|I like the [rain].|Lubię deszcz.|rejn
 snow|śnieg|There is [snow] in the mountains.|W górach jest śnieg.|snou
 wind|wiatr|The [wind] is strong.|Wiatr jest silny.|łynd
 cloud|chmura|There is a big [cloud].|Jest wielka chmura.|klaud
-hot|gorący, upalny|It is [hot] today.|Dziś jest gorąco.|hat
+hot|gorący, upalny|It is [hot] today.|Dziś jest gorąco.|hot
 cold|zimny|The water is [cold].|Woda jest zimna.|kould
 warm|ciepły|The room is [warm].|W pokoju jest ciepło.|łorm
 spring|wiosna|[Spring] is my favorite.|Wiosna jest moją ulubioną porą.|spryn
@@ -129,7 +129,7 @@ have~has, had, had|mieć|I [have] two sons.|Mam dwóch synów.|hew
 do~does, did, done|robić|What do you [do]?|Czym się zajmujesz?|du
 go~went, gone|iść, jechać|I [go] to the store.|Idę do sklepu.|gou
 come~came, come|przychodzić|Please [come] in.|Proszę wejść.|kam
-want|chcieć|I [want] some tea.|Chcę trochę herbaty.|łant
+want|chcieć|I [want] some tea.|Chcę trochę herbaty.|łont
 like|lubić|I [like] flowers.|Lubię kwiaty.|lajk
 love|kochać|I [love] my family.|Kocham moją rodzinę.|law
 need|potrzebować|I [need] help.|Potrzebuję pomocy.|nid
@@ -159,7 +159,7 @@ pay~paid, paid|płacić|I [pay] with a card.|Płacę kartą.|pej
 open|otwierać, otwarty|[Open] the door, please.|Otwórz drzwi, proszę.|oupn
 close|zamykać|Please [close] the window.|Proszę zamknąć okno.|klouz
 wait|czekać|Please [wait] here.|Proszę tu poczekać.|łejt
-stop|zatrzymać (się)|[Stop] here, please.|Zatrzymaj się tutaj, proszę.|stap
+stop|zatrzymać (się)|[Stop] here, please.|Zatrzymaj się tutaj, proszę.|stop
 start|zaczynać|The movie will [start] soon.|Film wkrótce się zacznie.|start
 finish|kończyć|I [finish] work at five.|Kończę pracę o piątej.|fynysz
 live|mieszkać, żyć|Where do you [live]?|Gdzie mieszkasz?|lyw
@@ -220,7 +220,7 @@ market|targ, rynek|I buy fruit at the [market].|Owoce kupuję na targu.|markyt
 bank|bank|The [bank] is near.|Bank jest blisko.|bejnk
 post office|poczta|Where is the [post office]?|Gdzie jest poczta?|poust ofys
 pharmacy|apteka|The [pharmacy] is on the corner.|Apteka jest na rogu.|farmasy
-hospital|szpital|The [hospital] is far.|Szpital jest daleko.|haspytl
+hospital|szpital|The [hospital] is far.|Szpital jest daleko.|hospytl
 church|kościół|The [church] is old.|Kościół jest stary.|czercz
 school|szkoła|The [school] is big.|Szkoła jest duża.|skul
 park|park|We walk in the [park].|Spacerujemy w parku.|park
@@ -237,18 +237,18 @@ corner|róg|Turn left at the [corner].|Skręć w lewo na rogu.|korner
 map|mapa|I have a [map].|Mam mapę.|mep
 near|blisko|The store is [near].|Sklep jest blisko.|nir
 far|daleko|The station is [far].|Dworzec jest daleko.|far
-straight on|prosto|Go [straight on].|Idź prosto.|strejt an
+straight on|prosto|Go [straight on].|Idź prosto.|strejt on
 turn|skręcać|[Turn] left.|Skręć w lewo.|tern
 here|tutaj|I live [here].|Mieszkam tutaj.|hir
 there|tam|The bank is [there].|Bank jest tam.|dher
 next to|obok|The bank is [next to] the store.|Bank jest obok sklepu.|nekst tu
-opposite|naprzeciwko|The park is [opposite] the church.|Park jest naprzeciwko kościoła.|apozyt
+opposite|naprzeciwko|The park is [opposite] the church.|Park jest naprzeciwko kościoła.|opozyt
 behind|za|The garden is [behind] the house.|Ogród jest za domem.|byhajnd
 in front of|przed|The car is [in front of] the house.|Samochód stoi przed domem.|yn frant ew
 `);
 
 addDeck('pyt','Pytania i małe słówka','A1',`
-what|co, jaki|[What] is this?|Co to jest?|łat
+what|co, jaki|[What] is this?|Co to jest?|łot
 where|gdzie|[Where] is the restroom?|Gdzie jest toaleta?|łer
 when|kiedy|[When] do you work?|Kiedy pracujesz?|łen
 who|kto|[Who] is that?|Kto to jest?|hu
@@ -264,7 +264,7 @@ because|ponieważ|I stay home [because] I am sick.|Zostaję w domu, bo jestem ch
 with|z|Tea [with] milk.|Herbata z mlekiem.|łydh
 without|bez|Coffee [without] sugar.|Kawa bez cukru.|łydhaut
 in|w|I live [in] Poland.|Mieszkam w Polsce.|yn
-on|na|The book is [on] the table.|Książka leży na stole.|an
+on|na|The book is [on] the table.|Książka leży na stole.|on
 at|w, o, przy|I am [at] home.|Jestem w domu.|et
 to|do, żeby|I go [to] school.|Idę do szkoły.|tu
 for|dla, na|This is [for] you.|To jest dla ciebie.|for
@@ -273,7 +273,7 @@ under|pod|The cat is [under] the table.|Kot jest pod stołem.|ander
 this|ten, to|[This] is my husband.|To jest mój mąż.|dhys
 that|tamten, tamto|[That] is my house.|To jest mój dom.|dhet
 some|trochę, kilka|I need [some] bread.|Potrzebuję trochę chleba.|sam
-a lot of|dużo|We have [a lot of] time.|Mamy dużo czasu.|e lat ew
+a lot of|dużo|We have [a lot of] time.|Mamy dużo czasu.|a lot ow
 a little|trochę, mało|I speak [a little] English.|Mówię trochę po angielsku.|e lydl
 all|wszystko, wszyscy|[All] is fine.|Wszystko jest dobrze.|ol
 very much|bardzo|Thank you [very much].|Dziękuję bardzo.|wery macz

@@ -6,7 +6,7 @@ card|karta|Can I pay by [card]?|Mogę zapłacić kartą?|kard
 change|reszta, zmieniać|Keep the [change].|Proszę zatrzymać resztę.|czejndż
 receipt|paragon|Can I have a [receipt]?|Mogę dostać paragon?|rysyt
 size|rozmiar|What [size] are you?|Jaki nosisz rozmiar?|sajz
-try on|przymierzyć|Can I [try on] this dress?|Mogę przymierzyć tę sukienkę?|traj an
+try on|przymierzyć|Can I [try on] this dress?|Mogę przymierzyć tę sukienkę?|traj on
 fit|pasować|It does not [fit].|To nie pasuje.|fyt
 dress|sukienka|I like this [dress].|Podoba mi się ta sukienka.|dres
 coat|płaszcz, kurtka|I need a warm [coat].|Potrzebuję ciepłego płaszcza.|kout
@@ -16,18 +16,18 @@ pants|spodnie|These [pants] are long.|Te spodnie są długie.|pents
 hat|kapelusz, czapka|A [hat] for the sun.|Kapelusz od słońca.|het
 sale|wyprzedaż|There is a [sale] today.|Dziś jest wyprzedaż.|sejl
 discount|zniżka|Is there a [discount]?|Jest jakaś zniżka?|dyskaunt
-shopping|zakupy|I go [shopping] on Saturday.|W sobotę robię zakupy.|szapyn
+shopping|zakupy|I go [shopping] on Saturday.|W sobotę robię zakupy.|szopyn
 line|kolejka|There is a long [line].|Jest długa kolejka.|lajn
 supermarket|supermarket|I buy food at the [supermarket].|Jedzenie kupuję w supermarkecie.|supermarkyt
 kilo|kilogram|A [kilo] of apples, please.|Kilo jabłek, poproszę.|kilou
 euro|euro|It costs ten [euros].|To kosztuje dziesięć euro.|jurou
-dollar|dolar|It is two [dollars].|To dwa dolary.|daler
+dollar|dolar|It is two [dollars].|To dwa dolary.|doler
 enough|wystarczająco|That is [enough], thank you.|To wystarczy, dziękuję.|ynaf
 more|więcej|Can I have [more] tea?|Mogę prosić więcej herbaty?|mor
 `);
 
 addDeck('cialo','Ciało i zdrowie','A2',`
-body|ciało|My [body] is tired.|Moje ciało jest zmęczone.|bady
+body|ciało|My [body] is tired.|Moje ciało jest zmęczone.|body
 head|głowa|My [head] hurts.|Boli mnie głowa.|hed
 eye|oko|She has blue [eyes].|Ona ma niebieskie oczy.|aj
 ear|ucho|My [ear] hurts.|Boli mnie ucho.|ir
@@ -41,7 +41,7 @@ foot~feet|stopa|My [foot] is swollen.|Moja stopa jest spuchnięta.|fut
 back|plecy|My [back] hurts.|Bolą mnie plecy.|bek
 stomach|brzuch, żołądek|My [stomach] hurts.|Boli mnie brzuch.|stamak
 heart|serce|My [heart] is fine.|Moje serce jest w porządku.|hart
-doctor|lekarz|I must see a [doctor].|Muszę iść do lekarza.|dakter
+doctor|lekarz|I must see a [doctor].|Muszę iść do lekarza.|dokter
 nurse|pielęgniarka|The [nurse] is kind.|Pielęgniarka jest miła.|ners
 medicine|lekarstwo|Take this [medicine].|Weź to lekarstwo.|medsyn
 tablet|tabletka|One [tablet] a day.|Jedna tabletka dziennie.|teblet
@@ -62,7 +62,7 @@ rest|odpoczywać, odpoczynek|You need to [rest].|Musisz odpocząć.|rest
 `);
 
 addDeck('praca','Praca i szkoła','A2',`
-job|praca, zawód|I have a good [job].|Mam dobrą pracę.|dżab
+job|praca, zawód|I have a good [job].|Mam dobrą pracę.|dżob
 office|biuro|I work in an [office].|Pracuję w biurze.|ofys
 teacher|nauczyciel|My daughter is a [teacher].|Moja córka jest nauczycielką.|ticzer
 student|student, uczeń|My son is a [student].|Mój syn jest studentem.|studnt
@@ -71,10 +71,10 @@ class|klasa, zajęcia|I go to an English [class].|Chodzę na zajęcia z angielsk
 homework|praca domowa|I do my [homework].|Robię pracę domową.|houmłerk
 exam|egzamin|I have an [exam] tomorrow.|Jutro mam egzamin.|ygzem
 boss|szef|My [boss] is kind.|Mój szef jest miły.|bos
-colleague|kolega z pracy|My [colleague] helps me.|Moja koleżanka z pracy mi pomaga.|kalig
+colleague|kolega z pracy|My [colleague] helps me.|Moja koleżanka z pracy mi pomaga.|kolig
 meeting|spotkanie|I have a [meeting] today.|Mam dziś spotkanie.|mityn
 email|e-mail|I write an [email].|Piszę e-mail.|imejl
-computer|komputer|The [computer] is slow.|Komputer jest wolny.|kampjuter
+computer|komputer|The [computer] is slow.|Komputer jest wolny.|kompjuter
 paper|papier|I need [paper].|Potrzebuję papieru.|pejper
 pen|długopis|Do you have a [pen]?|Masz długopis?|pen
 retired|na emeryturze|I am [retired].|Jestem na emeryturze.|rytajerd
@@ -84,7 +84,7 @@ salesperson|sprzedawca|She is a [salesperson].|Ona jest sprzedawczynią.|sejlzpe
 salary|pensja|The [salary] is good.|Pensja jest dobra.|selary
 vacation|wakacje, urlop|I am on [vacation].|Jestem na urlopie.|wekejszn
 weekend|weekend|What do you do at the [weekend]?|Co robisz w weekend?|łikend
-hobby~hobbies|hobby|My [hobby] is gardening.|Moje hobby to ogrodnictwo.|haby
+hobby~hobbies|hobby|My [hobby] is gardening.|Moje hobby to ogrodnictwo.|hoby
 music|muzyka|I love [music].|Kocham muzykę.|mjuzyk
 movie|film|We watch a [movie].|Oglądamy film.|muwi
 sport|sport|I like [sport].|Lubię sport.|sport
@@ -149,9 +149,9 @@ look for|szukać|I [look for] my bag.|Szukam mojej torby.|luk for
 get up|wstawać|I [get up] at six.|Wstaję o szóstej.|get ap
 sit down|usiąść|Please [sit down].|Proszę usiąść.|syt daun
 come in|wejść|Please [come in].|Proszę wejść.|kam yn
-turn on|włączyć|[Turn on] the light.|Włącz światło.|tern an
+turn on|włączyć|[Turn on] the light.|Włącz światło.|tern on
 turn off|wyłączyć|[Turn off] the TV.|Wyłącz telewizor.|tern of
-put on|założyć|I [put on] my coat.|Zakładam płaszcz.|put an
+put on|założyć|I [put on] my coat.|Zakładam płaszcz.|put on
 take off|zdjąć, wystartować|I [take off] my shoes.|Zdejmuję buty.|tejk of
 pick up|odebrać, podnieść|I [pick up] the children.|Odbieram dzieci.|pyk ap
 give back|oddać|Please [give back] my book.|Proszę oddać moją książkę.|gyw bek
@@ -195,13 +195,13 @@ opinion|opinia|In my [opinion], it is good.|Moim zdaniem to dobre.|opynjen
 agree|zgadzać się|I [agree] with you.|Zgadzam się z tobą.|egri
 disagree|nie zgadzać się|I [disagree] with that.|Nie zgadzam się z tym.|dysegri
 believe|wierzyć, sądzić|I [believe] you.|Wierzę ci.|bylyw
-probably|prawdopodobnie|It will [probably] rain.|Prawdopodobnie będzie padać.|prababli
+probably|prawdopodobnie|It will [probably] rain.|Prawdopodobnie będzie padać.|probably
 perhaps|być może|[Perhaps] we can go.|Być może możemy pójść.|perheps
 certainly|na pewno|I will [certainly] come.|Na pewno przyjdę.|sertynly
 important|ważny|Family is [important].|Rodzina jest ważna.|ymportnt
-possible|możliwy|It is [possible].|To jest możliwe.|pasybl
-impossible|niemożliwy|It is [impossible].|To jest niemożliwe.|ympasybl
-problem|problem|I have a [problem].|Mam problem.|prablem
+possible|możliwy|It is [possible].|To jest możliwe.|posybl
+impossible|niemożliwy|It is [impossible].|To jest niemożliwe.|ympossybl
+problem|problem|I have a [problem].|Mam problem.|problem
 idea|pomysł|That is a good [idea].|To dobry pomysł.|ajdia
 plan|plan, planować|We have a [plan].|Mamy plan.|plen
 future|przyszłość|I think about the [future].|Myślę o przyszłości.|fjuczer
@@ -213,9 +213,9 @@ special|wyjątkowy|Today is a [special] day.|Dziś jest wyjątkowy dzień.|spesz
 interesting|interesujący|The book is [interesting].|Książka jest ciekawa.|yntrystyn
 boring|nudny|The movie was [boring].|Film był nudny.|boryn
 useful|przydatny|This app is [useful].|Ta aplikacja jest przydatna.|jusful
-popular|popularny|It is a [popular] place.|To popularne miejsce.|papjuler
+popular|popularny|It is a [popular] place.|To popularne miejsce.|popjuler
 traditional|tradycyjny|It is a [traditional] dish.|To tradycyjne danie.|tradyszenl
-modern|nowoczesny|The house is [modern].|Dom jest nowoczesny.|madern
+modern|nowoczesny|The house is [modern].|Dom jest nowoczesny.|modern
 language|język|I learn a new [language].|Uczę się nowego języka.|lenglydż
 culture|kultura|I like British [culture].|Lubię brytyjską kulturę.|kalczer
 history|historia|I love [history].|Uwielbiam historię.|hystry
@@ -248,7 +248,7 @@ app|aplikacja|I use this [app].|Używam tej aplikacji.|ep
 password|hasło|I forgot my [password].|Zapomniałam hasła.|peslerd
 video|film wideo|We watch a [video].|Oglądamy wideo.|wydiou
 video call|rozmowa wideo|We have a [video call].|Rozmawiamy przez wideo.|wydiou kol
-online|w internecie|I shop [online].|Kupuję w internecie.|anlajn
+online|w internecie|I shop [online].|Kupuję w internecie.|onlajn
 download|pobrać|I [download] the app.|Pobieram aplikację.|daunloud
 click|kliknąć|[Click] here.|Kliknij tutaj.|klyk
 wifi|wifi|Is there [wifi]?|Jest wifi?|łajfaj
@@ -269,7 +269,7 @@ finally|w końcu|[Finally] we arrived.|W końcu dotarliśmy.|fajnly
 actually|właściwie|[Actually], I am not hungry.|Właściwie nie jestem głodna.|ekczuly
 by the way|à propos|[By the way], where is Tom?|À propos, gdzie jest Tom?|baj dhe łej
 anyway|w każdym razie|[Anyway], thank you.|W każdym razie, dziękuję.|enyłej
-of course|oczywiście|[Of course] I can help.|Oczywiście, mogę pomóc.|ew kors
+of course|oczywiście|[Of course] I can help.|Oczywiście, mogę pomóc.|ow kors
 I mean|mam na myśli|[I mean], it is fine.|To znaczy, jest w porządku.|aj min
 you know|wiesz|It is, [you know], difficult.|To jest, wiesz, trudne.|ju nou
 well|no cóż, dobrze|[Well], let me think.|No cóż, niech pomyślę.|łel

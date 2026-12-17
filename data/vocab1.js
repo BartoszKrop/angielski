@@ -13,7 +13,7 @@ good night|dobranoc|[Good night], sleep well.|Dobranoc, śpij dobrze.|gud najt
 please|proszę|Water, [please].|Wodę, proszę.|pliz
 thank you|dziękuję|[Thank you] very much.|Dziękuję bardzo.|thenk ju
 thanks|dzięki|[Thanks] for your help.|Dzięki za pomoc.|thenks
-sorry|przepraszam, przykro mi|I am [sorry].|Przepraszam.|sary
+sorry|przepraszam, przykro mi|I am [sorry].|Przepraszam.|sory
 excuse me|przepraszam (zwrócenie uwagi)|[Excuse me], where is the restroom?|Przepraszam, gdzie jest toaleta?|ykskjuz mi
 yes|tak|[Yes], I can.|Tak, mogę.|jes
 no|nie|[No], thank you.|Nie, dziękuję.|nou
@@ -33,7 +33,7 @@ help|pomoc, pomagać|I need [help].|Potrzebuję pomocy.|help
 Mr|pan (przed nazwiskiem)|Good morning, [Mr] Brown.|Dzień dobry, panie Brown.|mister
 Mrs|pani (przed nazwiskiem)|This is [Mrs] Smith.|To jest pani Smith.|mysys
 restroom|toaleta|Where is the [restroom]?|Gdzie jest toaleta?|restrum
-water|woda|A glass of [water], please.|Szklanka wody, proszę.|łader
+water|woda|A glass of [water], please.|Szklanka wody, proszę.|łoter
 `);
 
 addDeck('liczby','Liczby, dni, miesiące, kolory','A0',`
@@ -61,7 +61,7 @@ Tuesday|wtorek|See you on [Tuesday].|Do zobaczenia we wtorek.|tuzdej
 Wednesday|środa|[Wednesday] is market day.|Środa to dzień targowy.|łenzdej
 Thursday|czwartek|The doctor is open on [Thursday].|Lekarz przyjmuje w czwartek.|thersdej
 Friday|piątek|Fish on [Friday].|Ryba w piątek.|frajdej
-Saturday|sobota|We rest on [Saturday].|W sobotę odpoczywamy.|seterdej
+Saturday|sobota|We rest on [Saturday].|W sobotę odpoczywamy.|saterdej
 Sunday|niedziela|We visit family on [Sunday].|W niedzielę odwiedzamy rodzinę.|sandej
 January|styczeń|It is cold in [January].|W styczniu jest zimno.|dżenjuery
 February|luty|[February] is short.|Luty jest krótki.|februery
@@ -72,7 +72,7 @@ June|czerwiec|We travel in [June].|W czerwcu jedziemy w podróż.|dżun
 July|lipiec|[July] is hot.|Lipiec jest upalny.|dżulaj
 August|sierpień|We go to the sea in [August].|W sierpniu jedziemy nad morze.|ogust
 September|wrzesień|School starts in [September].|Szkoła zaczyna się we wrześniu.|september
-October|październik|[October] is golden.|Październik jest złoty.|aktouber
+October|październik|[October] is golden.|Październik jest złoty.|oktouber
 November|listopad|[November] is gray.|Listopad jest szary.|nouwember
 December|grudzień|Christmas is in [December].|Boże Narodzenie jest w grudniu.|dysember
 red|czerwony|I like the [red] dress.|Lubię czerwoną sukienkę.|red
@@ -126,6 +126,6 @@ young|młody|My son is [young].|Mój syn jest młody.|jang
 Poland|Polska|I am from [Poland].|Jestem z Polski.|poulend
 Polish|polski, Polak, Polka|I speak [Polish].|Mówię po polsku.|poulysz
 English|angielski, Anglik|I learn [English].|Uczę się angielskiego.|ynglysz
-from|z, od|I am [from] Poland.|Jestem z Polski.|fram
+from|z, od|I am [from] Poland.|Jestem z Polski.|from
 country~countries|kraj|My [country] is beautiful.|Mój kraj jest piękny.|kantry
 `);
