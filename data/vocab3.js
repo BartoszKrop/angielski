@@ -216,7 +216,7 @@ useful|przydatny|This app is [useful].|Ta aplikacja jest przydatna.|jusful
 popular|popularny|It is a [popular] place.|To popularne miejsce.|popjuler
 traditional|tradycyjny|It is a [traditional] dish.|To tradycyjne danie.|tradyszenl
 modern|nowoczesny|The house is [modern].|Dom jest nowoczesny.|modern
-language|język|I learn a new [language].|Uczę się nowego języka.|langłydż
+language|język|I learn a new [language].|Uczę się nowego języka.|lengłydż
 culture|kultura|I like British [culture].|Lubię brytyjską kulturę.|kalczer
 history|historia|I love [history].|Uwielbiam historię.|hystry
 news|wiadomości|I watch the [news].|Oglądam wiadomości.|nuz
