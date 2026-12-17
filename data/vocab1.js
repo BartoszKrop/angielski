@@ -14,7 +14,7 @@ please|proszę|Water, [please].|Wodę, proszę.|pliz
 thank you|dziękuję|[Thank you] very much.|Dziękuję bardzo.|thenk ju
 thanks|dzięki|[Thanks] for your help.|Dzięki za pomoc.|thenks
 sorry|przepraszam, przykro mi|I am [sorry].|Przepraszam.|sory
-excuse me|przepraszam (zwrócenie uwagi)|[Excuse me], where is the toilet?|Przepraszam, gdzie jest toaleta?|ykskjuz mi
+excuse me|przepraszam (zwrócenie uwagi)|[Excuse me], where is the restroom?|Przepraszam, gdzie jest toaleta?|ykskjuz mi
 yes|tak|[Yes], I can.|Tak, mogę.|jes
 no|nie|[No], thank you.|Nie, dziękuję.|nou
 OK|dobrze, w porządku|It is [OK].|W porządku.|oukej
@@ -32,8 +32,8 @@ I don't know|nie wiem|[I don't know] this word.|Nie znam tego słowa.|aj dount n
 help|pomoc, pomagać|I need [help].|Potrzebuję pomocy.|help
 Mr|pan (przed nazwiskiem)|Good morning, [Mr] Brown.|Dzień dobry, panie Brown.|mister
 Mrs|pani (przed nazwiskiem)|This is [Mrs] Smith.|To jest pani Smith.|mysys
-toilet|toaleta|Where is the [toilet]?|Gdzie jest toaleta?|tojlet
-water|woda|A glass of [water], please.|Szklanka wody, proszę.|łoter
+restroom|toaleta|Where is the [restroom]?|Gdzie jest toaleta?|restrum
+water|woda|A glass of [water], please.|Szklanka wody, proszę.|łader
 `);
 
 addDeck('liczby','Liczby, dni, miesiące, kolory','A0',`
@@ -45,19 +45,19 @@ four|cztery|I have [four] grandchildren.|Mam czworo wnuków.|for
 five|pięć|It is [five] o'clock.|Jest piąta.|fajw
 six|sześć|I get up at [six].|Wstaję o szóstej.|syks
 seven|siedem|We eat at [seven].|Jemy o siódmej.|sewn
-eight|osiem|The shop opens at [eight].|Sklep otwiera się o ósmej.|ejt
+eight|osiem|The store opens at [eight].|Sklep otwiera się o ósmej.|ejt
 nine|dziewięć|I am [nine] days late.|Spóźniam się dziewięć dni.|najn
 ten|dziesięć|I have [ten] minutes.|Mam dziesięć minut.|ten
 eleven|jedenaście|He is [eleven] years old.|On ma jedenaście lat.|ilewn
 twelve|dwanaście|There are [twelve] eggs.|Jest dwanaście jajek.|tłelw
 fifteen|piętnaście|It costs [fifteen] euros.|To kosztuje piętnaście euro.|fyftin
-twenty|dwadzieścia|I have [twenty] pounds.|Mam dwadzieścia funtów.|tłenty
+twenty|dwadzieścia|I have [twenty] dollars.|Mam dwadzieścia dolarów.|tłenty
 thirty|trzydzieści|She is [thirty] years old.|Ona ma trzydzieści lat.|therty
 fifty|pięćdziesiąt|My mother is [fifty] now.|Moja mama ma teraz pięćdziesiąt lat.|fyfty
 hundred|sto|One [hundred] percent.|Sto procent.|handred
 thousand|tysiąc|It costs a [thousand] euros.|To kosztuje tysiąc euro.|thauzend
 Monday|poniedziałek|I work on [Monday].|W poniedziałek pracuję.|mandej
-Tuesday|wtorek|See you on [Tuesday].|Do zobaczenia we wtorek.|tjuzdej
+Tuesday|wtorek|See you on [Tuesday].|Do zobaczenia we wtorek.|tuzdej
 Wednesday|środa|[Wednesday] is market day.|Środa to dzień targowy.|łenzdej
 Thursday|czwartek|The doctor is open on [Thursday].|Lekarz przyjmuje w czwartek.|thersdej
 Friday|piątek|Fish on [Friday].|Ryba w piątek.|frajdej
@@ -72,7 +72,7 @@ June|czerwiec|We travel in [June].|W czerwcu jedziemy w podróż.|dżun
 July|lipiec|[July] is hot.|Lipiec jest upalny.|dżulaj
 August|sierpień|We go to the sea in [August].|W sierpniu jedziemy nad morze.|ogust
 September|wrzesień|School starts in [September].|Szkoła zaczyna się we wrześniu.|september
-October|październik|[October] is golden.|Październik jest złoty.|oktouber
+October|październik|[October] is golden.|Październik jest złoty.|aktouber
 November|listopad|[November] is grey.|Listopad jest szary.|nouwember
 December|grudzień|Christmas is in [December].|Boże Narodzenie jest w grudniu.|dysember
 red|czerwony|I like the [red] dress.|Lubię czerwoną sukienkę.|red
@@ -126,6 +126,6 @@ young|młody|My son is [young].|Mój syn jest młody.|jang
 Poland|Polska|I am from [Poland].|Jestem z Polski.|poulend
 Polish|polski, Polak, Polka|I speak [Polish].|Mówię po polsku.|poulysz
 English|angielski, Anglik|I learn [English].|Uczę się angielskiego.|ynglysz
-from|z, od|I am [from] Poland.|Jestem z Polski.|from
+from|z, od|I am [from] Poland.|Jestem z Polski.|fram
 country~countries|kraj|My [country] is beautiful.|Mój kraj jest piękny.|kantry
 `);

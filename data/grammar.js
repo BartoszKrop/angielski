@@ -34,7 +34,7 @@ quiz:[['___ a cat in the garden.','There is',['There is','There are','It is']],[
 {id:'would',title:'Grzecznie: can, could, would like',short:'prośby i zamówienia',
 body:`<p>Najprzydatniejsze zdania, gdy chcesz coś dostać lub o coś poprosić.</p>
 <div class="ex"><mark>I would like</mark> a tea, please. (chciałabym)</div>
-<div class="ex"><mark>Can I</mark> have the bill? <mark>Could you</mark> help me, please?</div>
+<div class="ex"><mark>Can I</mark> have the check? <mark>Could you</mark> help me, please?</div>
 <div class="ex"><mark>Could you</mark> speak more slowly?</div>
 <p>Samo "I want" brzmi ostro. "I would like" (skrót <i>I'd like</i>) jest zawsze grzeczne. Po can / could czasownik jest w podstawie: <i>Can I <b>sit</b> here?</i></p>`,
 quiz:[['Grzecznie w kawiarni: I ___ a coffee, please.','would like',['would like','want','am like']],['Could you ___ me?','help',['help','helps','helping']],['___ I have some water?','Can',['Can','Do','Am']],['Prośba o wolniejsze mówienie: Could you speak more ___?','slowly',['slowly','slow','slowing']]]},
@@ -50,7 +50,7 @@ quiz:[['I get up ___ six o\'clock.','at',['at','on','in']],['We visit them ___ S
 {id:'pres',title:'Present Simple: co robię zwykle',short:'I work, she works',
 body:`<p>Na rzeczy, które robisz regularnie. Czasownik w podstawie, ale przy he/she/it dochodzi <b>-s</b>.</p>
 <div class="ex">I <mark>work</mark> in a school. She <mark>works</mark> in a bank.</div>
-<div class="ex">He <mark>goes</mark> to the shop. (go → goes, watch → watches)</div>
+<div class="ex">He <mark>goes</mark> to the store. (go → goes, watch → watches)</div>
 <p>Przeczenie i pytanie z <b>do / does</b>: <i>I <b>don't</b> like coffee. <b>Does</b> he speak English?</i> Po does nie ma już -s!</p>
 <p>Słówka: always, usually, often, sometimes, never stoją przed czasownikiem: <i>I always drink tea.</i></p>`,
 quiz:[['My husband ___ dinner every day.','cooks',['cooks','cook','cooking']],['She ___ like coffee.','doesn\'t',['doesn\'t','don\'t','isn\'t']],['___ you work on Saturday?','Do',['Do','Does','Are']],['I ___ drink tea in the morning.','always',['always','am always','do always']]]},

@@ -40,17 +40,17 @@ Waiter|With milk or lemon?|Z mlekiem czy z cytryną?
 You|With lemon, please. And a piece of cake.|Z cytryną, poproszę. I kawałek ciasta.
 Waiter|Which cake? We have apple cake and cheesecake.|Które ciasto? Mamy szarlotkę i sernik.
 You|The apple cake, please.|Poproszę szarlotkę.
-Waiter|Here you are. That's six pounds fifty.|Proszę bardzo. To sześć funtów pięćdziesiąt.
+Waiter|Here you are. That's six dollars fifty.|Proszę bardzo. To sześć dolarów pięćdziesiąt.
 You|Can I pay by card?|Mogę zapłacić kartą?
 Waiter|Of course.|Oczywiście.
 `);
 
 addDlg('pogoda','Rozmowa o pogodzie','Na spacerze',`
-Neighbour|Lovely day, isn't it?|Piękny dzień, prawda?
+Neighbor|Nice day, isn't it?|Piękny dzień, prawda?
 You|Yes, it is. It's sunny and warm.|Tak. Jest słonecznie i ciepło.
-Neighbour|But it will rain tomorrow, I think.|Ale jutro chyba będzie padać.
+Neighbor|But it will rain tomorrow, I think.|Ale jutro chyba będzie padać.
 You|Oh no! I want to work in the garden.|O nie! Chcę pracować w ogrodzie.
-Neighbour|Then do it today!|To zrób to dziś!
+Neighbor|Then do it today!|To zrób to dziś!
 You|Good idea. See you later.|Dobry pomysł. Do zobaczenia.
 `);
 
@@ -73,7 +73,7 @@ Assistant|Of course. The changing room is over there.|Oczywiście. Przymierzalni
 You|It's a little big. Do you have a smaller size?|Jest trochę za duży. Macie mniejszy rozmiar?
 Assistant|Yes, here you are.|Tak, proszę.
 You|Perfect. How much is it?|Idealny. Ile kosztuje?
-Assistant|It's sixty pounds, but today there is a discount.|Sześćdziesiąt funtów, ale dziś jest zniżka.
+Assistant|It's sixty dollars, but today there is a discount.|Sześćdziesiąt dolarów, ale dziś jest zniżka.
 `);
 
 addDlg('lekarz','U lekarza','Przychodnia',`

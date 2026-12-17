@@ -25,7 +25,7 @@ O dziewiątej idzie na targ. Kupuje chleb, jabłka i ser.
 Po południu czyta książkę. Wieczorem ogląda telewizję z Markiem.`,
 q:[['O której Anna wstaje?','o siódmej',['o szóstej','o siódmej','o ósmej']],['Co Anna kupuje na targu?','chleb, jabłka i ser',['chleb, jabłka i ser','mleko i jajka','ryby i warzywa']],['Co robi wieczorem?','ogląda telewizję',['czyta książkę','ogląda telewizję','idzie na spacer']]]},
 {id:'r4',title:'W mieście',lvl:'A1',
-en:`Tom is in London. He wants to find the post office. He asks a woman, "Excuse me, where is the post office?"
+en:`Tom is in New York. He wants to find the post office. He asks a woman, "Excuse me, where is the post office?"
 "Go straight on," she says. "Then turn left at the bank. The post office is next to the church."
 "Is it far?" asks Tom. "No, it is five minutes on foot." Tom says, "Thank you very much!"`,
 pl:`Tom jest w Londynie. Chce znaleźć pocztę. Pyta kobietę: "Przepraszam, gdzie jest poczta?"
@@ -36,7 +36,7 @@ q:[['Czego szuka Tom?','poczty',['poczty','banku','kościoła']],['Gdzie skręci
 en:`Last summer Anna and Marek went to Scotland. They flew from Krakow to Edinburgh. The flight took three hours.
 They stayed in a small hotel near the castle. Every day they walked in the hills and took photos.
 The weather was not always good. It rained on Tuesday, so they visited a museum.
-Anna bought a warm scarf. "It was the best holiday of my life," she said.`,
+Anna bought a warm scarf. "It was the best vacation of my life," she said.`,
 pl:`Zeszłego lata Anna i Marek pojechali do Szkocji. Polecieli z Krakowa do Edynburga. Lot trwał trzy godziny.
 Zatrzymali się w małym hotelu blisko zamku. Codziennie chodzili po wzgórzach i robili zdjęcia.
 Pogoda nie zawsze była dobra. We wtorek padało, więc zwiedzili muzeum.
@@ -61,8 +61,8 @@ window.FACTS=[
 'Anglicy mówią "sorry" i "please" znacznie częściej niż Polacy. Przepraszają nawet wtedy, gdy to ktoś na nich wpadł.',
 'Angielskie "th" (think, this) nie istnieje po polsku. Język lekko wysuwa się między zęby. Na początek można je zastąpić "s" lub "z": nadal cię zrozumieją.',
 'W angielskim pisze się inaczej, niż się mówi. Wednesday czyta się "Łenzdej", a nie "Wednesday". Dlatego w aplikacji przy każdym słówku jest zapis wymowy po polsku.',
-'W Wielkiej Brytanii "Cheers!" znaczy nie tylko "na zdrowie", ale też zwykłe "dzięki".',
-'Rozmowa o pogodzie to w Anglii narodowy sport. Zagadnięcie "Lovely day, isn\'t it?" to miły początek rozmowy z każdym.',
+'W USA kelner często pyta: "Regular or decaf?" (zwykła czy bez kofeiny) i "Still or sparkling?" (woda bez gazu czy z gazem).',
+'Rozmowa o pogodzie to w USA i Wielkiej Brytanii zwykły początek rozmowy. "Nice day, isn\'t it?" to miłe zagajenie z każdym.',
 'Wiele słów znasz już po polsku: hotel, bank, internet, taxi, telefon, restaurant, doctor, problem, park. Wymowa jest trochę inna, ale sens ten sam.',
 'Angielskie "I" (ja) zawsze pisze się wielką literą, w środku zdania też.',
 'Rzeczowniki nie mają rodzajów. Nie ma "der, die, das". Dom, stół i kot to po prostu "the house, the table, the cat".',
@@ -70,5 +70,5 @@ window.FACTS=[
 'W Wielkiej Brytanii mieszkanie to "flat", a w USA "apartment". Winda to "lift" i "elevator". Brytyjczycy mówią "biscuit", Amerykanie "cookie".',
 'Przez telefon literuje się nazwisko po literze: K-O-W-A-L-S-K-A. Warto poznać nazwy liter, są w zakładce Wymowa.',
 'Pytanie na końcu zdania, np. "It is cold, isn\'t it?", to ulubiony sposób Anglików na rozpoczęcie rozmowy.',
-'Anglicy piją herbatę z mlekiem. Jeśli nie chcesz mleka, powiedz: "Black, please" albo "With lemon, please".'
+'W USA bardzo popularna jest kawa. Bez mleka powiedz: "Black, please", z mlekiem: "With cream, please".'
 ];

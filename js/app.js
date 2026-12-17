@@ -38,7 +38,6 @@ const vKoniec=()=>{SES=null;
 /* ================= START ================= */
 const vStart=()=>{
   const u=nextUnit(),due=dueWords().length,n=S.days[today()]||0,st=streak();
-  const fact=FACTS[Math.floor(Date.now()/DAY)%FACTS.length];
   view.innerHTML=`<section class="hero"><small>${new Date().toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'})}</small>
     <h1>Dzień dobry!</h1>
     <p>${u?`Dziś: jednostka ${u.n}, „${esc(u.title)}”.`:'Wszystkie jednostki za Tobą. Zostają powtórki.'}</p>
@@ -48,7 +47,6 @@ const vStart=()=>{
     <div class="card"><b>${st}</b><span>${st===1?'dzień nauki z rzędu':'dni nauki z rzędu'}</span></div>
     <div class="card"><b>${Object.keys(S.srs).length}</b><span>poznanych słówek</span></div>
     <a class="card" href="#/fiszki/due"><b>${due}</b><span>do powtórki</span></a></section>
-  <section class="card fact"><h2>Ciekawostka</h2><p>${esc(fact)}</p></section>
   <div class="grid"><a class="card tile" href="#/sciezka"><h3>Cała ścieżka</h3><p>19 jednostek od zera do B1</p></a><a class="card tile" href="#/wymowa"><h3>Wymowa</h3><p>alfabet, trudne dźwięki</p></a></div>
   ${storageOk?'':'<p class="note">Przeglądarka nie pozwala zapisać postępów.</p>'}`;
   $('#go').onclick=startLesson;

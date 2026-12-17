@@ -5,9 +5,9 @@ Not bad|Nieźle (odpowiedź)|How are you? Not bad, thanks.|codzienne
 Take care|Trzymaj się (na pożegnanie)|See you soon. Take care!|codzienne
 See you later|Do zobaczenia|OK, see you later!|codzienne
 No worries|Nie ma sprawy, spokojnie|Sorry I'm late. No worries.|codzienne
-Cheers|Dzięki / Na zdrowie (w UK)|Cheers for the tea!|codzienne
+What's up?|Co słychać?|Hey Tom, what's up?|codzienne
 Pardon?|Słucham? Jak?|Pardon? I didn't hear you.|uprzejme
-Fancy a cup of tea?|Masz ochotę na herbatę? (UK)|Fancy a cup of tea?|codzienne
+Want some coffee?|Masz ochotę na kawę?|Want some coffee? It's fresh.|codzienne
 It's a piece of cake|To bułka z masłem|The test was a piece of cake.|przysłowie
 Break a leg!|Powodzenia! (przed występem)|Good luck tonight. Break a leg!|przysłowie
 It's raining cats and dogs|Leje jak z cebra|Take an umbrella. It's raining cats and dogs.|przysłowie
@@ -21,8 +21,8 @@ Help yourself|Poczęstuj się|Help yourself to some cake.|uprzejme
 Would you mind…?|Czy mógłbyś…? (grzecznie)|Would you mind closing the window?|uprzejme
 I'm afraid not|Niestety nie|Is there a table? I'm afraid not.|uprzejme
 That's very kind of you|To bardzo miłe z twojej strony|A cup of tea? That's very kind of you.|uprzejme
-Lovely|Cudownie (Brytyjczycy mówią tak o wszystkim)|Tea at four? Lovely!|codzienne
-Mind the gap|Uwaga na lukę (peron w Londynie)|Mind the gap, please.|codzienne
+Awesome|Super, świetnie|Dinner at six? Awesome!|codzienne
+Watch your step|Uważaj na stopień|Watch your step, please.|codzienne
 You bet|Jasne, pewnie|Can you help? You bet.|codzienne
 I'm all ears|Słucham uważnie|Tell me. I'm all ears.|przysłowie
 Hang on a minute|Zaczekaj chwilę|Hang on a minute, I'll get my coat.|codzienne

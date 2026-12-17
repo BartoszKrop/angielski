@@ -34,7 +34,7 @@ Jestem głodna.|I am hungry.##I'm hungry.|
 addSet('a1','Codzienne sprawy (A1)',1,`
 Rano wstaję o szóstej.|In the morning I get up at six.##I get up at six in the morning.|get up
 Jem śniadanie o siódmej.|I have breakfast at seven.##I eat breakfast at seven.|have breakfast
-Idę do sklepu.|I go to the shop.##I am going to the shop.|go to
+Idę do sklepu.|I go to the store.##I am going to the store.|go to
 Potrzebuję chleba i mleka.|I need bread and milk.|need
 Mój mąż gotuje obiad.|My husband cooks dinner.|he/she + s
 Moja córka pracuje w szkole.|My daughter works in a school.##My daughter works at a school.|works
@@ -47,12 +47,12 @@ Czasami spaceruję w parku.|Sometimes I walk in the park.|
 Nigdy nie jem mięsa.|I never eat meat.|
 W niedzielę odwiedzamy rodzinę.|On Sunday we visit our family.##We visit our family on Sunday.|on Sunday
 Autobus jedzie o ósmej.|The bus leaves at eight.##The bus goes at eight.|at + godzina
-Mieszkam w mieszkaniu w centrum.|I live in a flat in the centre.##I live in an apartment in the centre.|in the centre
+Mieszkam w mieszkaniu w centrum.|I live in an apartment in the center.##I live in an apartment downtown.|in the centre
 Lubię czytać książki.|I like reading books.##I like to read books.|like + ing
 Moja siostra mieszka w Londynie.|My sister lives in London.|lives
 Nie pracuję w sobotę.|I don't work on Saturday.##I do not work on Saturday.|don't
 Mój syn nie mieszka w domu.|My son doesn't live at home.##My son does not live at home.|doesn't
-Czy masz dzieci?|Do you have children?##Have you got children?|Do you...?
+Czy masz dzieci?|Do you have children?|Do you...?
 Czy on mówi po angielsku?|Does he speak English?|Does he...?
 Gdzie mieszkasz?|Where do you live?|where do you
 O której jesz obiad?|What time do you have dinner?##When do you have dinner?|what time
@@ -63,7 +63,7 @@ addSet('a1b','Opisy, miasto, pytania (A1)',1,`
 Ten dom jest bardzo duży.|This house is very big.|very
 Ta herbata jest za gorąca.|This tea is too hot.|too
 Moja torba jest ciężka.|My bag is heavy.|
-Czy ten sklep jest otwarty?|Is this shop open?|Is ... ?
+Czy ten sklep jest otwarty?|Is this store open?|Is ... ?
 Bank jest obok poczty.|The bank is next to the post office.|next to
 Apteka jest naprzeciwko kościoła.|The pharmacy is opposite the church.|opposite
 Skręć w lewo na rogu.|Turn left at the corner.|turn
@@ -74,7 +74,7 @@ Poproszę jeden bilet.|One ticket, please.##I would like one ticket, please.|
 Gdzie jest przystanek?|Where is the bus stop?|
 Kiedy odjeżdża pociąg?|When does the train leave?|
 Ile kosztuje bilet?|How much is the ticket?|
-Który autobus jedzie do centrum?|Which bus goes to the centre?|which
+Który autobus jedzie do centrum?|Which bus goes to the center?|which
 Kto to jest?|Who is that?##Who is this?|
 Dlaczego jesteś smutna?|Why are you sad?|why
 Ile masz lat?|How old are you?|how old
@@ -90,7 +90,7 @@ addSet('a2','Zakupy, zdrowie, praca (A2)',2,`
 Chciałabym kupić ten płaszcz.|I would like to buy this coat.##I'd like to buy this coat.|would like
 Czy mogę go przymierzyć?|Can I try it on?|try on
 Jaki to rozmiar?|What size is it?|
-Czy macie to w innym kolorze?|Do you have this in another colour?##Do you have it in a different colour?|
+Czy macie to w innym kolorze?|Do you have this in another color?##Do you have it in a different color?|
 Zapłacę kartą.|I will pay by card.##I'll pay by card.|by card
 Poproszę paragon.|Can I have a receipt, please?##A receipt, please.|
 Potrzebuję trochę mąki i dwa jajka.|I need some flour and two eggs.|some
@@ -114,14 +114,14 @@ Proszę poczekać chwilę.|Please wait a moment.##Please wait a minute.|
 `);
 
 addSet('a2b','Przeszłość i podróże (A2)',2,`
-Wczoraj byłam w sklepie.|Yesterday I was at the shop.##I was at the shop yesterday.|was
+Wczoraj byłam w sklepie.|Yesterday I was at the store.##I was at the store yesterday.|was
 Wczoraj poszłam do lekarza.|Yesterday I went to the doctor.##I went to the doctor yesterday.|went
 W zeszłym tygodniu odwiedziłam córkę.|Last week I visited my daughter.##I visited my daughter last week.|visited
 Kupiłam nowe buty.|I bought new shoes.|bought
 Zjedliśmy obiad o drugiej.|We had lunch at two.##We ate lunch at two.|had
 Nie widziałam go wczoraj.|I didn't see him yesterday.##I did not see him yesterday.|didn't + see
 Czy byłeś w Londynie?|Did you go to London?##Were you in London?|Did you...?
-Gdzie pojechaliście na wakacje?|Where did you go on holiday?|
+Gdzie pojechaliście na wakacje?|Where did you go on vacation?|
 Podróż trwała trzy godziny.|The journey took three hours.##The trip took three hours.|took
 Pociąg się spóźnił.|The train was late.|
 Zgubiłam paszport.|I lost my passport.|lost
@@ -153,7 +153,7 @@ Już zjadłam.|I have already eaten.##I've already eaten.|already
 Mieszkam tu od dziesięciu lat.|I have lived here for ten years.##I've lived here for ten years.|for
 Uczę się angielskiego od września.|I have been learning English since September.##I've been learning English since September.|since
 Chociaż jest późno, nie jestem zmęczona.|Although it is late, I am not tired.##Although it's late, I'm not tired.|although
-Nie mogę przyjść, ponieważ jestem chora.|I can't come because I am ill.##I cannot come because I'm ill.|because
+Nie mogę przyjść, ponieważ jestem chora.|I can't come because I am sick.##I cannot come because I'm sick.|because
 Chcę poprawić mój angielski, żeby rozmawiać z wnukami.|I want to improve my English so that I can talk to my grandchildren.##I want to improve my English to talk with my grandchildren.|so that
 Zawsze marzyłam o podróży do Szkocji.|I have always dreamed of travelling to Scotland.##I've always dreamed of traveling to Scotland.|dream of + ing
 Ten dom został zbudowany sto lat temu.|This house was built a hundred years ago.##This house was built one hundred years ago.|was built

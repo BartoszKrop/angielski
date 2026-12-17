@@ -38,11 +38,11 @@ Can I pay by card?|Mogę zapłacić kartą?
 I'd like a table for two.|Poproszę stolik dla dwojga.
 Could I see the menu, please?|Mogę prosić o menu?
 I'd like the soup, please.|Poproszę zupę.
-Could we have the bill, please?|Poprosimy o rachunek.
+Could we have the check, please?|Poprosimy o rachunek.
 Keep the change.|Reszty nie trzeba.`],
 ['Podróż i miasto',`
 Where is the station?|Gdzie jest dworzec?
-One ticket to London, please.|Poproszę jeden bilet do Londynu.
+One ticket to New York, please.|Poproszę jeden bilet do Londynu.
 What time does the train leave?|O której odjeżdża pociąg?
 Which platform?|Który peron?
 Is this seat free?|Czy to miejsce jest wolne?
@@ -91,7 +91,7 @@ window.SIMS = [
 {id:'kawiarnia',title:'Zamawiamy kawę',turns:[
  ['Hi, what can I get you?',[['I\'d like a coffee, please.',1,'would like jest grzeczne'],['I want coffee.',0,'Zrozumiałe, ale ostre. Lepiej I\'d like.'],['Give me a coffee.',0,'Zbyt rozkazujące.']]],
  ['Would you like milk with that?',[['Yes, please.',1,'Yes, please przy propozycji'],['Yes, thank.',0,'Poprawnie: Yes, thank you / Yes, please.'],['No, I am.',0,'Odpowiedź nie pasuje do pytania.']]],
- ['That\'s three pounds fifty.',[['Here you are.',1,'Tak się podaje pieniądze'],['I give you.',0,'Powiedz: Here you are.'],['It is cheap day.',0,'Nie pasuje.']]]]},
+ ['That\'s three dollars fifty.',[['Here you are.',1,'Tak się podaje pieniądze'],['I give you.',0,'Powiedz: Here you are.'],['It is cheap day.',0,'Nie pasuje.']]]]},
 {id:'droga',title:'Pytam o drogę',turns:[
  ['Can I help you?',[['Yes, where is the bank, please?',1,'Where is…?'],['Yes, where the bank is?',0,'W pytaniu: where is the bank.'],['Yes, I am bank.',0,'To znaczy, że ty jesteś bankiem.']]],
  ['Go straight and turn left.',[['Is it far from here?',1,'far from here'],['It is far to here?',0,'Poprawnie: far from here.'],['Where I go?',0,'Poprawnie: Where do I go?']]],
