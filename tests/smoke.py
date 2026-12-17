@@ -1,0 +1,30 @@
+# Test dymny: przechodzi przez wszystkie ekrany i szuka błędów JS.  python3 tests/smoke.py
+import subprocess,time,sys
+from playwright.sync_api import sync_playwright
+srv=subprocess.Popen(['python3','-m','http.server','8123'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(1)
+errs=[]
+try:
+  with sync_playwright() as p:
+    b=p.chromium.launch();pg=b.new_page(viewport={'width':390,'height':800})
+    pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('console',lambda m:m.type=='error' and errs.append(m.text))
+    pg.add_init_script("localStorage.setItem('angielski.profiles',JSON.stringify([{id:'t',name:'Test',key:'angielski.v1',pin:''}]));sessionStorage.setItem('angielski.user','t')")
+    base='http://localhost:8123/index.html'
+    pg.goto(base);pg.wait_for_selector('.hero')
+    routes=['start','sciezka','jednostka/u1','jednostka/u19','slowka','slowka/a0','slowka/my','fiszki/due','fiszki/unit:u1','fiszki/a0','cwicz','cwicz/luki','cwicz/pisz','cwicz/sluch','cwicz/szyk','cwicz/pary','cwicz/czas','cwicz/luki/dom','tlumacz','tlumacz/mix','tlumacz/b1','gram','gram/byc','gram/byc/quiz','dialogi','dialogi/powitanie','czytanki','czytanki/r1','czytanki/r1/quiz','wymowa','idiomy','wiecej','ustawienia','koniec']
+    for r in routes:
+      pg.goto(base+'#/'+r);pg.reload();pg.wait_for_timeout(120)
+      n=len(pg.inner_text('#view').strip())
+      if n<20:errs.append('pusty ekran: '+r)
+    # lekcja dnia: klikaj kolejne kroki
+    pg.goto(base+'#/start');pg.reload();pg.click('#go');pg.wait_for_timeout(200)
+    for _ in range(8):
+      if pg.query_selector('#nx'):pg.click('#nx')
+      elif pg.query_selector('#rv'):pg.click('#rv')
+      elif pg.query_selector('[data-g="2"]'):pg.click('[data-g="2"]')
+      pg.wait_for_timeout(80)
+    # słówko dotknięte w czytance
+    pg.goto(base+'#/czytanki/r1');pg.reload();pg.click('.w >> nth=0');pg.wait_for_selector('#pop:not([hidden])')
+    b.close()
+finally: srv.terminate()
+print('BŁĘDY:',errs if errs else 'brak')
+sys.exit(1 if errs else 0)

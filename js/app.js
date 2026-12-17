@@ -1,0 +1,345 @@
+'use strict';
+const view=$('#view');
+const ic=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+const NAV=[['start','Start','M3 11l9-8 9 8v10h-6v-6H9v6H3z'],['sciezka','Ścieżka','M5 21V4h11l-1.5 4L16 12H5'],['slowka','Słówka','M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2zm2 5h10M7 12h10M7 16h6'],['cwicz','Ćwiczenia','M4 9v6M7 6v12M17 6v12M20 9v6M7 12h10'],['wiecej','Więcej','M4 6h16M4 12h16M4 18h16']];
+$('#nav').innerHTML=NAV.map(([id,n,d])=>`<a href="#/${id}" data-id="${id}">${ic(d)}<span>${n}</span></a>`).join('');
+window.updateChrome=()=>{const n=S.days[today()]||0;$('#todayN').textContent=Math.min(n,S.goal)+' z '+S.goal;$('#goalbar').style.width=Math.min(100,n/S.goal*100)+'%';};
+const head=(t,sub,back)=>`<header class="ph">${back?`<a class="back" href="#/${back}">← wróć</a>`:''}<h1>${t}</h1>${sub?`<p>${sub}</p>`:''}</header>`;
+const say=(t,slow)=>`<button class="icon" data-say="${esc(t)}" ${slow?'data-slow="1"':''} aria-label="Posłuchaj" title="Posłuchaj">${ic('M4 9h4l5-4v14l-5-4H4zM16 9c1.5 1.5 1.5 4.5 0 6M19 6c3 3 3 9 0 12')}</button>`;
+const tile=(href,t,d,extra='')=>`<a class="card tile" href="${href}"><h3>${t}</h3><p>${d}</p>${extra}</a>`;
+const bar=p=>`<div class="bar"><i style="width:${Math.round(p*100)}%"></i></div>`;
+const pr=w=>S.showPron&&w.pron?`<span class="pr">${esc(w.pron)}</span>`:'';
+const plural=n=>n===1?'słówko':(n%10>=2&&n%10<=4&&(n%100<10||n%100>20))?'słówka':'słówek';
+
+/* ---------- lekcja dnia: kroki prowadzone jeden po drugim ---------- */
+let SES=null;
+const nextHref=()=>SES?(SES.i+1<SES.steps.length?SES.steps[SES.i+1]:'koniec'):null;
+const stepBtn=()=>{const n=nextHref();return n?`<a class="btn primary big" href="#/${n}">Dalej →</a>`:'';};
+function startLesson(){
+  const u=nextUnit(),steps=[];
+  if(u&&newWords(u.deck).length)steps.push('fiszki/unit:'+u.id);
+  if(dueWords().length)steps.push('fiszki/due');
+  const eu=u||UNITS[UNITS.length-1];
+  if(eu.gram&&!S.seen['g:'+eu.gram])steps.push('gram/'+eu.gram);
+  else if(eu.dlg&&!S.seen['d:'+eu.dlg])steps.push('dialogi/'+eu.dlg);
+  else if(eu.read&&!S.seen['r:'+eu.read])steps.push('czytanki/'+eu.read);
+  else steps.push('tlumacz/'+eu.set);
+  SES={steps,i:0};location.hash='#/'+steps[0];
+}
+function finish(title,msg,back){
+  const n=nextHref();
+  view.innerHTML=head(title,'')+`<div class="card center"><p class="big">${msg}</p><div class="row center">${n?stepBtn():`<a class="btn primary big" href="#/start">Na start</a>${back?`<a class="btn big" href="#/${back}">Jeszcze raz</a>`:''}`}</div></div>`;
+}
+const vKoniec=()=>{SES=null;
+  const n=S.days[today()]||0;
+  view.innerHTML=head('Lekcja skończona','')+`<div class="card center"><p class="big">Dobra robota. Na dziś wystarczy, ale możesz zrobić więcej.</p><p class="muted">Dzisiaj: ${n} z ${S.goal} kroków.</p>
+  <div class="row center"><a class="btn primary big" href="#/start">Na start</a><a class="btn big" href="#/cwicz">Dodatkowe ćwiczenia</a></div></div>`;};
+
+/* ================= START ================= */
+const vStart=()=>{
+  const u=nextUnit(),due=dueWords().length,n=S.days[today()]||0,st=streak();
+  const fact=FACTS[Math.floor(Date.now()/DAY)%FACTS.length];
+  view.innerHTML=`<section class="hero"><small>${new Date().toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'})}</small>
+    <h1>Dzień dobry${ME?', '+esc(ME.name):''}!</h1>
+    <p>${u?`Dziś: jednostka ${u.n}, „${esc(u.title)}”.`:'Wszystkie jednostki za Tobą. Zostają powtórki.'}</p>
+    <button class="btn warm big wide" id="go">Dzisiejsza lekcja</button>
+    <p class="mini">${n>=S.goal?'Cel na dziś zrobiony.':`Cel na dziś: ${Math.min(n,S.goal)} z ${S.goal} kroków.`}</p></section>
+  <section class="stats">
+    <div class="card"><b>${st}</b><span>${st===1?'dzień nauki z rzędu':'dni nauki z rzędu'}</span></div>
+    <div class="card"><b>${Object.keys(S.srs).length}</b><span>poznanych słówek</span></div>
+    <a class="card" href="#/fiszki/due"><b>${due}</b><span>do powtórki</span></a></section>
+  <section class="card fact"><h2>Ciekawostka</h2><p>${esc(fact)}</p></section>
+  <div class="grid"><a class="card tile" href="#/sciezka"><h3>Cała ścieżka</h3><p>19 jednostek od zera do B1</p></a><a class="card tile" href="#/wymowa"><h3>Wymowa</h3><p>alfabet, trudne dźwięki</p></a></div>
+  ${storageOk?'':'<p class="note">Przeglądarka nie pozwala zapisać postępów.</p>'}`;
+  $('#go').onclick=startLesson;
+};
+
+/* ================= ŚCIEŻKA ================= */
+const LVL={A0:'Zaczynamy od zera (A0)',A1:'Podstawy (A1)',A2:'Coraz swobodniej (A2)',B1:'Rozmowa (B1)'};
+const vSciezka=()=>{
+  let html=head('Ścieżka nauki','Idź po kolei, jedna jednostka po drugiej. Możesz też wejść w dowolną.');
+  const nu=nextUnit();
+  ['A0','A1','A2','B1'].forEach(l=>{
+    html+=`<h2 class="lv">${LVL[l]}</h2><div class="list">`+UNITS.filter(u=>u.lvl===l).map(u=>{const p=unitProgress(u),on=nu&&nu.id===u.id;
+      return `<a class="card unit ${on?'now':''}" href="#/jednostka/${u.id}"><span class="no">${p>=0.75?'✓':u.n}</span><div><h3>${esc(u.title)}</h3><p>${esc(u.info)}</p>${bar(p)}</div></a>`;}).join('')+'</div>';
+  });
+  view.innerHTML=html;
+};
+const vJednostka=id=>{
+  const u=UNITS.find(x=>x.id===id);if(!u)return go('sciezka');
+  const ws=deckWords(u.deck),g=GRAMMAR.find(x=>x.id===u.gram),d=DLG.find(x=>x.id===u.dlg),r=READINGS.find(x=>x.id===u.read);
+  view.innerHTML=head(`${u.n}. ${esc(u.title)}`,esc(u.info),'sciezka')+`
+  <div class="grid">
+  ${tile('#/fiszki/'+u.deck,'Słówka',`${ws.length} ${plural(ws.length)}, poznane: ${learned(u.deck)}`,bar(ws.length?solid(u.deck)/ws.length:0))}
+  ${g?tile('#/gram/'+g.id,'Gramatyka',esc(g.title)):''}
+  ${tile('#/tlumacz/'+u.set,'Zdania do przetłumaczenia','krótkie zdania z tej części')}
+  ${d?tile('#/dialogi/'+d.id,'Dialog',esc(d.title)):''}
+  ${r?tile('#/czytanki/'+r.id,'Czytanka',esc(r.title)):''}
+  ${tile('#/cwicz/luki/'+u.deck,'Luki w zdaniach','wybierz brakujące słowo')}
+  ${tile('#/cwicz/pisz/'+u.deck,'Pisanie słówek','po polsku → po angielsku')}
+  ${tile('#/slowka/'+u.deck,'Lista słówek','wszystkie z wymową')}
+  </div>`;
+};
+
+/* ================= SŁÓWKA ================= */
+const starBtn=w=>`<button class="mini star ${S.stars[w.id]?'on':''}" data-star="${esc(w.id)}" aria-label="Zapamiętaj na liście moich słówek">★</button>`;
+const wordRow=w=>`<li><div>${say(w.en)}<span><b>${esc(w.en)}</b> ${pr(w)}${w.forms?` <em>(${esc(w.forms)})</em>`:''}<br>${esc(w.pl)}${w.ex?`<small>${tap(w.ex.replace(/[\[\]]/g,''))}</small>`:''}</span></div>${starBtn(w)}</li>`;
+const vSlowka=id=>{
+  if(id){
+    const d=id==='my'?{name:'Moje słówka'}:deckInfo(id);if(!d)return go('slowka');
+    const ws=deckWords(id);
+    view.innerHTML=head(esc(d.name),ws.length+' '+plural(ws.length),'slowka')+`<div class="row"><a class="btn primary big" href="#/fiszki/${id}">Fiszki</a><a class="btn" href="#/cwicz/luki/${id}">Luki</a><a class="btn" href="#/cwicz/pary/${id}">Pary</a><a class="btn" href="#/cwicz/pisz/${id}">Pisanie</a></div><ul class="words">${ws.map(wordRow).join('')||'<li>Pusto. Oznacz słówko gwiazdką.</li>'}</ul>`;
+    return;
+  }
+  view.innerHTML=head('Słówka','Fiszki powtarzają się w odpowiednich odstępach czasu, żeby zostały w głowie.')+
+  `<div class="row"><a class="btn primary big" href="#/fiszki/due">Powtórki (${dueWords().length})</a><a class="btn big" href="#/fiszki/my">Moje słówka (${deckWords('my').length})</a></div>
+  <input id="q" class="search" placeholder="Szukaj po polsku lub angielsku…" aria-label="Szukaj"><ul class="words" id="found"></ul>
+  <div class="grid" id="decks">${VOCAB.map(d=>{const ws=deckWords(d.id);return tile('#/slowka/'+d.id,esc(d.name),`${d.icon} · ${ws.length} ${plural(ws.length)}`,bar(ws.length?solid(d.id)/ws.length:0));}).join('')}</div>`;
+  $('#q').oninput=e=>{const q=fold(e.target.value.trim());$('#decks').hidden=q.length>=2;
+    $('#found').innerHTML=q.length<2?'':WORDS.filter(w=>fold(w.en+' '+w.pl).includes(q)).slice(0,30).map(wordRow).join('')||'<li>Nic nie znaleziono.</li>';};
+};
+
+/* ---------- fiszki ---------- */
+const vFiszki=(src='due')=>{
+  let learn=[],q;
+  if(src==='due')q=shuffle(dueWords()).slice(0,15);
+  else if(src.startsWith('unit:')){const u=UNITS.find(x=>x.id===src.slice(5));learn=newWords(u.deck).slice(0,S.newN);q=[];}
+  else if(src==='new'){learn=newWords('all').slice(0,S.newN);q=[];}
+  else q=shuffle(deckWords(src)).sort((a,b)=>(S.srs[a.id]?.due||0)-(S.srs[b.id]?.due||0)).slice(0,20);
+  if(!learn.length&&!q.length)return finish('Nic na teraz','Nie ma tu nic do ćwiczenia.','slowka');
+  let i=0,shown=false,phase=learn.length?'learn':'test',total=0;
+  if(phase==='test')total=q.length;
+  const sideA=w=>S.rev?esc(w.pl):`${esc(w.en)} ${say(w.en)}${pr(w)}`;
+  const back=w=>`<div class="ans">${S.rev?`${esc(w.en)} ${say(w.en)}${pr(w)}`:esc(w.pl)}</div>${w.forms?`<em>formy: ${esc(w.forms)}</em>`:''}${w.ex?`<p class="exq">${tap(w.ex.replace(/[\[\]]/g,''))} ${say(w.ex)}</p><p class="muted">${esc(w.expl)}</p>`:''}`;
+  const draw=()=>{
+    if(phase==='learn'){
+      if(i>=learn.length){phase='test';q=shuffle(learn);total=q.length;i=0;shown=false;return draw();}
+      const w=learn[i];
+      view.innerHTML=head('Poznajemy nowe słówka',`${i+1} z ${learn.length}`,'sciezka')+`<div class="flash open"><div class="en">${esc(w.en)} ${say(w.en)}</div>${pr(w)}<hr><div class="ans">${esc(w.pl)}</div>${w.forms?`<em>formy: ${esc(w.forms)}</em>`:''}${w.ex?`<p class="exq">${tap(w.ex.replace(/[\[\]]/g,''))} ${say(w.ex)}</p><p class="muted">${esc(w.expl)}</p>`:''}</div>
+      <div class="row"><button class="btn primary big wide" id="nx">${i+1<learn.length?'Dalej':'Sprawdźmy, co zostało w głowie'}</button></div>`;
+      $('#nx').onclick=()=>{i++;draw();};setTimeout(()=>speak(w.en),250);return;
+    }
+    if(i>=q.length)return finish('Sesja skończona',`${total} ${plural(total)} przećwiczone.`,'slowka');
+    const w=q[i];
+    view.innerHTML=head('Fiszki',`${i+1} z ${q.length}`,'slowka')+`
+    <div class="flash ${shown?'open':''}" id="flash" tabindex="0"><div class="en">${sideA(w)}</div>
+    ${shown?`<hr>${back(w)}`:'<p class="muted">Dotknij karty, żeby zobaczyć odpowiedź.</p>'}</div>
+    ${shown?`<div class="grades"><button class="btn g0 big" data-g="0">Nie wiem</button><button class="btn g2 big" data-g="2">Wiem</button></div>`:`<div class="row"><button class="btn primary big wide" id="rv">Pokaż odpowiedź</button></div>`}`;
+    const rv=$('#rv');if(rv)rv.onclick=()=>{shown=true;draw();};
+    $('#flash').onclick=e=>{if(!e.target.closest('button,.w')&&!shown){shown=true;draw();}};
+    $$('[data-g]').forEach(b=>b.onclick=()=>{const g=+b.dataset.g;rate(w.id,g);if(g===0&&q.length<total*2)q.push(w);i++;shown=false;draw();});
+  };
+  draw();
+};
+
+/* ================= ĆWICZENIA ================= */
+function run(title,back,items,render){
+  let i=0,pts=0;
+  const next=ok=>{pts+=ok?1:0;track(1);i++;step();};
+  const step=()=>{
+    if(i>=items.length)return finish('Gotowe',`Wynik: ${pts} z ${items.length}.`,back);
+    view.innerHTML=head(title,`${i+1} z ${items.length}`,back)+'<div class="card" id="box"></div>';
+    render(items[i],$('#box'),next);
+  };
+  step();
+}
+function after(box,ok,html,next){
+  box.insertAdjacentHTML('beforeend',`<div class="res ${ok?'good':'wrong'}"><p class="verdict">${ok?'Dobrze!':'Jeszcze nie'}</p>${html||''}<button class="btn primary big wide" id="nx">Dalej</button></div>`);
+  const b=$('#nx');b.onclick=()=>next(ok);b.focus();
+}
+function choice(box,prompt,opts,ans,next,extra){
+  box.innerHTML=`<p class="prompt">${prompt}</p><div class="opts">${shuffle(opts).map(o=>`<button class="btn opt big" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+  $$('.opt',box).forEach(b=>b.onclick=()=>{
+    $$('.opt',box).forEach(x=>{x.disabled=true;if(x.dataset.o===ans)x.classList.add('right');});
+    const ok=b.dataset.o===ans;if(!ok)b.classList.add('wrongo');after(box,ok,extra||'',next);});
+}
+const poolWords=deck=>{
+  if(deck==='learned'||!deck){const l=WORDS.filter(w=>S.srs[w.id]);return l.length>=6?l:deckWords('a0');}
+  return deckWords(deck);
+};
+const vCwicz=(kind,deck)=>{
+  if(!kind){
+    view.innerHTML=head('Ćwiczenia','Wybierz, co chcesz robić. Słówka są z tego, co już poznano.')+`<div class="grid">
+    ${tile('#/cwicz/luki','Luki w zdaniach','wybierz brakujące słowo')}
+    ${tile('#/cwicz/pisz','Pisanie słówek','po polsku → po angielsku')}
+    ${tile('#/cwicz/sluch','Dyktando','słuchasz zdania i je zapisujesz')}
+    ${tile('#/cwicz/szyk','Układanie zdań','ułóż słowa we właściwej kolejności')}
+    ${tile('#/cwicz/pary','Pary','połącz angielskie słowo z polskim')}
+    ${tile('#/cwicz/czas','Czasowniki nieregularne','go – went – gone')}
+    ${tile('#/tlumacz','Tłumaczenie zdań','napisz po angielsku')}
+    ${tile('#/wymowa','Wymowa','alfabet i trudne dźwięki')}</div>`;return;
+  }
+  const ws=poolWords(deck);
+  if(kind==='luki'){
+    const items=shuffle(ws.filter(w=>/\[/.test(w.ex))).slice(0,8);
+    const br=w=>w.ex.match(/\[([^\]]+)\]/)[1];
+    const others=shuffle(WORDS.filter(w=>/\[/.test(w.ex)).map(br));
+    run('Luki w zdaniach','cwicz',items,(w,box,next)=>{
+      const ans=br(w),opts=[ans,...others.filter(o=>fold(o)!==fold(ans)).slice(0,3)];
+      choice(box,`${esc(w.ex.replace(/\[[^\]]+\]/,'_____'))}<br><small class="muted">${esc(w.expl)}</small>`,opts,ans,next,`<p class="model">${esc(w.ex.replace(/[\[\]]/g,''))} ${say(w.ex)}</p>`);
+    });
+  }else if(kind==='pisz'){
+    const items=shuffle(ws).slice(0,8);
+    run('Pisanie słówek','cwicz',items,(w,box,next)=>{
+      box.innerHTML=`<p class="prompt">Jak to się mówi po angielsku?</p><p class="big">${esc(w.pl)}</p><input id="ans" autocapitalize="none" autocomplete="off" spellcheck="false"><div class="row"><button class="btn primary big" id="ck">Sprawdź</button><button class="btn" id="hn">Podpowiedź</button></div>`;
+      const a=$('#ans');a.focus();
+      $('#hn').onclick=()=>{a.value=w.en.slice(0,1);a.focus();toast('Wymowa: '+(w.pron||''));};
+      const ck=()=>{$('#ck').disabled=true;const v=a.value.trim();const model=w.en.replace(/^(to|a|an|the) /,'');
+        const ok=same(v,w.en)||same(v,model);after(box,ok,`<p class="model">${esc(w.en)} ${say(w.en)}${pr(w)}</p>`,next);};
+      $('#ck').onclick=ck;a.onkeydown=e=>{if(e.key==='Enter'&&!$('#ck').disabled)ck();};
+    });
+  }else if(kind==='sluch'){
+    const items=shuffle(SENT.filter(s=>s.en[0].split(' ').length<=9)).slice(0,5);
+    run('Dyktando','cwicz',items,(s,box,next)=>{
+      box.innerHTML=`<p class="prompt">Posłuchaj i napisz, co usłyszano.</p><div class="row">${say(s.en[0])}<button class="btn" data-say="${esc(s.en[0])}" data-slow="1">Wolniej</button></div><textarea id="ans" rows="2" autocapitalize="none" spellcheck="false"></textarea><div class="row"><button class="btn primary big" id="ck">Sprawdź</button><button class="btn" id="hn">Pokaż po polsku</button></div>`;
+      setTimeout(()=>speak(s.en[0]),300);
+      $('#hn').onclick=()=>toast(s.pl);
+      $('#ck').onclick=()=>{$('#ck').disabled=true;const v=$('#ans').value,b=closest(v,s.en),ok=s.en.some(m=>same(v,m));
+        after(box,ok,`${ok?'':`<p><small>Twoje</small><br>${b.you||'—'}</p><p><small>Poprawnie</small><br>${b.good}</p>`}<p class="model">${esc(b.m)}</p><p class="muted">${esc(s.pl)}</p>`,next);};
+    });
+  }else if(kind==='szyk'){
+    const items=shuffle(SENT.filter(s=>{const n=s.en[0].split(' ').length;return n>=3&&n<=9;})).slice(0,5);
+    run('Układanie zdań','cwicz',items,(s,box,next)=>{
+      const words=s.en[0].split(' ');let pool=shuffle(words.map((w,i)=>({w,i}))),line=[];
+      const draw=()=>{box.innerHTML=`<p class="prompt">Ułóż po angielsku:</p><p class="big">${esc(s.pl)}</p><div class="line" id="line">${line.map(x=>`<button class="tok" data-r="${x.i}">${esc(x.w)}</button>`).join('')||'<span class="muted">dotykaj słów poniżej</span>'}</div><div class="line pool">${pool.map(x=>`<button class="tok" data-a="${x.i}">${esc(x.w)}</button>`).join('')}</div><div class="row"><button class="btn primary big" id="ck" ${pool.length?'disabled':''}>Sprawdź</button></div>`;
+        $$('[data-a]').forEach(b=>b.onclick=()=>{const k=pool.find(x=>x.i==b.dataset.a);pool=pool.filter(x=>x!==k);line.push(k);draw();});
+        $$('[data-r]').forEach(b=>b.onclick=()=>{const k=line.find(x=>x.i==b.dataset.r);line=line.filter(x=>x!==k);pool.push(k);draw();});
+        $('#ck').onclick=()=>{const v=line.map(x=>x.w).join(' ');const ok=s.en.some(m=>same(v,m));
+          $$('.tok').forEach(t=>t.disabled=true);$('#ck').remove();after(box,ok,`<p class="model">${esc(s.en[0])} ${say(s.en[0])}</p>`,next);};};
+      draw();
+    });
+  }else if(kind==='pary'){
+    const items=shuffle(ws).slice(0,6);let a=null,done=0,errs=0;
+    const L=shuffle(items),R=shuffle(items);
+    view.innerHTML=head('Pary','Połącz angielskie słowo z polskim.','cwicz')+`<div class="pairs"><div>${L.map(w=>`<button class="btn pr1" data-l="${esc(w.id)}">${esc(w.en)}</button>`).join('')}</div><div>${R.map(w=>`<button class="btn pr2" data-r="${esc(w.id)}">${esc(w.pl)}</button>`).join('')}</div></div>`;
+    $$('[data-l]').forEach(b=>b.onclick=()=>{if(b.disabled)return;$$('[data-l]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');a=b;speak(BY_ID[b.dataset.l].en);});
+    $$('[data-r]').forEach(b=>b.onclick=()=>{if(!a||b.disabled)return;
+      if(a.dataset.l===b.dataset.r){a.disabled=b.disabled=true;a.classList.add('right');b.classList.add('right');a.classList.remove('sel');a=null;track(1);
+        if(++done===items.length)setTimeout(()=>finish('Gotowe',errs?`Pomyłek: ${errs}.`:'Bez pomyłek!','cwicz'),500);}
+      else{errs++;b.classList.add('wrongo');setTimeout(()=>b.classList.remove('wrongo'),500);}});
+  }else if(kind==='czas'){
+    const items=shuffle(IRREGULAR).slice(0,8);
+    run('Czasowniki nieregularne','cwicz',items,(v,box,next)=>{
+      box.innerHTML=`<p class="big">${esc(v[0])} <span class="muted">(${esc(v[1])})</span></p><label>Czas przeszły<input id="a1" autocapitalize="none" autocomplete="off"></label><label>Trzecia forma (have ___)<input id="a2" autocapitalize="none" autocomplete="off"></label><div class="row"><button class="btn primary big" id="ck">Sprawdź</button></div>`;
+      $('#a1').focus();
+      $('#ck').onclick=()=>{$('#ck').disabled=true;const ok1=v[2].split('/').map(x=>x.trim()).includes(fold($('#a1').value.trim())),ok2=v[3].split('/').map(x=>x.trim()).includes(fold($('#a2').value.trim()));
+        after(box,ok1&&ok2,`<p class="model">${esc(v[0])} – ${esc(v[2])} – ${esc(v[3])}</p>`,next);};
+    });
+  }else go('cwicz');
+};
+
+/* ================= TŁUMACZENIA ================= */
+const vTlumacz=set=>{
+  if(!set){view.innerHTML=head('Tłumaczenie zdań','Napisz zdanie po angielsku. Skróty (I\'m, don\'t) są uznawane tak samo jak pełne formy.')+`<div class="grid">${tile('#/tlumacz/mix','Mieszanka','8 zdań, najpierw te, które szły słabo')}${SENTENCES.map(g=>tile('#/tlumacz/'+g.id,esc(g.name),SENT.filter(s=>s.set===g.id).length+' zdań')).join('')}</div>`;return;}
+  const base=set==='mix'?SENT:SENT.filter(s=>s.set===set);
+  const items=shuffle(base).sort((a,b)=>(S.mistakes.includes(a.id)?0:1)-(S.mistakes.includes(b.id)?0:1)).slice(0,set==='mix'?8:6);
+  if(!items.length)return go('tlumacz');
+  run('Tłumaczenie','tlumacz',items,(s,box,next)=>{
+    box.innerHTML=`<p class="prompt">Po angielsku:</p><p class="big">${esc(s.pl)}</p><textarea id="ans" rows="3" placeholder="Napisz tutaj…" autocapitalize="sentences" spellcheck="false"></textarea><div class="row"><button class="btn primary big" id="ck">Sprawdź</button>${s.hint?'<button class="btn" id="hn">Podpowiedź</button>':''}${SR?'<button class="btn" id="mic">Powiedz</button>':''}</div>`;
+    const a=$('#ans');a.focus();
+    const h=$('#hn');if(h)h.onclick=()=>toast('Podpowiedź: '+s.hint);
+    const m=$('#mic');if(m)m.onclick=()=>{const r=new SR();r.lang=S.accent;toast('Słucham…');r.onresult=e=>a.value=e.results[0][0].transcript;r.onerror=()=>toast('Mikrofon nie zadziałał.');try{r.start();}catch(e){toast('Mikrofon nie zadziałał.');}};
+    $('#ck').onclick=()=>{$('#ck').disabled=true;const v=a.value,b=closest(v,s.en),ok=s.en.some(x=>same(v,x));
+      S.mistakes=S.mistakes.filter(x=>x!==s.id);if(!ok)S.mistakes.push(s.id);
+      after(box,ok,`${ok?'':`<p><small>Twoje</small><br>${b.you||'—'}</p><p><small>Wzorzec</small><br>${b.good}</p>`}<p class="model">${tap(b.m)} ${say(b.m)}</p>${s.en.length>1?`<details><summary>Inne poprawne wersje</summary>${s.en.filter(x=>x!==b.m).map(x=>`<p>${tap(x)}</p>`).join('')}</details>`:''}${s.hint?`<p class="note">${esc(s.hint)}</p>`:''}`,next);};
+  });
+};
+
+/* ================= GRAMATYKA / DIALOGI / CZYTANKI ================= */
+const vGram=id=>{
+  if(!id){view.innerHTML=head('Gramatyka','Krótkie notatki z przykładami i quizem.','wiecej')+`<div class="grid">${GRAMMAR.map(g=>tile('#/gram/'+g.id,esc(g.title),esc(g.short),S.seen['g:'+g.id]?'<small class="muted">przeczytane</small>':'')).join('')}</div>`;return;}
+  const g=GRAMMAR.find(x=>x.id===id);if(!g)return go('gram');
+  S.seen['g:'+id]=1;save();
+  view.innerHTML=head(esc(g.title),esc(g.short),SES?'':'gram')+`<div class="card gram">${g.body}</div><div class="row"><a class="btn big" href="#/gram/${id}/quiz">Sprawdź się</a>${stepBtn()}</div>`;
+  $$('.gram .ex',view).forEach(e=>e.insertAdjacentHTML('beforeend',' '+say(e.textContent)));
+};
+const vGramQuiz=id=>{
+  const g=GRAMMAR.find(x=>x.id===id);
+  run('Quiz: '+esc(g.title),'gram/'+id,shuffle(g.quiz),(q,box,next)=>choice(box,esc(q[0]),q[2],q[1],next,''));
+};
+const vDialogi=id=>{
+  if(!id){view.innerHTML=head('Dialogi','Posłuchaj, przeczytaj, powtórz na głos. Twoje kwestie są oznaczone kolorem.','wiecej')+`<div class="grid">${DLG.map(d=>tile('#/dialogi/'+d.id,esc(d.title),esc(d.where),S.seen['d:'+d.id]?'<small class="muted">przeczytany</small>':'')).join('')}</div>`;return;}
+  const d=DLG.find(x=>x.id===id);if(!d)return go('dialogi');
+  S.seen['d:'+id]=1;save();
+  view.innerHTML=head(esc(d.title),esc(d.where),SES?'':'dialogi')+`<label class="switch"><input type="checkbox" id="plon" checked> pokaż po polsku</label><div class="chat">${d.lines.map((l,i)=>`<div class="msg ${l.who==='You'?'me':''}"><small>${l.who==='You'?'Ty':esc(l.who)}</small><p>${tap(l.en)} ${say(l.en)}</p><p class="tr">${esc(l.pl)}</p></div>`).join('')}</div>
+  <div class="row"><button class="btn primary big" id="all">Odtwórz cały dialog</button>${stepBtn()}</div>`;
+  $('#plon').onchange=e=>view.classList.toggle('hide-tr',!e.target.checked);view.classList.remove('hide-tr');
+  $('#all').onclick=()=>{if(!('speechSynthesis' in window))return;let k=0;const nx=()=>{if(k>=d.lines.length||!location.hash.includes('dialogi'))return;const u=new SpeechSynthesisUtterance(d.lines[k++].en);u.lang=S.accent;u.rate=S.rate;u.onend=()=>setTimeout(nx,350);speechSynthesis.speak(u);};speechSynthesis.cancel();nx();};
+};
+const vCzytanki=(id,sub)=>{
+  if(!id){view.innerHTML=head('Czytanki','Krótkie teksty. Dotknij słowa, żeby zobaczyć tłumaczenie.','wiecej')+`<div class="grid">${READINGS.map(r=>tile('#/czytanki/'+r.id,esc(r.title),r.lvl,S.seen['r:'+r.id]?'<small class="muted">przeczytana</small>':'')).join('')}</div>`;return;}
+  const r=READINGS.find(x=>x.id===id);if(!r)return go('czytanki');
+  if(sub==='quiz')return run('Pytania do tekstu','czytanki/'+id,shuffle(r.q),(q,box,next)=>choice(box,esc(q[0]),q[2],q[1],next,''));
+  S.seen['r:'+id]=1;save();
+  view.innerHTML=head(esc(r.title),r.lvl,SES?'':'czytanki')+`<div class="card reading">${r.en.split('\n').map(p=>`<p>${tap(p)}</p>`).join('')}</div><div class="row"><button class="btn" id="rd">Odtwórz tekst</button><button class="btn" id="tr">Pokaż tłumaczenie</button></div><div class="card" id="trbox" hidden>${r.pl.split('\n').map(p=>`<p>${esc(p)}</p>`).join('')}</div><div class="row"><a class="btn primary big" href="#/czytanki/${id}/quiz">Pytania do tekstu</a>${stepBtn()}</div>`;
+  $('#rd').onclick=()=>speak(r.en.replace(/\n/g,' '));$('#tr').onclick=()=>{$('#trbox').hidden=!$('#trbox').hidden;};
+};
+
+/* ================= WYMOWA ================= */
+const vWymowa=()=>{
+  view.innerHTML=head('Wymowa','Przy każdym słówku w aplikacji jest zapis wymowy po polsku. Tutaj najważniejsze zasady.','wiecej')+`
+  <section class="card"><h2>Alfabet</h2><p class="muted">Dotknij litery, żeby usłyszeć. Pod literą jest jej nazwa po polsku.</p><div class="alpha">${ALPHABET.map(([l,n])=>`<button class="letter" data-say="${l}" data-slow="1"><b>${l}</b><span>${n}</span></button>`).join('')}</div>
+  <p class="muted">Literowanie przez telefon: wpisz słowo i posłuchaj.</p><div class="row"><input id="sp" placeholder="np. Kowalska" autocapitalize="none"><button class="btn primary" id="spb">Przeliteruj</button></div></section>
+  ${SOUNDS.map(s=>`<section class="card"><h2>${esc(s[0])}</h2><p>${esc(s[1])}</p><div class="row">${s[2].map(x=>{const [w,p]=x.split('|');return `<button class="btn" data-say="${esc(w)}">${esc(w)} <span class="pr">${esc(p)}</span></button>`;}).join('')}</div></section>`).join('')}
+  <section class="card"><h2>Podobne słowa, inne znaczenie</h2><p class="muted">Dotknij, żeby posłuchać różnicy.</p>${MINIMAL.map(m=>`<div class="row pair"><button class="btn" data-say="${m[0]}">${m[0]} <span class="pr">${esc(m[1])}</span></button><span>≠</span><button class="btn" data-say="${m[2]}">${m[2]} <span class="pr">${esc(m[3])}</span></button></div>`).join('')}</section>`;
+  $('#spb').onclick=()=>{const w=$('#sp').value.trim();if(w)speak(w.toUpperCase().split('').join(', '),true);};
+};
+const vIdiomy=()=>{
+  const tags=[...new Set(IDIOMS.map(x=>x.tag))];
+  view.innerHTML=head('Zwroty i przysłowia','Wyrażenia, które słychać na co dzień.','wiecej')+`<div class="row chips"><button class="btn mini on" data-t="">wszystkie</button>${tags.map(t=>`<button class="btn mini" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div><ul class="words" id="idl"></ul>`;
+  const draw=t=>{$('#idl').innerHTML=IDIOMS.filter(x=>!t||x.tag===t).map(x=>`<li><div>${say(x.en)}<span><b>${esc(x.en)}</b><br>${esc(x.pl)}<small>${tap(x.ex)}</small></span></div></li>`).join('');};
+  draw('');$$('[data-t]').forEach(b=>b.onclick=()=>{$$('[data-t]').forEach(x=>x.classList.remove('on'));b.classList.add('on');draw(b.dataset.t);});
+};
+
+/* ================= WIĘCEJ / USTAWIENIA ================= */
+const vWiecej=()=>{view.innerHTML=head('Więcej','')+`<div class="grid">${tile('#/gram','Gramatyka','19 krótkich notatek z quizem')}${tile('#/dialogi','Dialogi','rozmowy z życia')}${tile('#/czytanki','Czytanki','krótkie teksty i pytania')}${tile('#/wymowa','Wymowa','alfabet i trudne dźwięki')}${tile('#/idiomy','Zwroty i przysłowia','jak mówią Anglicy')}${tile('#/tlumacz','Tłumaczenie zdań','pisanie po angielsku')}${tile('#/ustawienia','Ustawienia','rozmiar tekstu, prędkość głosu')}</div>`;};
+const vUstawienia=()=>{
+  const sel=(id,opts,cur)=>`<select id="${id}">${opts.map(([v,n])=>`<option value="${v}" ${String(v)===String(cur)?'selected':''}>${n}</option>`).join('')}</select>`;
+  view.innerHTML=head('Ustawienia','','wiecej')+`<div class="card form">
+  <label>Rozmiar tekstu${sel('fs',[[0,'Mały'],[1,'Średni'],[2,'Duży'],[3,'Bardzo duży']],S.fs)}</label>
+  <label>Cel na dzień (kroków)${sel('goal',[10,15,20,30,40].map(n=>[n,n]),S.goal)}</label>
+  <label>Nowych słówek w lekcji${sel('newN',[4,6,8,10].map(n=>[n,n]),S.newN)}</label>
+  <label>Akcent${sel('accent',[['en-GB','brytyjski'],['en-US','amerykański']],S.accent)}</label>
+  <label>Szybkość głosu${sel('rate',[[0.7,'Bardzo wolno'],[0.85,'Wolno'],[1,'Normalnie']],S.rate)}</label>
+  <label class="switch"><input type="checkbox" id="pron" ${S.showPron?'checked':''}> Pokazuj zapis wymowy po polsku</label>
+  <label class="switch"><input type="checkbox" id="rev" ${S.rev?'checked':''}> Fiszki: pytaj po polsku (trudniej)</label>
+  <div class="row"><button class="btn" id="test">Sprawdź głos</button></div></div>
+  <div class="card"><h2>Profil: ${esc(ME?.name||'')}</h2><div class="row"><button class="btn" id="exp">Zapisz kopię postępów</button><label class="btn">Wczytaj kopię<input type="file" id="imp" accept=".json" hidden></label><button class="btn" id="out">Zmień profil</button><button class="btn danger" id="rst">Zacznij od zera</button></div></div>`;
+  const bind=(id,fn)=>{$('#'+id).onchange=e=>{fn(e.target);save();};};
+  bind('fs',t=>{S.fs=+t.value;applyFs();});bind('goal',t=>{S.goal=+t.value;updateChrome();});bind('newN',t=>S.newN=+t.value);bind('accent',t=>S.accent=t.value);bind('rate',t=>S.rate=+t.value);
+  bind('pron',t=>S.showPron=t.checked);bind('rev',t=>S.rev=t.checked);
+  $('#test').onclick=()=>speak('Hello! How are you today?');
+  $('#out').onclick=logout;
+  $('#exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='angielski-'+today()+'.json';a.click();};
+  $('#imp').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{S=Object.assign(structuredClone(DEFAULT),JSON.parse(t));save();toast('Wczytano.');setTimeout(()=>location.reload(),600);}catch(x){toast('To nie jest kopia postępów.');}});};
+  $('#rst').onclick=()=>{if(confirm('Na pewno skasować wszystkie postępy tego profilu?')){S=structuredClone(DEFAULT);save();location.hash='#/start';location.reload();}};
+};
+
+/* ================= ROUTER, PODPOWIEDŹ SŁOWA ================= */
+const ROUTES={start:vStart,sciezka:vSciezka,jednostka:vJednostka,slowka:vSlowka,fiszki:vFiszki,cwicz:vCwicz,tlumacz:vTlumacz,gram:(id,s)=>s==='quiz'?vGramQuiz(id):vGram(id),dialogi:vDialogi,czytanki:vCzytanki,wymowa:vWymowa,idiomy:vIdiomy,wiecej:vWiecej,ustawienia:vUstawienia,koniec:vKoniec};
+const go=h=>{location.hash='#/'+h;};
+function route(){
+  if(!ME)return;
+  const h=(location.hash.replace(/^#\/?/,'')||'start');
+  const [name,...args]=h.split('/');
+  const key=name+(args[0]?'/'+args[0]:'');
+  if(SES){const j=SES.steps.indexOf(key);if(j>=0)SES.i=j;else if(name!=='koniec')SES=null;}
+  ($('#pop')).hidden=true;if('speechSynthesis' in window)speechSynthesis.cancel();
+  (ROUTES[name]||vStart)(...args);
+  const top={start:'start',sciezka:'sciezka',jednostka:'sciezka',slowka:'slowka',fiszki:'slowka',cwicz:'cwicz'}[name]||'wiecej';
+  $$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.id===(name==='koniec'?'start':top)));
+  window.scrollTo(0,0);updateChrome();
+}
+window.addEventListener('hashchange',route);
+if(ME){route();if(!location.hash)location.hash='#/start';}
+document.addEventListener('click',e=>{
+  const s=e.target.closest('[data-say]');if(s){speak(s.dataset.say,!!s.dataset.slow);return;}
+  const st=e.target.closest('[data-star]');if(st){const id=st.dataset.star;S.stars[id]=!S.stars[id]||undefined;if(!S.stars[id])delete S.stars[id];st.classList.toggle('on',!!S.stars[id]);save();return;}
+  const w=e.target.closest('.w');
+  if(w){const r=lookup(w.dataset.w),pop=$('#pop');
+    pop.innerHTML=`<button class="x" aria-label="Zamknij">×</button><b>${esc(w.dataset.w)}</b> ${say(w.dataset.w)}`+
+      (r?.w?`<p>${esc(r.w.en)} ${pr(r.w)}<br>${esc(r.w.pl)}</p>${starBtn(r.w)}`:r?.mini?`<p>${esc(r.mini)}</p>`:`<p class="muted">Tego słowa nie ma w moim słowniczku.</p><a target="_blank" rel="noopener" href="https://en.pons.com/translate/english-polish/${encodeURIComponent(w.dataset.w)}">Sprawdź w słowniku PONS</a>`);
+    pop.hidden=false;return;}
+  if(e.target.closest('#pop .x')||!e.target.closest('#pop'))$('#pop').hidden=true;
+});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
