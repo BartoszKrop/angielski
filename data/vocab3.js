@@ -31,8 +31,8 @@ body|ciało|My [body] is tired.|Moje ciało jest zmęczone.|bady
 head|głowa|My [head] hurts.|Boli mnie głowa.|hed
 eye|oko|She has blue [eyes].|Ona ma niebieskie oczy.|aj
 ear|ucho|My [ear] hurts.|Boli mnie ucho.|ir
-nose|nos|I have a cold [nose].|Mam zimny nos.|nous
-mouth|usta|Open your [mouth].|Otwórz usta.|maut
+nose|nos|I have a cold [nose].|Mam zimny nos.|nouz
+mouth|usta|Open your [mouth].|Otwórz usta.|mauth
 tooth~teeth|ząb|My [tooth] hurts.|Boli mnie ząb.|tuth
 hand|ręka, dłoń|Wash your [hands].|Umyj ręce.|hend
 arm|ramię, ręka|My [arm] hurts.|Boli mnie ręka.|arm
@@ -82,7 +82,7 @@ farmer|rolnik|My father was a [farmer].|Mój ojciec był rolnikiem.|farmer
 driver|kierowca|He is a bus [driver].|On jest kierowcą autobusu.|drajwer
 salesperson|sprzedawca|She is a [salesperson].|Ona jest sprzedawczynią.|sejlzperson
 salary|pensja|The [salary] is good.|Pensja jest dobra.|selary
-vacation|wakacje, urlop|I am on [vacation].|Jestem na urlopie.|wejkejszn
+vacation|wakacje, urlop|I am on [vacation].|Jestem na urlopie.|wekejszn
 weekend|weekend|What do you do at the [weekend]?|Co robisz w weekend?|łikend
 hobby~hobbies|hobby|My [hobby] is gardening.|Moje hobby to ogrodnictwo.|haby
 music|muzyka|I love [music].|Kocham muzykę.|mjuzyk
@@ -120,7 +120,7 @@ tourist|turysta|He is a [tourist].|On jest turystą.|turyst
 guide|przewodnik|The [guide] is very good.|Przewodnik jest bardzo dobry.|gajd
 photo|zdjęcie|Can you take a [photo]?|Możesz zrobić zdjęcie?|foutou
 abroad|za granicą|My son lives [abroad].|Mój syn mieszka za granicą.|abrod
-arrive|przyjeżdżać, przylatywać|We [arrive] at noon.|Przyjeżdżamy w południe.|ajrajw
+arrive|przyjeżdżać, przylatywać|We [arrive] at noon.|Przyjeżdżamy w południe.|arajw
 leave~left, left|wyjeżdżać, wychodzić|We [leave] at six.|Wyjeżdżamy o szóstej.|liw
 lost|zgubiony|I am [lost].|Zgubiłam się.|lost
 delay|opóźnienie|There is a [delay].|Jest opóźnienie.|dylej
@@ -157,7 +157,7 @@ pick up|odebrać, podnieść|I [pick up] the children.|Odbieram dzieci.|pyk ap
 give back|oddać|Please [give back] my book.|Proszę oddać moją książkę.|gyw bek
 stay|zostawać, mieszkać (tymczasowo)|We [stay] in a hotel.|Zatrzymujemy się w hotelu.|stej
 enjoy|cieszyć się, lubić|I [enjoy] cooking.|Lubię gotować.|yndżoj
-worry|martwić się|Don't [worry].|Nie martw się.|ła ry
+worry|martwić się|Don't [worry].|Nie martw się.|łery
 hope|mieć nadzieję|I [hope] you are well.|Mam nadzieję, że masz się dobrze.|houp
 `);
 
@@ -171,7 +171,7 @@ bored|znudzony|I am [bored].|Nudzę się.|bord
 worried|zmartwiony|She is [worried].|Ona jest zmartwiona.|łerryd
 proud|dumny|I am [proud] of my son.|Jestem dumna z mojego syna.|praud
 lonely|samotny|I feel [lonely].|Czuję się samotna.|lounly
-kind|miły, życzliwy|My neighbour is [kind].|Mój sąsiad jest życzliwy.|kajnd
+kind|miły, życzliwy|My neighbor is [kind].|Mój sąsiad jest życzliwy.|kajnd
 friendly|przyjazny|The people are [friendly].|Ludzie są przyjaźni.|frendly
 funny|śmieszny|He is very [funny].|On jest bardzo zabawny.|fany
 clever|mądry|My daughter is [clever].|Moja córka jest mądra.|klewer
@@ -227,7 +227,7 @@ chance|szansa|It is a good [chance].|To dobra szansa.|czens
 success|sukces|I wish you [success].|Życzę ci sukcesu.|seksess
 mistake|błąd|It is a small [mistake].|To mały błąd.|mystejk
 improve|poprawiać (się)|I want to [improve] my English.|Chcę poprawić mój angielski.|ymprowuw
-practise|ćwiczyć|I [practise] every day.|Ćwiczę codziennie.|prektys
+practice|ćwiczyć|I [practice] every day.|Ćwiczę codziennie.|prektys
 explain|wyjaśniać|Can you [explain] this?|Możesz to wyjaśnić?|yksplejn
 prefer|woleć|I [prefer] tea to coffee.|Wolę herbatę niż kawę.|pryfer
 manage|dawać radę, zarządzać|I can [manage] by myself.|Dam sobie radę sama.|menydż
@@ -269,11 +269,11 @@ finally|w końcu|[Finally] we arrived.|W końcu dotarliśmy.|fajnly
 actually|właściwie|[Actually], I am not hungry.|Właściwie nie jestem głodna.|ekczuly
 by the way|à propos|[By the way], where is Tom?|À propos, gdzie jest Tom?|baj dhe łej
 anyway|w każdym razie|[Anyway], thank you.|W każdym razie, dziękuję.|enyłej
-of course|oczywiście|[Of course] I can help.|Oczywiście, mogę pomóc.|ow kors
+of course|oczywiście|[Of course] I can help.|Oczywiście, mogę pomóc.|ew kors
 I mean|mam na myśli|[I mean], it is fine.|To znaczy, jest w porządku.|aj min
 you know|wiesz|It is, [you know], difficult.|To jest, wiesz, trudne.|ju nou
 well|no cóż, dobrze|[Well], let me think.|No cóż, niech pomyślę.|łel
-although|chociaż|[Although] it rains, we go out.|Chociaż pada, wychodzimy.|olddhou
+although|chociaż|[Although] it rains, we go out.|Chociaż pada, wychodzimy.|oldhou
 if|jeśli|[If] it rains, we stay home.|Jeśli będzie padać, zostajemy w domu.|yf
 before|przed, zanim|Wash your hands [before] dinner.|Umyj ręce przed obiadem.|byfor
 after|po, po tym jak|Call me [after] dinner.|Zadzwoń po obiedzie.|efter

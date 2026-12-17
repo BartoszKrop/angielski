@@ -134,7 +134,7 @@ Ten pokój jest większy niż mój.|This room is bigger than mine.|bigger than
 To jest najlepszy hotel w mieście.|This is the best hotel in the town.##This is the best hotel in the city.|the best
 Mój wnuk jest wyższy od mojej córki.|My grandson is taller than my daughter.|taller than
 Ta zupa jest smaczniejsza niż wczoraj.|This soup is tastier than yesterday.##This soup is more delicious than yesterday.|
-Podróże są droższe niż kiedyś.|Travelling is more expensive than before.##Travel is more expensive than it used to be.|more + długie przymiotniki
+Podróże są droższe niż kiedyś.|Traveling is more expensive than before.##Travel is more expensive than it used to be.|more + długie przymiotniki
 Zrobiłam zdjęcie z widokiem na góry.|I took a photo of the mountains.##I took a photo with a view of the mountains.|took
 `);
 
@@ -155,7 +155,7 @@ Uczę się angielskiego od września.|I have been learning English since Septemb
 Chociaż jest późno, nie jestem zmęczona.|Although it is late, I am not tired.##Although it's late, I'm not tired.|although
 Nie mogę przyjść, ponieważ jestem chora.|I can't come because I am sick.##I cannot come because I'm sick.|because
 Chcę poprawić mój angielski, żeby rozmawiać z wnukami.|I want to improve my English so that I can talk to my grandchildren.##I want to improve my English to talk with my grandchildren.|so that
-Zawsze marzyłam o podróży do Szkocji.|I have always dreamed of travelling to Scotland.##I've always dreamed of traveling to Scotland.|dream of + ing
+Zawsze marzyłam o podróży do Szkocji.|I have always dreamed of traveling to Scotland.##I've always dreamed of traveling to Scotland.|dream of + ing
 Ten dom został zbudowany sto lat temu.|This house was built a hundred years ago.##This house was built one hundred years ago.|was built
 Powiedziała, że przyjedzie jutro.|She said that she would come tomorrow.##She said she'd come tomorrow.|
 Nie wiem, czy mam czas.|I don't know if I have time.##I do not know whether I have time.|if

@@ -88,7 +88,7 @@ wine|wino|A glass of red [wine].|Kieliszek czerwonego wina.|łajn
 addDeck('czas','Czas i pogoda','A1',`
 time|czas, godzina|What [time] is it?|Która jest godzina?|tajm
 today|dziś|I am free [today].|Dziś jestem wolna.|tudej
-tomorrow|jutro|See you [tomorrow].|Do zobaczenia jutro.|tumorou
+tomorrow|jutro|See you [tomorrow].|Do zobaczenia jutro.|tumarou
 yesterday|wczoraj|I was sick [yesterday].|Wczoraj byłam chora.|jesterdej
 now|teraz|I am busy [now].|Jestem teraz zajęta.|nau
 morning|rano, poranek|Good [morning]!|Dzień dobry!|mornyn
@@ -103,7 +103,7 @@ hour|godzina (60 min)|One [hour] is 60 minutes.|Godzina to 60 minut.|auer
 minute|minuta|Wait a [minute].|Poczekaj chwilę.|mynyt
 early|wcześnie|I get up [early].|Wstaję wcześnie.|erly
 late|późno, spóźniony|I am [late].|Jestem spóźniona.|lejt
-always|zawsze|I [always] drink tea.|Zawsze piję herbatę.|ołłejz
+always|zawsze|I [always] drink tea.|Zawsze piję herbatę.|olłejz
 usually|zwykle|I [usually] walk to work.|Zwykle chodzę do pracy pieszo.|juzuałly
 often|często|We [often] visit them.|Często ich odwiedzamy.|ofn
 sometimes|czasami|[Sometimes] I cook fish.|Czasami gotuję rybę.|samtajmz
@@ -117,7 +117,7 @@ cloud|chmura|There is a big [cloud].|Jest wielka chmura.|klaud
 hot|gorący, upalny|It is [hot] today.|Dziś jest gorąco.|hat
 cold|zimny|The water is [cold].|Woda jest zimna.|kould
 warm|ciepły|The room is [warm].|W pokoju jest ciepło.|łorm
-spring|wiosna|[Spring] is my favourite.|Wiosna jest moją ulubioną porą.|spryn
+spring|wiosna|[Spring] is my favorite.|Wiosna jest moją ulubioną porą.|spryn
 summer|lato|We swim in [summer].|Latem pływamy.|samer
 fall|jesień|The leaves change color in the [fall].|Jesienią liście zmieniają kolor.|fol
 winter|zima|[Winter] is long.|Zima jest długa.|łynter
@@ -240,7 +240,7 @@ far|daleko|The station is [far].|Dworzec jest daleko.|far
 straight on|prosto|Go [straight on].|Idź prosto.|strejt an
 turn|skręcać|[Turn] left.|Skręć w lewo.|tern
 here|tutaj|I live [here].|Mieszkam tutaj.|hir
-there|tam|The bank is [there].|Bank jest tam.|dzer
+there|tam|The bank is [there].|Bank jest tam.|dher
 next to|obok|The bank is [next to] the store.|Bank jest obok sklepu.|nekst tu
 opposite|naprzeciwko|The park is [opposite] the church.|Park jest naprzeciwko kościoła.|apozyt
 behind|za|The garden is [behind] the house.|Ogród jest za domem.|byhajnd

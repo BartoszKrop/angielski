@@ -11,7 +11,7 @@ q:[['Ile lat ma Anna?','50',['40','50','60']],['Kim jest córka Anny?','nauczyci
 {id:'r2',title:'Dom Sue',lvl:'A1',
 en:`Sue lives in a small house near the sea. There is a big garden behind the house.
 In the kitchen there is a table and four chairs. There is a cat on the sofa.
-Every morning Sue drinks tea in the garden. She says, "This is my favourite place."`,
+Every morning Sue drinks tea in the garden. She says, "This is my favorite place."`,
 pl:`Sue mieszka w małym domu blisko morza. Za domem jest duży ogród.
 W kuchni jest stół i cztery krzesła. Na kanapie jest kot.
 Co rano Sue pije herbatę w ogrodzie. Mówi: "To moje ulubione miejsce."`,
