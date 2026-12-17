@@ -25,7 +25,7 @@ const deckInfo=id=>VOCAB.find(d=>d.id===id);
 
 /* ---------- zapis postępów ---------- */
 const KEY=PKEY||'angielski.guest';
-const DEFAULT={srs:{},days:{},met:{},goal:20,rate:0.85,accent:'en-GB',fs:2,newN:6,showPron:true,rev:false,seen:{},stars:{},mistakes:[]};
+const DEFAULT={srs:{},days:{},met:{},goal:20,rate:0.85,accent:'en-US',fs:2,newN:6,showPron:true,rev:false,seen:{},stars:{},mistakes:[]};
 let S;
 try{S=Object.assign(structuredClone(DEFAULT),JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){S=structuredClone(DEFAULT);}
 let storageOk=true;
@@ -75,9 +75,10 @@ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 /* ---------- porównywanie odpowiedzi (z rozwijaniem skrótów: I'm = I am) ---------- */
 const CONTR=[["i'm","i am"],["you're","you are"],["he's","he is"],["she's","she is"],["it's","it is"],["we're","we are"],["they're","they are"],["isn't","is not"],["aren't","are not"],["don't","do not"],["doesn't","does not"],["didn't","did not"],["can't","can not"],["cannot","can not"],["won't","will not"],["wasn't","was not"],["weren't","were not"],["haven't","have not"],["hasn't","has not"],["i'd","i would"],["i'll","i will"],["i've","i have"],["you'll","you will"],["we'll","we will"],["let's","let us"],["there's","there is"],["that's","that is"],["what's","what is"],["where's","where is"],["mustn't","must not"],["shouldn't","should not"],["couldn't","could not"],["wouldn't","would not"]];
 const fold=s=>String(s).toLowerCase().replace(/[’‘`]/g,"'");
+const UKUS={colour:'color',centre:'center',favourite:'favorite',neighbour:'neighbor',travelling:'traveling',travelled:'traveled',theatre:'theater',grey:'gray',programme:'program',organise:'organize',realise:'realize',practise:'practice',metre:'meter',kilometre:'kilometer',licence:'license'};
 const norm=s=>{let t=' '+fold(s).replace(/\([^)]*\)/g,' ').replace(/[.,!?;:"“”()\[\]…–—]/g,' ').replace(/\s+/g,' ')+' ';
   for(const [a,b] of CONTR)t=t.split(' '+a+' ').join(' '+b+' ');
-  return t.trim().split(' ').filter(Boolean);};
+  return t.trim().split(' ').filter(Boolean).map(w=>UKUS[w]||w);};
 const same=(a,b)=>norm(a).join(' ')===norm(b).join(' ');
 function diff(user,model){
   const a=norm(user),b=norm(model),n=a.length,m=b.length;

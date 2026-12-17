@@ -300,7 +300,7 @@ const vUstawienia=()=>{
   <label>Rozmiar tekstu${sel('fs',[[0,'Mały'],[1,'Średni'],[2,'Duży'],[3,'Bardzo duży']],S.fs)}</label>
   <label>Cel na dzień (kroków)${sel('goal',[10,15,20,30,40].map(n=>[n,n]),S.goal)}</label>
   <label>Nowych słówek w lekcji${sel('newN',[4,6,8,10].map(n=>[n,n]),S.newN)}</label>
-  <label>Akcent${sel('accent',[['en-GB','brytyjski'],['en-US','amerykański']],S.accent)}</label>
+  <label>Akcent${sel('accent',[['en-US','amerykański'],['en-GB','brytyjski']],S.accent)}</label>
   <label>Szybkość głosu${sel('rate',[[0.7,'Bardzo wolno'],[0.85,'Wolno'],[1,'Normalnie']],S.rate)}</label>
   <label class="switch"><input type="checkbox" id="pron" ${S.showPron?'checked':''}> Pokazuj zapis wymowy po polsku</label>
   <label class="switch"><input type="checkbox" id="rev" ${S.rev?'checked':''}> Fiszki: pytaj po polsku (trudniej)</label>
