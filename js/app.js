@@ -40,7 +40,7 @@ const vStart=()=>{
   const u=nextUnit(),due=dueWords().length,n=S.days[today()]||0,st=streak();
   const fact=FACTS[Math.floor(Date.now()/DAY)%FACTS.length];
   view.innerHTML=`<section class="hero"><small>${new Date().toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'})}</small>
-    <h1>Dzień dobry${ME?', '+esc(ME.name):''}!</h1>
+    <h1>Dzień dobry!</h1>
     <p>${u?`Dziś: jednostka ${u.n}, „${esc(u.title)}”.`:'Wszystkie jednostki za Tobą. Zostają powtórki.'}</p>
     <button class="btn warm big wide" id="go">Dzisiejsza lekcja</button>
     <p class="mini">${n>=S.goal?'Cel na dziś zrobiony.':`Cel na dziś: ${Math.min(n,S.goal)} z ${S.goal} kroków.`}</p></section>
@@ -304,12 +304,11 @@ const vUstawienia=()=>{
   <label class="switch"><input type="checkbox" id="pron" ${S.showPron?'checked':''}> Pokazuj zapis wymowy po polsku</label>
   <label class="switch"><input type="checkbox" id="rev" ${S.rev?'checked':''}> Fiszki: pytaj po polsku (trudniej)</label>
   <div class="row"><button class="btn" id="test">Sprawdź głos</button></div></div>
-  <div class="card"><h2>Profil: ${esc(ME?.name||'')}</h2><div class="row"><button class="btn" id="exp">Zapisz kopię postępów</button><label class="btn">Wczytaj kopię<input type="file" id="imp" accept=".json" hidden></label><button class="btn" id="out">Zmień profil</button><button class="btn danger" id="rst">Zacznij od zera</button></div></div>`;
+  <div class="card"><h2>Postępy</h2><div class="row"><button class="btn" id="exp">Zapisz kopię postępów</button><label class="btn">Wczytaj kopię<input type="file" id="imp" accept=".json" hidden></label><button class="btn danger" id="rst">Zacznij od zera</button></div></div>`;
   const bind=(id,fn)=>{$('#'+id).onchange=e=>{fn(e.target);save();};};
   bind('fs',t=>{S.fs=+t.value;applyFs();});bind('goal',t=>{S.goal=+t.value;updateChrome();});bind('newN',t=>S.newN=+t.value);bind('accent',t=>S.accent=t.value);bind('rate',t=>S.rate=+t.value);
   bind('pron',t=>S.showPron=t.checked);bind('rev',t=>S.rev=t.checked);
   $('#test').onclick=()=>speak('Hello! How are you today?');
-  $('#out').onclick=logout;
   $('#exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='angielski-'+today()+'.json';a.click();};
   $('#imp').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{S=Object.assign(structuredClone(DEFAULT),JSON.parse(t));save();toast('Wczytano.');setTimeout(()=>location.reload(),600);}catch(x){toast('To nie jest kopia postępów.');}});};
   $('#rst').onclick=()=>{if(confirm('Na pewno skasować wszystkie postępy tego profilu?')){S=structuredClone(DEFAULT);save();location.hash='#/start';location.reload();}};
