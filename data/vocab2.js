@@ -8,13 +8,13 @@ bathroom|łazienka|The [bathroom] is clean.|Łazienka jest czysta.|bathrum
 living room|salon|We watch TV in the [living room].|Oglądamy telewizję w salonie.|lywyn rum
 garden|ogród|I love my [garden].|Kocham mój ogród.|gardn
 door|drzwi|Please close the [door].|Proszę zamknąć drzwi.|dor
-window|okno|Open the [window], please.|Otwórz okno, proszę.|łyndou
+window|okno|Open the [window], please.|Otwórz okno, proszę.|łyndoł
 table|stół|The food is on the [table].|Jedzenie jest na stole.|tejbl
 chair|krzesło|Take a [chair].|Weź krzesło.|czer
 bed|łóżko|The [bed] is soft.|Łóżko jest miękkie.|bed
-sofa|kanapa|The cat sleeps on the [sofa].|Kot śpi na kanapie.|soufa
+sofa|kanapa|The cat sleeps on the [sofa].|Kot śpi na kanapie.|sołfa
 key|klucz|Where is my [key]?|Gdzie jest mój klucz?|ki
-phone|telefon|My [phone] is new.|Mój telefon jest nowy.|foun
+phone|telefon|My [phone] is new.|Mój telefon jest nowy.|fołn
 television|telewizor|The [television] is on.|Telewizor jest włączony.|telywyżn
 lamp|lampa|Turn on the [lamp].|Włącz lampę.|lemp
 book|książka|I read a [book] every week.|Czytam książkę co tydzień.|buk
@@ -31,9 +31,9 @@ washing machine|pralka|The [washing machine] is broken.|Pralka jest zepsuta.|ło
 fridge|lodówka|The milk is in the [fridge].|Mleko jest w lodówce.|frydż
 clock|zegar|The [clock] is slow.|Zegar się spóźnia.|klok
 towel|ręcznik|Here is a clean [towel].|Oto czysty ręcznik.|tałel
-soap|mydło|I need [soap].|Potrzebuję mydła.|soup
+soap|mydło|I need [soap].|Potrzebuję mydła.|sołp
 shower|prysznic|I take a [shower] every morning.|Co rano biorę prysznic.|szaur
-money|pieniądze|I have no [money] today.|Dziś nie mam pieniędzy.|many
+money|pieniądze|I have no [money] today.|Dziś nie mam pieniędzy.|mani
 wall|ściana|There is a clock on the [wall].|Na ścianie jest zegar.|łol
 floor|podłoga, piętro|The [floor] is cold.|Podłoga jest zimna.|flor
 street|ulica|My [street] is quiet.|Moja ulica jest cicha.|strit
@@ -54,7 +54,7 @@ cheese|ser|I love [cheese].|Uwielbiam ser.|czyz
 egg|jajko|I eat an [egg] for breakfast.|Jem jajko na śniadanie.|eg
 milk|mleko|A glass of [milk], please.|Szklankę mleka, proszę.|mylk
 tea|herbata|I drink [tea] with lemon.|Piję herbatę z cytryną.|ti
-coffee|kawa|A [coffee] with milk, please.|Kawę z mlekiem, proszę.|kofy
+coffee|kawa|A [coffee] with milk, please.|Kawę z mlekiem, proszę.|kofi
 juice|sok|Orange [juice], please.|Sok pomarańczowy, proszę.|dżus
 sugar|cukier|No [sugar], thank you.|Bez cukru, dziękuję.|szuger
 salt|sól|Pass the [salt], please.|Podaj sól, proszę.|solt
@@ -62,19 +62,19 @@ meat|mięso|I don't eat [meat].|Nie jem mięsa.|mit
 chicken|kurczak|[Chicken] with rice.|Kurczak z ryżem.|czykyn
 fish|ryba|We eat [fish] on Friday.|W piątek jemy rybę.|fysz
 rice|ryż|I like [rice].|Lubię ryż.|rajs
-potato~potatoes|ziemniak|[Potatoes] are cheap.|Ziemniaki są tanie.|poteitou
+potato~potatoes|ziemniak|[Potatoes] are cheap.|Ziemniaki są tanie.|potejtoł
 soup|zupa|The [soup] is hot.|Zupa jest gorąca.|sup
 salad|sałatka|A green [salad], please.|Zieloną sałatkę, proszę.|selad
 vegetable|warzywo|Eat your [vegetables].|Jedz swoje warzywa.|wedżtabl
 fruit|owoc, owoce|I eat [fruit] every day.|Jem owoce codziennie.|frut
 apple|jabłko|An [apple] a day.|Jedno jabłko dziennie.|apl
 banana|banan|The [banana] is yellow.|Banan jest żółty.|banana
-tomato~tomatoes|pomidor|A fresh [tomato].|Świeży pomidor.|tomejtou
+tomato~tomatoes|pomidor|A fresh [tomato].|Świeży pomidor.|tomejtoł
 onion|cebula|I cut the [onion].|Kroję cebulę.|anjon
 cake|ciasto, tort|A piece of [cake], please.|Kawałek ciasta, proszę.|kejk
 sweet|słodki, słodycz|The tea is too [sweet].|Herbata jest za słodka.|słit
-hungry|głodny|I am [hungry].|Jestem głodna.|hangry
-thirsty|spragniony|I am [thirsty].|Chce mi się pić.|thersty
+hungry|głodny|I am [hungry].|Jestem głodna.|hangri
+thirsty|spragniony|I am [thirsty].|Chce mi się pić.|thersti
 delicious|pyszny|The cake is [delicious].|Ciasto jest pyszne.|dylyszys
 menu|menu, jadłospis|Can I see the [menu]?|Mogę zobaczyć menu?|menju
 check|rachunek (w restauracji)|The [check], please.|Poproszę rachunek.|czek
@@ -101,21 +101,21 @@ month|miesiąc|Next [month] I travel.|W przyszłym miesiącu jadę w podróż.|m
 year|rok|This [year] is good.|Ten rok jest dobry.|jir
 hour|godzina (60 min)|One [hour] is 60 minutes.|Godzina to 60 minut.|auer
 minute|minuta|Wait a [minute].|Poczekaj chwilę.|mynyt
-early|wcześnie|I get up [early].|Wstaję wcześnie.|erly
+early|wcześnie|I get up [early].|Wstaję wcześnie.|erli
 late|późno, spóźniony|I am [late].|Jestem spóźniona.|lejt
 always|zawsze|I [always] drink tea.|Zawsze piję herbatę.|olłejz
-usually|zwykle|I [usually] walk to work.|Zwykle chodzę do pracy pieszo.|juzuałly
+usually|zwykle|I [usually] walk to work.|Zwykle chodzę do pracy pieszo.|juzuali
 often|często|We [often] visit them.|Często ich odwiedzamy.|ofn
 sometimes|czasami|[Sometimes] I cook fish.|Czasami gotuję rybę.|samtajmz
 never|nigdy|I [never] drink beer.|Nigdy nie piję piwa.|newer
 weather|pogoda|The [weather] is nice.|Pogoda jest ładna.|wedher
 sun|słońce|The [sun] is warm.|Słońce jest ciepłe.|san
 rain|deszcz|I like the [rain].|Lubię deszcz.|rejn
-snow|śnieg|There is [snow] in the mountains.|W górach jest śnieg.|snou
+snow|śnieg|There is [snow] in the mountains.|W górach jest śnieg.|snoł
 wind|wiatr|The [wind] is strong.|Wiatr jest silny.|łynd
 cloud|chmura|There is a big [cloud].|Jest wielka chmura.|klaud
 hot|gorący, upalny|It is [hot] today.|Dziś jest gorąco.|hot
-cold|zimny|The water is [cold].|Woda jest zimna.|kould
+cold|zimny|The water is [cold].|Woda jest zimna.|kołld
 warm|ciepły|The room is [warm].|W pokoju jest ciepło.|łorm
 spring|wiosna|[Spring] is my favorite.|Wiosna jest moją ulubioną porą.|spryn
 summer|lato|We swim in [summer].|Latem pływamy.|samer
@@ -127,7 +127,7 @@ addDeck('cz1','Podstawowe czasowniki','A1',`
 be~am/is/are, was/were, been|być|I want to [be] happy.|Chcę być szczęśliwa.|bi
 have~has, had, had|mieć|I [have] two sons.|Mam dwóch synów.|hew
 do~does, did, done|robić|What do you [do]?|Czym się zajmujesz?|du
-go~went, gone|iść, jechać|I [go] to the store.|Idę do sklepu.|gou
+go~went, gone|iść, jechać|I [go] to the store.|Idę do sklepu.|goł
 come~came, come|przychodzić|Please [come] in.|Proszę wejść.|kam
 want|chcieć|I [want] some tea.|Chcę trochę herbaty.|łont
 like|lubić|I [like] flowers.|Lubię kwiaty.|lajk
@@ -142,7 +142,7 @@ say~said, said|powiedzieć|What did you [say]?|Co powiedziałeś?|sej
 tell~told, told|powiedzieć komuś|[Tell] me, please.|Powiedz mi, proszę.|tel
 ask|pytać, prosić|I [ask] a question.|Zadaję pytanie.|ask
 answer|odpowiadać, odpowiedź|Please [answer] me.|Proszę mi odpowiedzieć.|anser
-know~knew, known|znać, wiedzieć|I [know] him well.|Dobrze go znam.|nou
+know~knew, known|znać, wiedzieć|I [know] him well.|Dobrze go znam.|noł
 think~thought, thought|myśleć|I [think] it is good.|Myślę, że to dobre.|thynk
 understand~understood, understood|rozumieć|I [understand] you.|Rozumiem cię.|anderstend
 learn|uczyć się|I [learn] English.|Uczę się angielskiego.|lern
@@ -156,8 +156,8 @@ get~got, got|dostać, stać się|I [get] a letter.|Dostaję list.|get
 buy~bought, bought|kupować|I [buy] bread.|Kupuję chleb.|baj
 sell~sold, sold|sprzedawać|They [sell] fruit.|Oni sprzedają owoce.|sel
 pay~paid, paid|płacić|I [pay] with a card.|Płacę kartą.|pej
-open|otwierać, otwarty|[Open] the door, please.|Otwórz drzwi, proszę.|oupn
-close|zamykać|Please [close] the window.|Proszę zamknąć okno.|klouz
+open|otwierać, otwarty|[Open] the door, please.|Otwórz drzwi, proszę.|ołpn
+close|zamykać|Please [close] the window.|Proszę zamknąć okno.|klołz
 wait|czekać|Please [wait] here.|Proszę tu poczekać.|łejt
 stop|zatrzymać (się)|[Stop] here, please.|Zatrzymaj się tutaj, proszę.|stop
 start|zaczynać|The movie will [start] soon.|Film wkrótce się zacznie.|start
@@ -186,40 +186,40 @@ tall|wysoki|My son is [tall].|Mój syn jest wysoki.|tol
 new|nowy|I have a [new] phone.|Mam nowy telefon.|nu
 beautiful|piękny|The view is [beautiful].|Widok jest piękny.|bjutyfl
 nice|miły, ładny|She is a [nice] woman.|To miła kobieta.|najs
-happy|szczęśliwy|I am [happy] today.|Jestem dziś szczęśliwa.|hepy
+happy|szczęśliwy|I am [happy] today.|Jestem dziś szczęśliwa.|hepi
 sad|smutny|He is [sad].|On jest smutny.|sed
 tired|zmęczony|I am [tired].|Jestem zmęczona.|tajrd
 sick|chory|My husband is [sick].|Mój mąż jest chory.|syk
-busy|zajęty|I am very [busy].|Jestem bardzo zajęta.|byzy
+busy|zajęty|I am very [busy].|Jestem bardzo zajęta.|bizi
 free|wolny, darmowy|I am [free] on Sunday.|W niedzielę jestem wolna.|fri
-easy|łatwy|English is [easy] for me.|Angielski jest dla mnie łatwy.|izy
+easy|łatwy|English is [easy] for me.|Angielski jest dla mnie łatwy.|izi
 difficult|trudny|This word is [difficult].|To słowo jest trudne.|dyfykalt
 cheap|tani|The bread is [cheap].|Chleb jest tani.|czip
-expensive|drogi|This coat is [expensive].|Ten płaszcz jest drogi.|ykspensyw
+expensive|drogi|This coat is [expensive].|Ten płaszcz jest drogi.|ekspensyw
 fast|szybki|The train is [fast].|Pociąg jest szybki.|fast
-slow|wolny|The bus is [slow].|Autobus jest wolny.|słou
-dirty|brudny|The car is [dirty].|Samochód jest brudny.|derty
+slow|wolny|The bus is [slow].|Autobus jest wolny.|sloł
+dirty|brudny|The car is [dirty].|Samochód jest brudny.|derti
 full|pełny|The bag is [full].|Torba jest pełna.|ful
-empty|pusty|The glass is [empty].|Szklanka jest pusta.|empty
-closed|zamknięty|The bank is [closed].|Bank jest zamknięty.|klouzd
+empty|pusty|The glass is [empty].|Szklanka jest pusta.|empti
+closed|zamknięty|The bank is [closed].|Bank jest zamknięty.|klołzd
 right|prawy, dobry|Turn [right] here.|Skręć tutaj w prawo.|rajt
 left|lewy|Turn [left] at the corner.|Skręć w lewo na rogu.|left
-heavy|ciężki|The suitcase is [heavy].|Walizka jest ciężka.|hewy
+heavy|ciężki|The suitcase is [heavy].|Walizka jest ciężka.|hewi
 light|lekki, światło|The bag is [light].|Torba jest lekka.|lajt
 quiet|cichy|The street is [quiet].|Ulica jest cicha.|kłajet
 loud|głośny|The music is [loud].|Muzyka jest głośna.|laud
-very|bardzo|It is [very] good.|To jest bardzo dobre.|wery
+very|bardzo|It is [very] good.|To jest bardzo dobre.|weri
 too|za, też|It is [too] hot.|Jest za gorąco.|tu
 `);
 
 addDeck('miasto','Miasto i transport','A1',`
 town|miasto, miasteczko|Our [town] is small.|Nasze miasteczko jest małe.|taun
-city~cities|miasto (duże)|London is a big [city].|Londyn to duże miasto.|sydy
+city~cities|miasto (duże)|London is a big [city].|Londyn to duże miasto.|siti
 store|sklep|The [store] is open.|Sklep jest otwarty.|stor
 market|targ, rynek|I buy fruit at the [market].|Owoce kupuję na targu.|markyt
 bank|bank|The [bank] is near.|Bank jest blisko.|bejnk
-post office|poczta|Where is the [post office]?|Gdzie jest poczta?|poust ofys
-pharmacy|apteka|The [pharmacy] is on the corner.|Apteka jest na rogu.|farmasy
+post office|poczta|Where is the [post office]?|Gdzie jest poczta?|połst ofys
+pharmacy|apteka|The [pharmacy] is on the corner.|Apteka jest na rogu.|farmasi
 hospital|szpital|The [hospital] is far.|Szpital jest daleko.|hospytl
 church|kościół|The [church] is old.|Kościół jest stary.|czercz
 school|szkoła|The [school] is big.|Szkoła jest duża.|skul
@@ -228,10 +228,10 @@ station|stacja, dworzec|The [station] is near.|Dworzec jest blisko.|stejszn
 airport|lotnisko|The [airport] is big.|Lotnisko jest duże.|erport
 bus|autobus|I take the [bus].|Jadę autobusem.|bas
 train|pociąg|The [train] is late.|Pociąg się spóźnia.|trejn
-taxi|taksówka|I need a [taxi].|Potrzebuję taksówki.|taksy
+taxi|taksówka|I need a [taxi].|Potrzebuję taksówki.|taksi
 bicycle|rower|I ride a [bicycle].|Jeżdżę na rowerze.|bajsykl
 ticket|bilet|One [ticket], please.|Jeden bilet, proszę.|tykyt
-road|droga|The [road] is long.|Droga jest długa.|roud
+road|droga|The [road] is long.|Droga jest długa.|rołd
 bridge|most|Cross the [bridge].|Przejdź przez most.|brydż
 corner|róg|Turn left at the [corner].|Skręć w lewo na rogu.|korner
 map|mapa|I have a [map].|Mam mapę.|mep
@@ -244,7 +244,7 @@ there|tam|The bank is [there].|Bank jest tam.|dher
 next to|obok|The bank is [next to] the store.|Bank jest obok sklepu.|nekst tu
 opposite|naprzeciwko|The park is [opposite] the church.|Park jest naprzeciwko kościoła.|opozyt
 behind|za|The garden is [behind] the house.|Ogród jest za domem.|byhajnd
-in front of|przed|The car is [in front of] the house.|Samochód stoi przed domem.|yn frant ew
+in front of|przed|The car is [in front of] the house.|Samochód stoi przed domem.|yn frant ow
 `);
 
 addDeck('pyt','Pytania i małe słówka','A1',`
@@ -255,7 +255,7 @@ who|kto|[Who] is that?|Kto to jest?|hu
 why|dlaczego|[Why] are you sad?|Dlaczego jesteś smutna?|łaj
 how|jak|[How] are you?|Jak się masz?|hau
 how much|ile (kosztuje)|[How much] is this?|Ile to kosztuje?|hau macz
-how many|ile (sztuk)|[How many] children do you have?|Ile masz dzieci?|hau meny
+how many|ile (sztuk)|[How many] children do you have?|Ile masz dzieci?|hau meni
 which|który|[Which] bus goes to town?|Który autobus jedzie do miasta?|łycz
 and|i|Tea [and] coffee.|Herbata i kawa.|end
 or|lub|Tea [or] coffee?|Herbata czy kawa?|or
@@ -273,10 +273,10 @@ under|pod|The cat is [under] the table.|Kot jest pod stołem.|ander
 this|ten, to|[This] is my husband.|To jest mój mąż.|dhys
 that|tamten, tamto|[That] is my house.|To jest mój dom.|dhet
 some|trochę, kilka|I need [some] bread.|Potrzebuję trochę chleba.|sam
-a lot of|dużo|We have [a lot of] time.|Mamy dużo czasu.|a lot ow
-a little|trochę, mało|I speak [a little] English.|Mówię trochę po angielsku.|a lytl
+a lot of|dużo|We have [a lot of] time.|Mamy dużo czasu.|e lot ow
+a little|trochę, mało|I speak [a little] English.|Mówię trochę po angielsku.|e lytl
 all|wszystko, wszyscy|[All] is fine.|Wszystko jest dobrze.|ol
-very much|bardzo|Thank you [very much].|Dziękuję bardzo.|wery macz
-really|naprawdę|It is [really] good.|To jest naprawdę dobre.|ryly
+very much|bardzo|Thank you [very much].|Dziękuję bardzo.|weri macz
+really|naprawdę|It is [really] good.|To jest naprawdę dobre.|rili
 maybe|może|[Maybe] tomorrow.|Może jutro.|mejbi
 `);
