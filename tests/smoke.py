@@ -61,6 +61,11 @@ try:
     with pg.expect_download():pg.click('#bk')
     pg.reload();pg.wait_for_selector('.hero')
     if pg.query_selector('#bk'):errs.append('przypomnienie o kopii nie znika')
+    # porównanie zdań zachowuje wielkie litery, ale ich nie wymaga
+    d=pg.evaluate("diff(\"I'm from poland\",'I am from Poland.')")
+    text=lambda h:pg.evaluate("h=>{const e=document.createElement('p');e.innerHTML=h;return e.textContent}",h)
+    if text(d['good'])!='I am from Poland' or text(d['you'])!='I am from poland' or d['score']!=1:errs.append('porównanie: %s'%d)
+    if not pg.evaluate("same('i like tea.','I like tea')"):errs.append('wielkość liter liczy się przy porównaniu')
     # słówko dotknięte w czytance
     pg.goto(base+'#/czytanki/r1');pg.reload();pg.click('.w >> nth=0');pg.wait_for_selector('#pop:not([hidden])')
     b.close()
