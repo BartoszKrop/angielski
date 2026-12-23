@@ -37,6 +37,19 @@ const vKoniec=()=>{SES=null;
   view.innerHTML=head('Lekcja skończona','','start')+`<div class="card center"><p class="big">Dobra robota. Na dziś wystarczy, ale możesz zrobić więcej.</p><p class="muted">Dzisiaj: ${n} z ${S.goal} kroków.</p>
   <div class="row center"><a class="btn primary big" href="#/start">Na start</a><a class="btn big" href="#/cwicz">Dodatkowe ćwiczenia</a></div></div>`;};
 
+/* @@KOPIA: łagodne przypomnienie o kopii postępów raz na 2 tygodnie */
+function backup(){
+  S.backupAt=Date.now();S.remindDay=null;save();
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='angielski-'+today()+'.json';a.click();
+}
+function backupDue(){
+  if(!Object.keys(S.srs).length)return false;
+  if(S.remindDay===today())return true;
+  const first=Object.keys(S.days).sort()[0],since=first?new Date(first+'T12:00').getTime():Date.now();
+  if(Date.now()-Math.max(since,S.backupAt||0,S.remindAt||0)<14*DAY)return false;
+  S.remindAt=Date.now();S.remindDay=today();save();return true;
+}
+
 /* ================= START ================= */
 const vStart=()=>{
   const u=nextUnit(),due=dueWords().length,n=S.days[today()]||0,st=streak();
@@ -49,9 +62,11 @@ const vStart=()=>{
     <div class="card"><b>${st}</b><span>${st===1?'dzień nauki z rzędu':'dni nauki z rzędu'}</span></div>
     <div class="card"><b>${Object.keys(S.srs).length}</b><span>poznanych słówek</span></div>
     <a class="card" href="#/fiszki/due"><b>${due}</b><span>do powtórki</span></a></section>
+  ${backupDue()?'<section class="card remind"><p>Warto co jakiś czas zapisać kopię postępów, żeby nic nie przepadło.</p><button class="btn wide" id="bk">Zapisz kopię</button></section>':''}
   <div class="grid"><a class="card tile" href="#/sciezka"><h3>Cała ścieżka</h3><p>19 jednostek od zera do B1</p></a><a class="card tile" href="#/wymowa"><h3>Wymowa</h3><p>alfabet, trudne dźwięki</p></a></div>
   ${storageOk?'':'<p class="note">Przeglądarka nie pozwala zapisać postępów.</p>'}`;
   $('#go').onclick=startLesson;
+  const bk=$('#bk');if(bk)bk.onclick=()=>{backup();$('.remind').remove();toast('Kopia zapisana w pobranych plikach.');};
 };
 
 /* ================= ŚCIEŻKA ================= */
@@ -319,7 +334,7 @@ const vUstawienia=()=>{
   bind('fs',t=>{S.fs=+t.value;applyFs();});bind('goal',t=>{S.goal=+t.value;updateChrome();});bind('newN',t=>S.newN=+t.value);bind('accent',t=>S.accent=t.value);bind('rate',t=>S.rate=+t.value);
   bind('pron',t=>S.showPron=t.checked);bind('rev',t=>S.rev=t.checked);
   $('#test').onclick=()=>speak('Hello! How are you today?');
-  $('#exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='angielski-'+today()+'.json';a.click();};
+  $('#exp').onclick=backup;
   $('#imp').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{S=Object.assign(structuredClone(DEFAULT),JSON.parse(t));save();toast('Wczytano.');setTimeout(()=>location.reload(),600);}catch(x){toast('To nie jest kopia postępów.');}});};
   $('#rst').onclick=()=>{if(confirm('Na pewno skasować wszystkie postępy tego profilu?')){S=structuredClone(DEFAULT);save();location.hash='#/start';location.reload();}};
 };
@@ -352,4 +367,6 @@ document.addEventListener('click',e=>{
     pop.hidden=false;return;}
   if(e.target.closest('#pop .x')||!e.target.closest('#pop'))$('#pop').hidden=true;
 });
+// prośba, żeby przeglądarka nie usuwała postępów przy braku miejsca
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});

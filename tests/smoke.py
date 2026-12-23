@@ -55,6 +55,12 @@ try:
       else:break
       pg.wait_for_timeout(80)
     wroc('koniec lekcji')
+    # przypomnienie o kopii: po 2 tygodniach nauki, znika po zapisaniu
+    stare="localStorage.setItem('angielski.v1',JSON.stringify({srs:{'a0:hello':{ivl:1,due:0}},days:{'2026-01-01':3}}))"
+    pg.evaluate(stare);pg.goto(base+'#/start');pg.reload()
+    with pg.expect_download():pg.click('#bk')
+    pg.reload();pg.wait_for_selector('.hero')
+    if pg.query_selector('#bk'):errs.append('przypomnienie o kopii nie znika')
     # słówko dotknięte w czytance
     pg.goto(base+'#/czytanki/r1');pg.reload();pg.click('.w >> nth=0');pg.wait_for_selector('#pop:not([hidden])')
     b.close()
