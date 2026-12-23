@@ -352,13 +352,21 @@ const vCzytanki=(id,sub)=>{
 
 /* ================= WYMOWA ================= */
 const spellOut=w=>w.toLowerCase().split('').filter(c=>LETTERSAY[c]).map(c=>(c==='z'&&S.accent==='en-US')?'zee':LETTERSAY[c]).join(', ');
-const vWymowa=()=>{
-  view.innerHTML=head('Wymowa','Przy każdym słówku w aplikacji jest zapis wymowy po polsku. Tutaj najważniejsze zasady.','wiecej')+`
-  <section class="card"><h2>Alfabet</h2><p class="muted">Dotknij litery, żeby usłyszeć. Pod literą jest jej nazwa po polsku.</p><div class="alpha">${ALPHABET.map(([l,n])=>`<button class="letter" data-spell="${l}"><b>${l}</b><span>${n}</span></button>`).join('')}</div>
-  <p class="muted">Literowanie przez telefon: wpisz słowo i posłuchaj.</p><div class="row"><input id="sp" placeholder="np. Kowalska" autocapitalize="none"><button class="btn primary" id="spb">Przeliteruj</button></div></section>
-  ${SOUNDS.map(s=>`<section class="card"><h2>${esc(s[0])}</h2><p>${esc(s[1])}</p><div class="row">${s[2].map(x=>{const [w,p]=x.split('|');return `<button class="btn" data-say="${esc(w)}">${esc(w)} <span class="pr">${esc(p)}</span></button>`;}).join('')}</div></section>`).join('')}
-  <section class="card"><h2>Podobne słowa, inne znaczenie</h2><p class="muted">Dotknij, żeby posłuchać różnicy.</p>${MINIMAL.map(m=>`<div class="row pair"><button class="btn" data-say="${m[0]}">${m[0]} <span class="pr">${esc(m[1])}</span></button><span>≠</span><button class="btn" data-say="${m[2]}">${m[2]} <span class="pr">${esc(m[3])}</span></button></div>`).join('')}</section>`;
-  $('#spb').onclick=()=>{const w=$('#sp').value.trim();if(w)speak(spellOut(w),true);};
+const vWymowa=(part,nr)=>{
+  if(part==='alfabet'){
+    view.innerHTML=head('Alfabet','Dotknij litery, żeby usłyszeć. Pod literą jest jej nazwa po polsku.','wymowa')+`<div class="alpha">${ALPHABET.map(([l,n])=>`<button class="letter" data-spell="${l}"><b>${l}</b><span>${n}</span></button>`).join('')}</div>
+    <section class="card"><h2>Literowanie przez telefon</h2><p class="muted">Wpisz słowo i posłuchaj.</p><div class="row"><input id="sp" placeholder="np. Kowalska" autocapitalize="none" aria-label="Słowo do przeliterowania"><button class="btn primary wide" id="spb">Przeliteruj</button></div></section>`;
+    $('#spb').onclick=()=>{const w=$('#sp').value.trim();if(w)speak(spellOut(w),true);};return;
+  }
+  if(part==='dzwieki'){
+    const i=Math.min(SOUNDS.length-1,Math.max(0,+nr||0)),s=SOUNDS[i],last=i===SOUNDS.length-1;
+    view.innerHTML=head(esc(s[0]),`Dźwięk ${i+1} z ${SOUNDS.length}`,'wymowa')+`<div class="card"><p>${esc(s[1])}</p><div class="sounds">${s[2].map(x=>{const [w,p]=x.split('|');return `<button class="btn big" data-say="${esc(w)}">${esc(w)} <span class="pr">${esc(p)}</span></button>`;}).join('')}</div></div>
+    <div class="acts"><a class="btn primary big wide" href="#/${last?'wymowa':'wymowa/dzwieki/'+(i+1)}">${last?'Koniec':'Dalej →'}</a>${i?`<div class="cols"><a class="btn" href="#/wymowa/dzwieki/${i-1}">Poprzedni</a></div>`:''}</div>`;return;
+  }
+  if(part==='slowa'){
+    view.innerHTML=head('Podobne słowa','Brzmią podobnie, znaczą co innego. Dotknij, żeby posłuchać różnicy.','wymowa')+MINIMAL.map(m=>`<div class="pair2"><button class="btn" data-say="${m[0]}">${m[0]} <span class="pr">${esc(m[1])}</span></button><span>≠</span><button class="btn" data-say="${m[2]}">${m[2]} <span class="pr">${esc(m[3])}</span></button></div>`).join('');return;
+  }
+  view.innerHTML=head('Wymowa','Przy każdym słówku w aplikacji jest zapis wymowy po polsku. Tutaj najważniejsze zasady.','wiecej')+`<div class="grid">${tile('#/wymowa/alfabet','Alfabet','nazwy liter i literowanie')}${tile('#/wymowa/dzwieki/0','Trudne dźwięki',SOUNDS.length+' dźwięków, po jednym na ekranie')}${tile('#/wymowa/slowa','Podobne słowa','na przykład ship i sheep')}</div>`;
 };
 const vIdiomy=()=>{
   const tags=[...new Set(IDIOMS.map(x=>x.tag))];

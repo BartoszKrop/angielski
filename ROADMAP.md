@@ -37,7 +37,7 @@ Test: `python3 tests/smoke.py`. Struktura plików: `README.md`.
 
 - [x] 2026-12-23 E8. `[sonnet high]` Lekcja dnia prowadzi przez całą jednostkę. Dziś kolejny krok zależy od nowych słówek, więc po ostatnim słówku apka przeskakuje dalej i może pominąć dialog, czytankę lub gramatykę. Każda jednostka ma stałą listę części; następna zaczyna się po przejściu wszystkich. Na starcie i w ścieżce widać „część 3 z 7”. Nie kasuj dotychczasowych postępów.
 - [x] 2026-12-23 E9. `[sonnet high]` Pierwsze uruchomienie: trzy krótkie ekrany (co to jest, sprawdzenie głosu „Słyszysz Hello?”, wybór rozmiaru tekstu na żywym przykładzie), potem od razu pierwsza lekcja. Do tego krótka instrukcja dodania do ekranu głównego, osobno dla iPhone’a i Androida.
-- [ ] E10. `[sonnet high]` Wymowa ma ponad 8 ekranów przewijania. Podziel na: Alfabet, Trudne dźwięki (po jednym na ekranie, z „dalej”), Podobne słowa.
+- [x] 2026-12-23 E10. `[sonnet high]` Wymowa ma ponad 8 ekranów przewijania. Podziel na: Alfabet, Trudne dźwięki (po jednym na ekranie, z „dalej”), Podobne słowa.
 - [ ] E11. `[sonnet high]` Prostsze menu: zakładki Start, Ścieżka, Powtórki, Więcej. Ćwiczenia, słówka i reszta w „Więcej”, w grupach. Na ekranie jednostki kolejność z numerami i oznaczeniem, co zrobione, zamiast ośmiu równych kafelków.
 
 ### Opus
