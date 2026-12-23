@@ -6,7 +6,7 @@ I have a husband. His name is Marek. We have a son and a daughter.
 My son is a student. My daughter is a teacher. I love my family.`,
 pl:`Mam na imię Anna. Mam pięćdziesiąt lat. Mieszkam w Krakowie.
 Mam męża. Ma na imię Marek. Mamy syna i córkę.
-Mój syn jest studentem. Moja córka jest nauczycielką. Kocham moją rodzinę.`,
+Mój syn jest studentem. Moja córka jest nauczycielką. Kocham swoją rodzinę.`,
 q:[['Ile lat ma Anna?','50',['40','50','60']],['Kim jest córka Anny?','nauczycielką',['studentką','nauczycielką','lekarką']],['Gdzie mieszka Anna?','w Krakowie',['w Krakowie','w Londynie','w Gdańsku']]]},
 {id:'r2',title:'Dom Sue',lvl:'A1',
 en:`Sue lives in a small house near the sea. There is a big garden behind the house.
@@ -26,9 +26,9 @@ Po południu czyta książkę. Wieczorem ogląda telewizję z Markiem.`,
 q:[['O której Anna wstaje?','o siódmej',['o szóstej','o siódmej','o ósmej']],['Co Anna kupuje na targu?','chleb, jabłka i ser',['chleb, jabłka i ser','mleko i jajka','ryby i warzywa']],['Co robi wieczorem?','ogląda telewizję',['czyta książkę','ogląda telewizję','idzie na spacer']]]},
 {id:'r4',title:'W mieście',lvl:'A1',
 en:`Tom is in New York. He wants to find the post office. He asks a woman, "Excuse me, where is the post office?"
-"Go straight on," she says. "Then turn left at the bank. The post office is next to the church."
+"Go straight," she says. "Then turn left at the bank. The post office is next to the church."
 "Is it far?" asks Tom. "No, it is five minutes on foot." Tom says, "Thank you very much!"`,
-pl:`Tom jest w Londynie. Chce znaleźć pocztę. Pyta kobietę: "Przepraszam, gdzie jest poczta?"
+pl:`Tom jest w Nowym Jorku. Chce znaleźć pocztę. Pyta kobietę: "Przepraszam, gdzie jest poczta?"
 "Proszę iść prosto" mówi ona. "Potem skręcić w lewo przy banku. Poczta jest obok kościoła."
 "Czy to daleko?" pyta Tom. "Nie, to pięć minut pieszo." Tom mówi: "Bardzo dziękuję!"`,
 q:[['Czego szuka Tom?','poczty',['poczty','banku','kościoła']],['Gdzie skręcić?','w lewo przy banku',['w lewo przy banku','w prawo przy kościele','prosto']],['Jak daleko jest poczta?','5 minut pieszo',['5 minut pieszo','godzinę autobusem','10 minut samochodem']]]},
@@ -52,6 +52,6 @@ pl:`Droga Kasiu,
 Dziękuję za wiadomość i piękne zdjęcia. Jestem z ciebie bardzo dumna. Jeśli będziesz ciężko się uczyć, zdasz egzamin.
 Uczę się angielskiego od trzech miesięcy i już potrafię pisać krótkie listy. W przyszłym roku odwiedzę cię w Londynie. Mam nadzieję, że pójdziemy razem do muzeum.
 Bardzo za tobą tęsknię. Zadzwoń, proszę, gdy będziesz miała czas.
-Z miłością, Babcia`,
-q:[['Od jak dawna babcia uczy się angielskiego?','od trzech miesięcy',['od trzech miesięcy','od roku','od tygodnia']],['Dokąd babcia pojedzie w przyszłym roku?','do Londynu',['do Londynu','do Szkocji','do Krakowa']],['Czego babcia ma nadzieję?','pójść razem do muzeum',['pójść razem do muzeum','kupić nowy telefon','zamieszkać w Londynie']]]}
+Całuję, Babcia`,
+q:[['Od jak dawna babcia uczy się angielskiego?','od trzech miesięcy',['od trzech miesięcy','od roku','od tygodnia']],['Dokąd babcia pojedzie w przyszłym roku?','do Londynu',['do Londynu','do Szkocji','do Krakowa']],['Na co babcia ma nadzieję?','pójść razem do muzeum',['pójść razem do muzeum','kupić nowy telefon','zamieszkać w Londynie']]]}
 ];

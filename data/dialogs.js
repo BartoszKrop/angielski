@@ -29,7 +29,7 @@ Sue|This is the living room. There is a sofa and a television.|To jest salon. Je
 You|And where is the kitchen?|A gdzie jest kuchnia?
 Sue|The kitchen is there, next to the garden.|Kuchnia jest tam, obok ogrodu.
 You|You have a lovely garden!|Masz cudowny ogród!
-Sue|Thank you. Would you like some tea?|Dziękuję. Chciałabyś herbaty?
+Sue|Thank you. Would you like some tea?|Dziękuję. Napijesz się herbaty?
 You|Yes, please.|Tak, poproszę.
 `);
 
@@ -56,7 +56,7 @@ You|Good idea. See you later.|Dobry pomysł. Do zobaczenia.
 
 addDlg('droga','Pytam o drogę','W mieście',`
 You|Excuse me, where is the post office?|Przepraszam, gdzie jest poczta?
-Man|Go straight on, then turn left at the corner.|Proszę iść prosto, potem skręcić w lewo na rogu.
+Man|Go straight, then turn left at the corner.|Proszę iść prosto, potem skręcić w lewo na rogu.
 You|Is it far?|Czy to daleko?
 Man|No, it's about five minutes on foot.|Nie, około pięciu minut pieszo.
 You|Thank you very much.|Dziękuję bardzo.
@@ -68,8 +68,8 @@ addDlg('sklep','W sklepie z ubraniami','Sklep',`
 Assistant|Can I help you?|Mogę pomóc?
 You|Yes, I'm looking for a warm coat.|Tak, szukam ciepłego płaszcza.
 Assistant|What size are you?|Jaki ma pani rozmiar?
-You|I'm size 40. Can I try this one on?|Mam czterdziestkę. Mogę przymierzyć ten?
-Assistant|Of course. The changing room is over there.|Oczywiście. Przymierzalnia jest tam.
+You|I'm a medium. Can I try this one on?|Noszę rozmiar M. Mogę przymierzyć ten?
+Assistant|Of course. The fitting room is over there.|Oczywiście. Przymierzalnia jest tam.
 You|It's a little big. Do you have a smaller size?|Jest trochę za duży. Macie mniejszy rozmiar?
 Assistant|Yes, here you are.|Tak, proszę.
 You|Perfect. How much is it?|Idealny. Ile kosztuje?

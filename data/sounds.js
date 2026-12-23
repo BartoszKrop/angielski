@@ -1,5 +1,5 @@
 // Wymowa: alfabet, dźwięki, pary minimalne
-window.ALPHABET=[['A','ej'],['B','bi'],['C','si'],['D','di'],['E','i'],['F','ef'],['G','dżi'],['H','ejcz'],['I','aj'],['J','dżej'],['K','kej'],['L','el'],['M','em'],['N','en'],['O','ou'],['P','pi'],['Q','kju'],['R','ar'],['S','es'],['T','ti'],['U','ju'],['V','wi'],['W','dabl-ju'],['X','eks'],['Y','łaj'],['Z','zi']];
+window.ALPHABET=[['A','ej'],['B','bi'],['C','si'],['D','di'],['E','i'],['F','ef'],['G','dżi'],['H','ejcz'],['I','aj'],['J','dżej'],['K','kej'],['L','el'],['M','em'],['N','en'],['O','oł'],['P','pi'],['Q','kju'],['R','ar'],['S','es'],['T','ti'],['U','ju'],['V','wi'],['W','dabl-ju'],['X','eks'],['Y','łaj'],['Z','zi']];
 // [tytuł, wyjaśnienie, [przykłady: słowo|pron]]
 window.SOUNDS=[
 ['th (think, this)','Czubek języka lekko między zębami i wydychasz powietrze. Nie ma tego po polsku. Na początek wystarczy "s" albo "z".',['think|thynk','this|dhys','three|thri','mother|madher']],
@@ -15,7 +15,7 @@ window.SOUNDS=[
 ['Końcówka -ing','Czytamy lekko, prawie jak "yn", bez wyraźnego "g": morning (mornyn), meeting (mityn).',['morning|mornyn','meeting|mityn','shopping|szopyn','reading|ridyn']],
 ['Końcówka -ed','Czytamy jako t, d albo id: walked (łokt), played (plejd), wanted (łontyd).',['walked|łokt','played|plejd','wanted|łontyd','visited|wyzytyd']],
 ['Niemy znak','Niektóre litery się nie czyta: know (noł), write (rajt), walk (łok), Wednesday (łenzdej).',['know|noł','write|rajt','walk|łok','island|ajlend']],
-['Akcent w słowie','Zwykle jedna sylaba jest mocniejsza. Po polsku akcent jest na przedostatniej, po angielsku bywa inaczej: hotel (hou-TEL), doctor (DOK-ter), banana (ba-NA-na).',['hotel|hołtel','doctor|dokter','banana|banana','Wednesday|łenzdej']]
+['Akcent w słowie','Zwykle jedna sylaba jest mocniejsza. Po polsku akcent jest na przedostatniej, po angielsku bywa inaczej: hotel (hoł-TEL), doctor (DOK-ter), banana (ba-NA-na).',['hotel|hołtel','doctor|dokter','banana|banana','Wednesday|łenzdej']]
 ];
 window.MINIMAL=[['ship','szyp','sheep','szip'],['full','ful','fool','ful (dłuższe u)'],['bad','bed (szerokie e)','bed','bed'],['cat','ket','cut','kat'],['think','thynk','sink','synk'],['three','thri','tree','tri'],['west','łest','vest','west'],['wine','łajn','vine','wajn'],['hat','het','hot','hot'],['live','lyw','leave','liw'],['bit','byt','beat','bit']];
 // Jak syntezator ma "powiedzieć" nazwę litery (samo "A" czytałby jako "capital A")

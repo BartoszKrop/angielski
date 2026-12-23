@@ -13,7 +13,7 @@ coat|płaszcz, kurtka|I need a warm [coat].|Potrzebuję ciepłego płaszcza.|ko�
 shoes|buty|My [shoes] are new.|Moje buty są nowe.|szuz
 shirt|koszula|He wears a white [shirt].|On nosi białą koszulę.|szert
 pants|spodnie|These [pants] are long.|Te spodnie są długie.|pents
-hat|kapelusz, czapka|A [hat] for the sun.|Kapelusz od słońca.|het
+hat|kapelusz, czapka|I wear a [hat] in the sun.|Na słońcu noszę kapelusz.|het
 sale|wyprzedaż|There is a [sale] today.|Dziś jest wyprzedaż.|sejl
 discount|zniżka|Is there a [discount]?|Jest jakaś zniżka?|dyskaunt
 shopping|zakupy|I go [shopping] on Saturday.|W sobotę robię zakupy.|szopyn
@@ -31,7 +31,7 @@ body|ciało|My [body] is tired.|Moje ciało jest zmęczone.|bodi
 head|głowa|My [head] hurts.|Boli mnie głowa.|hed
 eye|oko|She has blue [eyes].|Ona ma niebieskie oczy.|aj
 ear|ucho|My [ear] hurts.|Boli mnie ucho.|ir
-nose|nos|I have a cold [nose].|Mam zimny nos.|nołz
+nose|nos|My [nose] is cold.|Mam zimny nos.|nołz
 mouth|usta|Open your [mouth].|Otwórz usta.|mauth
 tooth~teeth|ząb|My [tooth] hurts.|Boli mnie ząb.|tuth
 hand|ręka, dłoń|Wash your [hands].|Umyj ręce.|hend
@@ -41,9 +41,9 @@ foot~feet|stopa|My [foot] is swollen.|Moja stopa jest spuchnięta.|fut
 back|plecy|My [back] hurts.|Bolą mnie plecy.|bek
 stomach|brzuch, żołądek|My [stomach] hurts.|Boli mnie brzuch.|stamak
 heart|serce|My [heart] is fine.|Moje serce jest w porządku.|hart
-doctor|lekarz|I must see a [doctor].|Muszę iść do lekarza.|dokter
+doctor|lekarz|I need to see a [doctor].|Muszę iść do lekarza.|dokter
 nurse|pielęgniarka|The [nurse] is kind.|Pielęgniarka jest miła.|ners
-medicine|lekarstwo|Take this [medicine].|Weź to lekarstwo.|medsyn
+medicine|lekarstwo|Take this [medicine].|Weź to lekarstwo.|medysyn
 tablet|tabletka|One [tablet] a day.|Jedna tabletka dziennie.|teblet
 appointment|wizyta, umówione spotkanie|I have an [appointment] at ten.|Mam wizytę o dziesiątej.|apojntment
 pain|ból|I have a [pain] in my back.|Mam ból pleców.|pejn
@@ -68,13 +68,13 @@ teacher|nauczyciel|My daughter is a [teacher].|Moja córka jest nauczycielką.|t
 student|student, uczeń|My son is a [student].|Mój syn jest studentem.|studnt
 lesson|lekcja|The [lesson] starts at nine.|Lekcja zaczyna się o dziewiątej.|lesn
 class|klasa, zajęcia|I go to an English [class].|Chodzę na zajęcia z angielskiego.|klas
-homework|praca domowa|I do my [homework].|Robię pracę domową.|hołmłerk
+homework|praca domowa|I do my [homework] in the evening.|Wieczorem odrabiam pracę domową.|hołmłerk
 exam|egzamin|I have an [exam] tomorrow.|Jutro mam egzamin.|egzam
 boss|szef|My [boss] is kind.|Mój szef jest miły.|bos
 colleague|kolega z pracy|My [colleague] helps me.|Moja koleżanka z pracy mi pomaga.|kolig
 meeting|spotkanie|I have a [meeting] today.|Mam dziś spotkanie.|mityn
-email|e-mail|I write an [email].|Piszę e-mail.|imejl
-computer|komputer|The [computer] is slow.|Komputer jest wolny.|kompjuter
+email|e-mail|I write an [email] to my boss.|Piszę e-mail do szefa.|imejl
+computer|komputer|The [computer] is slow.|Komputer działa wolno.|kompjuter
 paper|papier|I need [paper].|Potrzebuję papieru.|pejper
 pen|długopis|Do you have a [pen]?|Masz długopis?|pen
 retired|na emeryturze|I am [retired].|Jestem na emeryturze.|rytajerd
@@ -83,11 +83,11 @@ driver|kierowca|He is a bus [driver].|On jest kierowcą autobusu.|drajwer
 salesperson|sprzedawca|She is a [salesperson].|Ona jest sprzedawczynią.|sejlzperson
 salary|pensja|The [salary] is good.|Pensja jest dobra.|selari
 vacation|wakacje, urlop|I am on [vacation].|Jestem na urlopie.|wekejszn
-weekend|weekend|What do you do at the [weekend]?|Co robisz w weekend?|łikend
+weekend|weekend|What do you do on the [weekend]?|Co robisz w weekend?|łikend
 hobby~hobbies|hobby|My [hobby] is gardening.|Moje hobby to ogrodnictwo.|hobi
 music|muzyka|I love [music].|Kocham muzykę.|mjuzyk
 movie|film|We watch a [movie].|Oglądamy film.|muwi
-sport|sport|I like [sport].|Lubię sport.|sport
+sports|sport|I like [sports].|Lubię sport.|sports
 cooking|gotowanie|My hobby is [cooking].|Moje hobby to gotowanie.|kukyn
 gardening|ogrodnictwo|I enjoy [gardening].|Lubię ogrodnictwo.|gardnyn
 reading|czytanie|[Reading] is relaxing.|Czytanie relaksuje.|ridyn
@@ -96,21 +96,21 @@ reading|czytanie|[Reading] is relaxing.|Czytanie relaksuje.|ridyn
 addDeck('podroz','Podróże i hotel','A2',`
 trip|wycieczka, podróż|We had a nice [trip].|Mieliśmy miłą wycieczkę.|tryp
 journey|podróż|The [journey] is long.|Podróż jest długa.|dżerni
-passport|paszport|I have my [passport].|Mam mój paszport.|paspor
+passport|paszport|I have my [passport].|Mam swój paszport.|pasport
 suitcase|walizka|My [suitcase] is heavy.|Moja walizka jest ciężka.|sutkejs
 luggage|bagaż|Where is my [luggage]?|Gdzie jest mój bagaż?|lagydż
 flight|lot|The [flight] is at nine.|Lot jest o dziewiątej.|flajt
 plane|samolot|The [plane] is late.|Samolot ma opóźnienie.|plejn
 gate|wyjście do samolotu, brama|Go to [gate] five.|Idź do wyjścia numer pięć.|gejt
 platform|peron|The train is on [platform] two.|Pociąg jest na peronie drugim.|platform
-hotel|hotel|We stay in a [hotel].|Zatrzymujemy się w hotelu.|hołtel
+hotel|hotel|The [hotel] is near the beach.|Hotel jest blisko plaży.|hołtel
 reservation|rezerwacja|I have a [reservation].|Mam rezerwację.|rezerwejszn
 single room|pokój jednoosobowy|A [single room], please.|Poproszę pokój jednoosobowy.|syngl rum
 double room|pokój dwuosobowy|A [double room], please.|Poproszę pokój dwuosobowy.|dabl rum
-check in|zameldować się|I want to [check in].|Chcę się zameldować.|czek yn
+check in|zameldować się|I would like to [check in].|Chciałabym się zameldować.|czek yn
 check out|wymeldować się|We [check out] at ten.|Wymeldowujemy się o dziesiątej.|czek aut
 breakfast included|śniadanie w cenie|Is [breakfast included]?|Czy śniadanie jest w cenie?|brekfast ynkludyd
-view|widok|The [view] is lovely.|Widok jest cudowny.|wju
+view|widok|The [view] is beautiful.|Widok jest piękny.|wju
 beach|plaża|We go to the [beach].|Idziemy na plażę.|bicz
 sea|morze|The [sea] is calm.|Morze jest spokojne.|si
 mountain|góra|We walk in the [mountains].|Chodzimy po górach.|mauntyn
@@ -128,10 +128,10 @@ delay|opóźnienie|There is a [delay].|Jest opóźnienie.|dylej
 
 addDeck('cz2','Czasowniki, ciąg dalszy','A2',`
 meet~met, met|spotykać|I [meet] my friend on Friday.|W piątek spotykam przyjaciółkę.|mit
-visit|odwiedzać|We [visit] our family.|Odwiedzamy naszą rodzinę.|wyzyt
-call|dzwonić, nazywać|I [call] my daughter.|Dzwonię do mojej córki.|kol
-invite|zapraszać|I [invite] you to dinner.|Zapraszam cię na kolację.|ynwajt
-send~sent, sent|wysyłać|I [send] a message.|Wysyłam wiadomość.|send
+visit|odwiedzać|We [visit] our family every Sunday.|Co niedzielę odwiedzamy rodzinę.|wyzyt
+call|dzwonić, nazywać|I [call] my daughter every day.|Codziennie dzwonię do córki.|kol
+invite|zapraszać|I want to [invite] you to dinner.|Chcę cię zaprosić na kolację.|ynwajt
+send~sent, sent|wysyłać|I [send] messages to my daughter.|Wysyłam wiadomości do córki.|send
 bring~brought, brought|przynosić|Please [bring] some water.|Proszę przynieść wodę.|bryn
 carry|nosić (w rękach)|I [carry] the bags.|Niosę torby.|keri
 find~found, found|znajdować|I can't [find] my keys.|Nie mogę znaleźć kluczy.|fajnd
@@ -144,8 +144,8 @@ make~made, made|robić, tworzyć|I [make] tea.|Robię herbatę.|mejk
 choose~chose, chosen|wybierać|I [choose] the red one.|Wybieram czerwony.|czuz
 decide|decydować|I can't [decide].|Nie mogę się zdecydować.|dysajd
 move|przeprowadzać się, ruszać|We [move] next month.|Przeprowadzamy się w przyszłym miesiącu.|muw
-wait for|czekać na|I [wait for] the bus.|Czekam na autobus.|łejt for
-look for|szukać|I [look for] my bag.|Szukam mojej torby.|luk for
+wait for|czekać na|I [wait for] the bus every morning.|Co rano czekam na autobus.|łejt for
+look for|szukać|I often [look for] my keys.|Często szukam kluczy.|luk for
 get up|wstawać|I [get up] at six.|Wstaję o szóstej.|get ap
 sit down|usiąść|Please [sit down].|Proszę usiąść.|syt daun
 come in|wejść|Please [come in].|Proszę wejść.|kam yn
@@ -153,9 +153,9 @@ turn on|włączyć|[Turn on] the light.|Włącz światło.|tern on
 turn off|wyłączyć|[Turn off] the TV.|Wyłącz telewizor.|tern of
 put on|założyć|I [put on] my coat.|Zakładam płaszcz.|put on
 take off|zdjąć, wystartować|I [take off] my shoes.|Zdejmuję buty.|tejk of
-pick up|odebrać, podnieść|I [pick up] the children.|Odbieram dzieci.|pyk ap
+pick up|odebrać, podnieść|I [pick up] the children at three.|Odbieram dzieci o trzeciej.|pyk ap
 give back|oddać|Please [give back] my book.|Proszę oddać moją książkę.|gyw bek
-stay|zostawać, mieszkać (tymczasowo)|We [stay] in a hotel.|Zatrzymujemy się w hotelu.|stej
+stay|zostawać, mieszkać (tymczasowo)|We [stay] at a hotel by the sea.|Mieszkamy w hotelu nad morzem.|stej
 enjoy|cieszyć się, lubić|I [enjoy] cooking.|Lubię gotować.|yndżoj
 worry|martwić się|Don't [worry].|Nie martw się.|łeri
 hope|mieć nadzieję|I [hope] you are well.|Mam nadzieję, że masz się dobrze.|hołp
@@ -165,11 +165,11 @@ addDeck('uczucia','Uczucia i opisy ludzi','A2',`
 angry|zły, rozgniewany|Why are you [angry]?|Dlaczego jesteś zła?|engri
 afraid|przestraszony|I am [afraid] of dogs.|Boję się psów.|afrejd
 nervous|zdenerwowany|I am [nervous] today.|Jestem dziś zdenerwowana.|nerwys
-surprised|zdziwiony|I am [surprised].|Jestem zaskoczona.|serprajzd
-excited|podekscytowany|I am [excited] about the trip.|Jestem podekscytowana podróżą.|eksajtyd
+surprised|zaskoczony, zdziwiony|I am [surprised].|Jestem zaskoczona.|serprajzd
+excited|podekscytowany|I am [excited] about the trip.|Nie mogę się doczekać wycieczki.|eksajtyd
 bored|znudzony|I am [bored].|Nudzę się.|bord
 worried|zmartwiony|She is [worried].|Ona jest zmartwiona.|łerid
-proud|dumny|I am [proud] of my son.|Jestem dumna z mojego syna.|praud
+proud|dumny|I am [proud] of my son.|Jestem dumna z syna.|praud
 lonely|samotny|I feel [lonely].|Czuję się samotna.|lołnli
 kind|miły, życzliwy|My neighbor is [kind].|Mój sąsiad jest życzliwy.|kajnd
 friendly|przyjazny|The people are [friendly].|Ludzie są przyjaźni.|frendli
@@ -187,7 +187,7 @@ laugh|śmiać się|We [laugh] a lot.|Dużo się śmiejemy.|laf
 cry|płakać|The baby [cries].|Niemowlę płacze.|kraj
 dream|marzenie, śnić|I have a [dream].|Mam marzenie.|drim
 wish|życzyć, pragnąć|I [wish] you luck.|Życzę ci szczęścia.|łysz
-look like|wyglądać jak|She [looks like] her mother.|Ona wygląda jak jej matka.|luk lajk
+look like|wyglądać jak, być podobnym do|She [looks like] her mother.|Ona jest podobna do swojej mamy.|luk lajk
 `);
 
 addDeck('b1','Opinie, plany, marzenia','B1',`
@@ -203,7 +203,7 @@ possible|możliwy|It is [possible].|To jest możliwe.|posybl
 impossible|niemożliwy|It is [impossible].|To jest niemożliwe.|ympossybl
 problem|problem|I have a [problem].|Mam problem.|problem
 idea|pomysł|That is a good [idea].|To dobry pomysł.|ajdia
-plan|plan, planować|We have a [plan].|Mamy plan.|plen
+plan|plan, planować|We have a [plan].|Mamy plan.|plan
 future|przyszłość|I think about the [future].|Myślę o przyszłości.|fjuczer
 past|przeszłość|I like to remember the [past].|Lubię wspominać przeszłość.|past
 experience|doświadczenie|I have a lot of [experience].|Mam duże doświadczenie.|ekspirjens
@@ -217,16 +217,16 @@ popular|popularny|It is a [popular] place.|To popularne miejsce.|popjuler
 traditional|tradycyjny|It is a [traditional] dish.|To tradycyjne danie.|tradyszenl
 modern|nowoczesny|The house is [modern].|Dom jest nowoczesny.|modern
 language|język|I learn a new [language].|Uczę się nowego języka.|lengłydż
-culture|kultura|I like British [culture].|Lubię brytyjską kulturę.|kalczer
+culture|kultura|I like American [culture].|Lubię amerykańską kulturę.|kalczer
 history|historia|I love [history].|Uwielbiam historię.|histri
 news|wiadomości|I watch the [news].|Oglądam wiadomości.|nuz
 information|informacja|I need more [information].|Potrzebuję więcej informacji.|ynformejszn
 reason|powód|What is the [reason]?|Jaki jest powód?|rizn
 result|wynik|The [result] is good.|Wynik jest dobry.|ryzalt
-chance|szansa|It is a good [chance].|To dobra szansa.|czans
+chance|szansa|This is my [chance].|To moja szansa.|czans
 success|sukces|I wish you [success].|Życzę ci sukcesu.|saksess
 mistake|błąd|It is a small [mistake].|To mały błąd.|mystejk
-improve|poprawiać (się)|I want to [improve] my English.|Chcę poprawić mój angielski.|ympruw
+improve|poprawiać (się)|I want to [improve] my English.|Chcę poprawić swój angielski.|ympruw
 practice|ćwiczyć|I [practice] every day.|Ćwiczę codziennie.|praktys
 explain|wyjaśniać|Can you [explain] this?|Możesz to wyjaśnić?|eksplejn
 prefer|woleć|I [prefer] tea to coffee.|Wolę herbatę niż kawę.|pryfer
@@ -236,25 +236,25 @@ miss|tęsknić, przegapić|I [miss] my grandchildren.|Tęsknię za wnukami.|mys
 
 addDeck('tel','Telefon i internet','B1',`
 cell phone|telefon komórkowy|My [cell phone] is new.|Mój telefon komórkowy jest nowy.|sel fołn
-message|wiadomość|I send a [message].|Wysyłam wiadomość.|mesydż
-text|SMS, tekst|I will [text] you.|Napiszę do ciebie SMS.|tekst
+message|wiadomość|I have a new [message].|Mam nową wiadomość.|mesydż
+text|SMS, tekst|I will [text] you.|Napiszę ci SMS-a.|tekst
 number|numer, liczba|What is your [number]?|Jaki jest twój numer?|namber
 screen|ekran|The [screen] is big.|Ekran jest duży.|skrin
-battery|bateria|The [battery] is low.|Bateria jest słaba.|bateri
+battery|bateria|The [battery] is low.|Bateria jest prawie rozładowana.|bateri
 charger|ładowarka|I need a [charger].|Potrzebuję ładowarki.|czardżer
 internet|internet|I use the [internet] every day.|Codziennie korzystam z internetu.|ynternet
-website|strona internetowa|I read the [website].|Czytam stronę internetową.|łebsajt
+website|strona internetowa|I like this [website].|Podoba mi się ta strona.|łebsajt
 app|aplikacja|I use this [app].|Używam tej aplikacji.|ap
 password|hasło|I forgot my [password].|Zapomniałam hasła.|pasłerd
 video|film wideo|We watch a [video].|Oglądamy wideo.|wydioł
-video call|rozmowa wideo|We have a [video call].|Rozmawiamy przez wideo.|wydioł kol
+video call|rozmowa wideo|We have a [video call] every Sunday.|Co niedzielę rozmawiamy przez wideo.|wydioł kol
 online|w internecie|I shop [online].|Kupuję w internecie.|onlajn
-download|pobrać|I [download] the app.|Pobieram aplikację.|daunlołd
+download|pobrać|You can [download] the app for free.|Możesz pobrać aplikację za darmo.|daunlołd
 click|kliknąć|[Click] here.|Kliknij tutaj.|klyk
 wifi|wifi|Is there [wifi]?|Jest wifi?|łajfaj
 signal|zasięg, sygnał|There is no [signal].|Nie ma zasięgu.|sygnl
-voicemail|poczta głosowa|Leave a message on [voicemail].|Zostaw wiadomość na poczcie głosowej.|wojsmejl
-hang up|rozłączyć się|I [hang up] now.|Teraz się rozłączam.|heng ap
+voicemail|poczta głosowa|Leave a message on my [voicemail].|Zostaw mi wiadomość na poczcie głosowej.|wojsmejl
+hang up|rozłączyć się|Please don't [hang up].|Proszę się nie rozłączać.|heng ap
 call back|oddzwonić|I will [call back] later.|Oddzwonię później.|kol bek
 speak up|mówić głośniej|Could you [speak up]?|Możesz mówić głośniej?|spik ap
 `);
@@ -274,12 +274,12 @@ I mean|mam na myśli|[I mean], it is fine.|To znaczy, jest w porządku.|aj min
 you know|wiesz|It is, [you know], difficult.|To jest, wiesz, trudne.|ju noł
 well|no cóż, dobrze|[Well], let me think.|No cóż, niech pomyślę.|łel
 although|chociaż|[Although] it rains, we go out.|Chociaż pada, wychodzimy.|oldhoł
-if|jeśli|[If] it rains, we stay home.|Jeśli będzie padać, zostajemy w domu.|yf
-before|przed, zanim|Wash your hands [before] dinner.|Umyj ręce przed obiadem.|byfor
-after|po, po tym jak|Call me [after] dinner.|Zadzwoń po obiedzie.|after
+if|jeśli|[If] it rains, we stay home.|Jeśli pada, zostajemy w domu.|yf
+before|przed, zanim|Wash your hands [before] dinner.|Umyj ręce przed kolacją.|byfor
+after|po, po tym jak|Call me [after] dinner.|Zadzwoń do mnie po kolacji.|after
 during|podczas|I slept [during] the movie.|Spałam podczas filmu.|duryn
 until|aż do|Wait [until] ten.|Poczekaj do dziesiątej.|antyl
 already|już|I have [already] eaten.|Już jadłam.|olredi
-yet|jeszcze (w pytaniach)|Have you eaten [yet]?|Jadłaś już?|jet
+yet|już (w pytaniach), jeszcze (w przeczeniach)|Have you eaten [yet]?|Jadłaś już?|jet
 still|nadal|I [still] don't understand.|Nadal nie rozumiem.|styl
 `);
