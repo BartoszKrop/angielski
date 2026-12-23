@@ -37,6 +37,24 @@ try:
           opts=set(pg.locator('.opt').all_inner_texts())
           if not opts<=a0:errs.append('luki spoza a0: %s'%(opts-a0))
         elif pg.inner_text('#box p.big').strip() not in pl:errs.append(r+' spoza z0')
+    # „wróć” jest na każdym ekranie poza dolnymi zakładkami, co najmniej 44 px
+    tabs=set(pg.eval_on_selector_all('#nav a','a=>a.map(x=>x.dataset.id)'))
+    def wroc(gdzie):
+      el=pg.query_selector('#view .back')
+      if not el:errs.append('brak „wróć”: '+gdzie)
+      elif el.bounding_box()['height']<44:errs.append('„wróć” za małe: '+gdzie)
+    for r in routes:
+      if r in tabs:continue
+      pg.goto(base+'#/'+r);pg.reload();pg.wait_for_timeout(80);wroc(r)
+    pg.goto(base+'#/start');pg.reload();pg.click('#go');pg.wait_for_timeout(200)
+    for _ in range(30):
+      if 'koniec' in pg.url:break
+      wroc('lekcja '+pg.url.split('#/')[1])
+      for sel in ['#nx','#rv','[data-g="2"]','#view a[href^="#/"].primary']:
+        if pg.query_selector(sel):pg.click(sel);break
+      else:break
+      pg.wait_for_timeout(80)
+    wroc('koniec lekcji')
     # słówko dotknięte w czytance
     pg.goto(base+'#/czytanki/r1');pg.reload();pg.click('.w >> nth=0');pg.wait_for_selector('#pop:not([hidden])')
     b.close()

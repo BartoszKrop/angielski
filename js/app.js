@@ -4,6 +4,8 @@ const ic=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 const NAV=[['start','Start','M3 11l9-8 9 8v10h-6v-6H9v6H3z'],['sciezka','Ścieżka','M5 21V4h11l-1.5 4L16 12H5'],['slowka','Słówka','M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2zm2 5h10M7 12h10M7 16h6'],['cwicz','Ćwiczenia','M4 9v6M7 6v12M17 6v12M20 9v6M7 12h10'],['wiecej','Więcej','M4 6h16M4 12h16M4 18h16']];
 $('#nav').innerHTML=NAV.map(([id,n,d])=>`<a href="#/${id}" data-id="${id}">${ic(d)}<span>${n}</span></a>`).join('');
 window.updateChrome=()=>{const n=S.days[today()]||0;$('#todayN').textContent=Math.min(n,S.goal)+' z '+S.goal;$('#goalbar').style.width=Math.min(100,n/S.goal*100)+'%';};
+/* w trakcie lekcji „wróć” z ekranu z materiałem prowadzi na start */
+const up=back=>SES?'start':back;
 const head=(t,sub,back)=>`<header class="ph">${back?`<a class="back" href="#/${back}">← wróć</a>`:''}<h1>${t}</h1>${sub?`<p>${sub}</p>`:''}</header>`;
 const say=(t,slow)=>`<button class="icon" data-say="${esc(t)}" ${slow?'data-slow="1"':''} aria-label="Posłuchaj" title="Posłuchaj">${ic('M4 9h4l5-4v14l-5-4H4zM16 9c1.5 1.5 1.5 4.5 0 6M19 6c3 3 3 9 0 12')}</button>`;
 const tile=(href,t,d,extra='')=>`<a class="card tile" href="${href}"><h3>${t}</h3><p>${d}</p>${extra}</a>`;
@@ -28,11 +30,11 @@ function startLesson(){
 }
 function finish(title,msg,back){
   const n=nextHref();
-  view.innerHTML=head(title,'')+`<div class="card center"><p class="big">${msg}</p><div class="row center">${n?stepBtn():`<a class="btn primary big" href="#/start">Na start</a>${back?`<a class="btn big" href="#/${back}">Jeszcze raz</a>`:''}`}</div></div>`;
+  view.innerHTML=head(title,'',up(back||'start'))+`<div class="card center"><p class="big">${msg}</p><div class="row center">${n?stepBtn():`<a class="btn primary big" href="#/start">Na start</a>${back?`<a class="btn big" href="#/${back}">Jeszcze raz</a>`:''}`}</div></div>`;
 }
 const vKoniec=()=>{SES=null;
   const n=S.days[today()]||0;
-  view.innerHTML=head('Lekcja skończona','')+`<div class="card center"><p class="big">Dobra robota. Na dziś wystarczy, ale możesz zrobić więcej.</p><p class="muted">Dzisiaj: ${n} z ${S.goal} kroków.</p>
+  view.innerHTML=head('Lekcja skończona','','start')+`<div class="card center"><p class="big">Dobra robota. Na dziś wystarczy, ale możesz zrobić więcej.</p><p class="muted">Dzisiaj: ${n} z ${S.goal} kroków.</p>
   <div class="row center"><a class="btn primary big" href="#/start">Na start</a><a class="btn big" href="#/cwicz">Dodatkowe ćwiczenia</a></div></div>`;};
 
 /* ================= START ================= */
@@ -113,13 +115,13 @@ const vFiszki=(src='due')=>{
     if(phase==='learn'){
       if(i>=learn.length){phase='test';q=shuffle(learn);total=q.length;i=0;shown=false;return draw();}
       const w=learn[i];
-      view.innerHTML=head('Poznajemy nowe słówka',`${i+1} z ${learn.length}`,'sciezka')+`<div class="flash open"><div class="en">${esc(w.en)} ${say(w.en)}</div>${pr(w)}<hr><div class="ans">${esc(w.pl)}</div>${w.forms?`<em>formy: ${esc(w.forms)}</em>`:''}${w.ex?`<p class="exq">${tap(w.ex.replace(/[\[\]]/g,''))} ${say(w.ex)}</p><p class="muted">${esc(w.expl)}</p>`:''}</div>
+      view.innerHTML=head('Poznajemy nowe słówka',`${i+1} z ${learn.length}`,up('sciezka'))+`<div class="flash open"><div class="en">${esc(w.en)} ${say(w.en)}</div>${pr(w)}<hr><div class="ans">${esc(w.pl)}</div>${w.forms?`<em>formy: ${esc(w.forms)}</em>`:''}${w.ex?`<p class="exq">${tap(w.ex.replace(/[\[\]]/g,''))} ${say(w.ex)}</p><p class="muted">${esc(w.expl)}</p>`:''}</div>
       <div class="row"><button class="btn primary big wide" id="nx">${i+1<learn.length?'Dalej':'Sprawdźmy, co zostało w głowie'}</button></div>`;
       $('#nx').onclick=()=>{i++;draw();};setTimeout(()=>speak(w.en),250);return;
     }
     if(i>=q.length)return finish('Sesja skończona',`${total} ${plural(total)} przećwiczone.`,'slowka');
     const w=q[i];
-    view.innerHTML=head('Fiszki',`${i+1} z ${q.length}`,'slowka')+`
+    view.innerHTML=head('Fiszki',`${i+1} z ${q.length}`,up('slowka'))+`
     <div class="flash ${shown?'open':''}" id="flash" tabindex="0"><div class="en">${sideA(w)}</div>
     ${shown?`<hr>${back(w)}`:'<p class="muted">Dotknij karty, żeby zobaczyć odpowiedź.</p>'}</div>
     ${shown?`<div class="grades"><button class="btn g0 big" data-g="0">Nie wiem</button><button class="btn g2 big" data-g="2">Wiem</button></div>`:`<div class="row"><button class="btn primary big wide" id="rv">Pokaż odpowiedź</button></div>`}`;
@@ -136,7 +138,7 @@ function run(title,back,items,render){
   const next=ok=>{pts+=ok?1:0;track(1);i++;step();};
   const step=()=>{
     if(i>=items.length)return finish('Gotowe',`Wynik: ${pts} z ${items.length}.`,back);
-    view.innerHTML=head(title,`${i+1} z ${items.length}`,back)+'<div class="card" id="box"></div>';
+    view.innerHTML=head(title,`${i+1} z ${items.length}`,back.includes('/')?back:up(back))+'<div class="card" id="box"></div>';
     render(items[i],$('#box'),next);
   };
   step();
@@ -237,7 +239,7 @@ const vCwicz=(kind,deck)=>{
 
 /* ================= TŁUMACZENIA ================= */
 const vTlumacz=set=>{
-  if(!set){view.innerHTML=head('Tłumaczenie zdań','Napisz zdanie po angielsku. Skróty (I\'m, don\'t) są uznawane tak samo jak pełne formy.')+`<div class="grid">${tile('#/tlumacz/mix','Mieszanka','8 zdań, najpierw te, które szły słabo')}${SENTENCES.map(g=>tile('#/tlumacz/'+g.id,esc(g.name),SENT.filter(s=>s.set===g.id).length+' zdań')).join('')}</div>`;return;}
+  if(!set){view.innerHTML=head('Tłumaczenie zdań','Napisz zdanie po angielsku. Skróty (I\'m, don\'t) są uznawane tak samo jak pełne formy.','cwicz')+`<div class="grid">${tile('#/tlumacz/mix','Mieszanka','8 zdań, najpierw te, które szły słabo')}${SENTENCES.map(g=>tile('#/tlumacz/'+g.id,esc(g.name),SENT.filter(s=>s.set===g.id).length+' zdań')).join('')}</div>`;return;}
   const base=set==='mix'?knownSent():SENT.filter(s=>s.set===set);
   const items=shuffle(base).sort((a,b)=>(S.mistakes.includes(a.id)?0:1)-(S.mistakes.includes(b.id)?0:1)).slice(0,set==='mix'?8:6);
   if(!items.length)return go('tlumacz');
@@ -257,7 +259,7 @@ const vGram=id=>{
   if(!id){view.innerHTML=head('Gramatyka','Krótkie notatki z przykładami i quizem.','wiecej')+`<div class="grid">${GRAMMAR.map(g=>tile('#/gram/'+g.id,esc(g.title),esc(g.short),S.seen['g:'+g.id]?'<small class="muted">przeczytane</small>':'')).join('')}</div>`;return;}
   const g=GRAMMAR.find(x=>x.id===id);if(!g)return go('gram');
   S.seen['g:'+id]=1;save();
-  view.innerHTML=head(esc(g.title),esc(g.short),SES?'':'gram')+`<div class="card gram">${g.body}</div><div class="row"><a class="btn big" href="#/gram/${id}/quiz">Sprawdź się</a>${stepBtn()}</div>`;
+  view.innerHTML=head(esc(g.title),esc(g.short),up('gram'))+`<div class="card gram">${g.body}</div><div class="row"><a class="btn big" href="#/gram/${id}/quiz">Sprawdź się</a>${stepBtn()}</div>`;
   $$('.gram .ex',view).forEach(e=>e.insertAdjacentHTML('beforeend',' '+say(e.textContent)));
 };
 const vGramQuiz=id=>{
@@ -268,7 +270,7 @@ const vDialogi=id=>{
   if(!id){view.innerHTML=head('Dialogi','Posłuchaj, przeczytaj, powtórz na głos. Twoje kwestie są oznaczone kolorem.','wiecej')+`<div class="grid">${DLG.map(d=>tile('#/dialogi/'+d.id,esc(d.title),esc(d.where),S.seen['d:'+d.id]?'<small class="muted">przeczytany</small>':'')).join('')}</div>`;return;}
   const d=DLG.find(x=>x.id===id);if(!d)return go('dialogi');
   S.seen['d:'+id]=1;save();
-  view.innerHTML=head(esc(d.title),esc(d.where),SES?'':'dialogi')+`<label class="switch"><input type="checkbox" id="plon" checked> pokaż po polsku</label><div class="chat">${d.lines.map((l,i)=>`<div class="msg ${l.who==='You'?'me':''}"><small>${l.who==='You'?'Ty':esc(l.who)}</small><p>${tap(l.en)} ${say(l.en)}</p><p class="tr">${esc(l.pl)}</p></div>`).join('')}</div>
+  view.innerHTML=head(esc(d.title),esc(d.where),up('dialogi'))+`<label class="switch"><input type="checkbox" id="plon" checked> pokaż po polsku</label><div class="chat">${d.lines.map((l,i)=>`<div class="msg ${l.who==='You'?'me':''}"><small>${l.who==='You'?'Ty':esc(l.who)}</small><p>${tap(l.en)} ${say(l.en)}</p><p class="tr">${esc(l.pl)}</p></div>`).join('')}</div>
   <div class="row"><button class="btn primary big" id="all">Odtwórz cały dialog</button>${stepBtn()}</div>`;
   $('#plon').onchange=e=>view.classList.toggle('hide-tr',!e.target.checked);view.classList.remove('hide-tr');
   $('#all').onclick=()=>{if(!('speechSynthesis' in window))return;let k=0;const nx=()=>{if(k>=d.lines.length||!location.hash.includes('dialogi'))return;const u=new SpeechSynthesisUtterance(d.lines[k++].en);u.lang=S.accent;u.rate=S.rate;u.onend=()=>setTimeout(nx,350);speechSynthesis.speak(u);};speechSynthesis.cancel();nx();};
@@ -278,7 +280,7 @@ const vCzytanki=(id,sub)=>{
   const r=READINGS.find(x=>x.id===id);if(!r)return go('czytanki');
   if(sub==='quiz')return run('Pytania do tekstu','czytanki/'+id,shuffle(r.q),(q,box,next)=>choice(box,esc(q[0]),q[2],q[1],next,''));
   S.seen['r:'+id]=1;save();
-  view.innerHTML=head(esc(r.title),r.lvl,SES?'':'czytanki')+`<div class="card reading">${r.en.split('\n').map(p=>`<p>${tap(p)}</p>`).join('')}</div><div class="row"><button class="btn" id="rd">Odtwórz tekst</button><button class="btn" id="tr">Pokaż tłumaczenie</button></div><div class="card" id="trbox" hidden>${r.pl.split('\n').map(p=>`<p>${esc(p)}</p>`).join('')}</div><div class="row"><a class="btn primary big" href="#/czytanki/${id}/quiz">Pytania do tekstu</a>${stepBtn()}</div>`;
+  view.innerHTML=head(esc(r.title),r.lvl,up('czytanki'))+`<div class="card reading">${r.en.split('\n').map(p=>`<p>${tap(p)}</p>`).join('')}</div><div class="row"><button class="btn" id="rd">Odtwórz tekst</button><button class="btn" id="tr">Pokaż tłumaczenie</button></div><div class="card" id="trbox" hidden>${r.pl.split('\n').map(p=>`<p>${esc(p)}</p>`).join('')}</div><div class="row"><a class="btn primary big" href="#/czytanki/${id}/quiz">Pytania do tekstu</a>${stepBtn()}</div>`;
   $('#rd').onclick=()=>speak(r.en.replace(/\n/g,' '));$('#tr').onclick=()=>{$('#trbox').hidden=!$('#trbox').hidden;};
 };
 
