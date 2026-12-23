@@ -1,11 +1,12 @@
 'use strict';
 const view=$('#view');
 const ic=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
-const NAV=[['start','Start','M3 11l9-8 9 8v10h-6v-6H9v6H3z'],['sciezka','Ścieżka','M5 21V4h11l-1.5 4L16 12H5'],['slowka','Słówka','M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2zm2 5h10M7 12h10M7 16h6'],['cwicz','Ćwiczenia','M4 9v6M7 6v12M17 6v12M20 9v6M7 12h10'],['wiecej','Więcej','M4 6h16M4 12h16M4 18h16']];
+const NAV=[['start','Start','M3 11l9-8 9 8v10h-6v-6H9v6H3z'],['sciezka','Ścieżka','M5 21V4h11l-1.5 4L16 12H5'],['powtorki','Powtórki','M5 9a7 7 0 0112-3l2 2m0-4v4h-4M19 15a7 7 0 01-12 3l-2-2m0 4v-4h4'],['wiecej','Więcej','M4 6h16M4 12h16M4 18h16']];
 $('#nav').innerHTML=NAV.map(([id,n,d])=>`<a href="#/${id}" data-id="${id}">${ic(d)}<span>${n}</span></a>`).join('');
 window.updateChrome=()=>{const n=S.days[today()]||0;$('#todayN').textContent=Math.min(n,S.goal)+' z '+S.goal;$('#goalbar').style.width=Math.min(100,n/S.goal*100)+'%';};
-/* w trakcie lekcji „wróć” z ekranu z materiałem prowadzi na start */
-const up=back=>SES?'start':back;
+/* „wróć” z ekranu z materiałem: w trakcie lekcji na start, po wejściu z jednostki do jednostki */
+let FROM=null;
+const up=back=>SES?'start':FROM?'jednostka/'+FROM:back;
 const head=(t,sub,back)=>`<header class="ph">${back?`<a class="back" href="#/${back}">← wróć</a>`:''}<h1>${t}</h1>${sub?`<p>${sub}</p>`:''}</header>`;
 const say=(t,slow)=>`<button class="icon" data-say="${esc(t)}" ${slow?'data-slow="1"':''} aria-label="Posłuchaj" title="Posłuchaj">${ic('M4 9h4l5-4v14l-5-4H4zM16 9c1.5 1.5 1.5 4.5 0 6M19 6c3 3 3 9 0 12')}</button>`;
 const tile=(href,t,d,extra='')=>`<a class="card tile" href="${href}"><h3>${t}</h3><p>${d}</p>${extra}</a>`;
@@ -51,7 +52,7 @@ function startLesson(){
 }
 function finish(title,msg,back){
   const n=nextHref();
-  view.innerHTML=head(title,'',up(back||'start'))+`<div class="card center"><p class="big">${msg}</p><div class="row center">${n?stepBtn():`<a class="btn primary big" href="#/start">Na start</a>${back?`<a class="btn big" href="#/${back}">Jeszcze raz</a>`:''}`}</div></div>`;
+  view.innerHTML=head(title,'',up(back||'start'))+`<div class="card center"><p class="big">${msg}</p><div class="row center">${n?stepBtn():`<a class="btn primary big" href="#/${FROM?'jednostka/'+FROM:'start'}">${FROM?'Wróć do jednostki':'Na start'}</a>${back?`<a class="btn big" href="#/${back}">Jeszcze raz</a>`:''}`}</div></div>`;
 }
 const vKoniec=()=>{SES=null;
   const n=S.days[today()]||0;
@@ -132,18 +133,10 @@ const vSciezka=()=>{
 };
 const vJednostka=id=>{
   const u=UNITS.find(x=>x.id===id);if(!u)return go('sciezka');
-  const ws=deckWords(u.deck),g=GRAMMAR.find(x=>x.id===u.gram),d=DLG.find(x=>x.id===u.dlg),r=READINGS.find(x=>x.id===u.read);
-  view.innerHTML=head(`${u.n}. ${esc(u.title)}`,esc(u.info)+` (${unitDone(u)?'zrobione':partText(u)})`,'sciezka')+`
-  <div class="grid">
-  ${tile('#/fiszki/'+u.deck,'Słówka',`${ws.length} ${plural(ws.length)}, poznane: ${learned(u.deck)}`,bar(ws.length?solid(u.deck)/ws.length:0))}
-  ${g?tile('#/gram/'+g.id,'Gramatyka',esc(g.title)):''}
-  ${tile('#/tlumacz/'+u.set+'/'+u.id,'Zdania do przetłumaczenia','krótkie zdania z tej części')}
-  ${d?tile('#/dialogi/'+d.id,'Dialog',esc(d.title)):''}
-  ${r?tile('#/czytanki/'+r.id,'Czytanka',esc(r.title)):''}
-  ${tile('#/cwicz/luki/'+u.deck,'Luki w zdaniach','wybierz brakujące słowo')}
-  ${tile('#/cwicz/pisz/'+u.deck,'Pisanie słówek','po polsku → po angielsku')}
-  ${tile('#/slowka/'+u.deck,'Lista słówek','wszystkie z wymową')}
-  </div>`;
+  const parts=unitParts(u),fresh=newWords(u.deck).length,next=parts.find(x=>!x.done&&!(x.afterWords&&fresh));
+  view.innerHTML=head(`${u.n}. ${esc(u.title)}`,esc(u.info)+` (${unitDone(u)?'zrobione':partText(u)})`,'sciezka')+
+  `<ol class="list parts">${parts.map((x,i)=>`<li><a class="card unit ${x===next?'now':''} ${x.done?'done':''}" href="#/${x.href}"><span class="no">${x.done?'✓':i+1}</span><div><h3>${x.n}</h3><p>${esc(x.d)}</p>${x.done?'<p class="ok">zrobione</p>':x===next?'<p class="here">następne</p>':''}</div></a></li>`).join('')}</ol>
+  <a class="btn wide" href="#/slowka/${u.deck}">Lista słówek z wymową</a>`;
 };
 
 /* ================= SŁÓWKA ================= */
@@ -153,10 +146,10 @@ const vSlowka=id=>{
   if(id){
     const d=id==='my'?{name:'Moje słówka'}:deckInfo(id);if(!d)return go('slowka');
     const ws=deckWords(id);
-    view.innerHTML=head(esc(d.name),ws.length+' '+plural(ws.length),'slowka')+`<div class="acts"><a class="btn primary big wide" href="#/fiszki/${id}">Fiszki</a><div class="cols"><a class="btn" href="#/cwicz/luki/${id}">Luki</a><a class="btn" href="#/cwicz/pary/${id}">Pary</a><a class="btn" href="#/cwicz/pisz/${id}">Pisanie</a></div></div><ul class="words">${ws.map(wordRow).join('')||'<li>Pusto. Oznacz słówko gwiazdką.</li>'}</ul>`;
+    view.innerHTML=head(esc(d.name),ws.length+' '+plural(ws.length),up('slowka'))+`<div class="acts"><a class="btn primary big wide" href="#/fiszki/${id}">Fiszki</a><div class="cols"><a class="btn" href="#/cwicz/luki/${id}">Luki</a><a class="btn" href="#/cwicz/pary/${id}">Pary</a><a class="btn" href="#/cwicz/pisz/${id}">Pisanie</a></div></div><ul class="words">${ws.map(wordRow).join('')||'<li>Pusto. Oznacz słówko gwiazdką.</li>'}</ul>`;
     return;
   }
-  view.innerHTML=head('Słówka','Fiszki powtarzają się w odpowiednich odstępach czasu, żeby zostały w głowie.')+
+  view.innerHTML=head('Słówka','Fiszki powtarzają się w odpowiednich odstępach czasu, żeby zostały w głowie.','wiecej')+
   `<div class="row"><a class="btn primary big" href="#/fiszki/due">Powtórki (${dueWords().length})</a><a class="btn big" href="#/fiszki/my">Moje słówka (${deckWords('my').length})</a></div>
   <input id="q" class="search" placeholder="Szukaj po polsku lub angielsku…" aria-label="Szukaj"><ul class="words" id="found"></ul>
   <div class="grid" id="decks">${VOCAB.map(d=>{const ws=deckWords(d.id);return tile('#/slowka/'+d.id,esc(d.name),`${d.icon} · ${ws.length} ${plural(ws.length)}`,bar(ws.length?solid(d.id)/ws.length:0));}).join('')}</div>`;
@@ -171,7 +164,8 @@ const vFiszki=(src='due')=>{
   else if(src.startsWith('unit:')){const u=UNITS.find(x=>x.id===src.slice(5));learn=newWords(u.deck).slice(0,S.newN);q=[];}
   else if(src==='new'){learn=newWords('all').slice(0,S.newN);q=[];}
   else q=shuffle(deckWords(src)).sort((a,b)=>(S.srs[a.id]?.due||0)-(S.srs[b.id]?.due||0)).slice(0,20);
-  if(!learn.length&&!q.length)return finish('Nic na teraz','Nie ma tu nic do ćwiczenia.','slowka');
+  if(!learn.length&&!q.length)return finish('Nic na teraz','Nie ma tu nic do ćwiczenia.',src==='due'?'powtorki':'slowka');
+  const list=src==='due'?'powtorki':src.startsWith('unit:')||src==='new'?'slowka':'slowka/'+src;
   let i=0,shown=false,phase=learn.length?'learn':'test',total=0;
   if(phase==='test')total=q.length;
   const sideA=w=>S.rev?esc(w.pl):`${esc(w.en)} ${say(w.en)}${pr(w)}`;
@@ -184,9 +178,9 @@ const vFiszki=(src='due')=>{
       <div class="row"><button class="btn primary big wide" id="nx">${i+1<learn.length?'Dalej':'Sprawdźmy, co zostało w głowie'}</button></div>`;
       $('#nx').onclick=()=>{i++;draw();};setTimeout(()=>speak(w.en),250);return;
     }
-    if(i>=q.length)return finish('Sesja skończona',`${total} ${plural(total)} przećwiczone.`,'slowka');
+    if(i>=q.length)return finish('Sesja skończona',`${total} ${plural(total)} przećwiczone.`,list);
     const w=q[i];
-    view.innerHTML=head('Fiszki',`${i+1} z ${q.length}`,up('slowka'))+`
+    view.innerHTML=head('Fiszki',`${i+1} z ${q.length}`,up(list))+`
     <div class="flash ${shown?'open':''}" id="flash" tabindex="0"><div class="en">${sideA(w)}</div>
     ${shown?`<hr>${back(w)}`:'<p class="muted">Dotknij karty, żeby zobaczyć odpowiedź.</p>'}</div>
     ${shown?`<div class="grades"><button class="btn g0 big" data-g="0">Nie wiem</button><button class="btn g2 big" data-g="2">Wiem</button></div>`:`<div class="row"><button class="btn primary big wide" id="rv">Pokaż odpowiedź</button></div>`}`;
@@ -236,7 +230,7 @@ function gapOthers(ans){
 }
 const vCwicz=(kind,deck)=>{
   if(!kind){
-    view.innerHTML=head('Ćwiczenia','Wybierz, co chcesz robić. Słówka są z tego, co już poznano.')+`<div class="grid">
+    view.innerHTML=head('Ćwiczenia','Wybierz, co chcesz robić. Słówka są z tego, co już poznano.','wiecej')+`<div class="grid">
     ${tile('#/cwicz/luki','Luki w zdaniach','wybierz brakujące słowo')}
     ${tile('#/cwicz/pisz','Pisanie słówek','po polsku → po angielsku')}
     ${tile('#/cwicz/sluch','Dyktando','słuchasz zdania i je zapisujesz')}
@@ -376,7 +370,19 @@ const vIdiomy=()=>{
 };
 
 /* ================= WIĘCEJ / USTAWIENIA ================= */
-const vWiecej=()=>{view.innerHTML=head('Więcej','')+`<div class="grid">${tile('#/gram','Gramatyka','19 krótkich notatek z quizem')}${tile('#/dialogi','Dialogi','rozmowy z życia')}${tile('#/czytanki','Czytanki','krótkie teksty i pytania')}${tile('#/wymowa','Wymowa','alfabet i trudne dźwięki')}${tile('#/idiomy','Zwroty i przysłowia','jak mówią Amerykanie')}${tile('#/tlumacz','Tłumaczenie zdań','pisanie po angielsku')}${tile('#/ustawienia','Ustawienia','rozmiar tekstu, prędkość głosu')}</div>`;};
+const vPowtorki=()=>{
+  const n=dueWords().length,my=deckWords('my').length;
+  view.innerHTML=head('Powtórki','Słówka wracają w odpowiednich odstępach czasu, żeby zostały w głowie.')+
+  `<div class="card center">${n?`<p class="big">Do powtórki: ${n} ${plural(n)}.</p><div class="acts"><a class="btn primary big wide" href="#/fiszki/due">Zacznij powtórkę</a></div>`:`<p class="big">Na teraz nie ma nic do powtórki.</p><p class="muted">${Object.keys(S.srs).length?'Zajrzyj tu jutro.':'Powtórki pojawią się po pierwszej lekcji.'}</p>`}</div>
+  ${my?`<a class="btn wide" href="#/fiszki/my">Moje słówka (${my})</a>`:''}`;
+};
+const MORE=[
+  ['Słówka',[['slowka','Wszystkie słówka','listy tematami i szukanie'],['slowka/my','Moje słówka','oznaczone gwiazdką']]],
+  ['Ćwiczenia',[['cwicz','Ćwiczenia','luki, dyktando, pary i inne'],['tlumacz','Tłumaczenie zdań','pisanie po angielsku']]],
+  ['Czytanie i rozmowy',[['dialogi','Dialogi','rozmowy z życia'],['czytanki','Czytanki','krótkie teksty i pytania'],['idiomy','Zwroty i przysłowia','jak mówią Amerykanie']]],
+  ['Zasady',[['gram','Gramatyka','19 krótkich notatek z quizem'],['wymowa','Wymowa','alfabet i trudne dźwięki']]],
+  ['Aplikacja',[['ustawienia','Ustawienia','rozmiar tekstu, głos, kopia postępów']]]];
+const vWiecej=()=>{view.innerHTML=head('Więcej','')+MORE.map(([g,items])=>`<h2 class="lv">${g}</h2><div class="grid">${items.map(([h,n,d])=>tile('#/'+h,n,d)).join('')}</div>`).join('');};
 const vUstawienia=()=>{
   const sel=(id,opts,cur)=>`<select id="${id}">${opts.map(([v,n])=>`<option value="${v}" ${String(v)===String(cur)?'selected':''}>${n}</option>`).join('')}</select>`;
   view.innerHTML=head('Ustawienia','','wiecej')+`<div class="card form">
@@ -399,7 +405,7 @@ const vUstawienia=()=>{
 };
 
 /* ================= ROUTER, PODPOWIEDŹ SŁOWA ================= */
-const ROUTES={start:vStart,sciezka:vSciezka,jednostka:vJednostka,slowka:vSlowka,fiszki:vFiszki,cwicz:vCwicz,tlumacz:vTlumacz,gram:(id,s)=>s==='quiz'?vGramQuiz(id):vGram(id),dialogi:vDialogi,czytanki:vCzytanki,wymowa:vWymowa,idiomy:vIdiomy,wiecej:vWiecej,ustawienia:vUstawienia,koniec:vKoniec};
+const ROUTES={start:vStart,powtorki:vPowtorki,sciezka:vSciezka,jednostka:vJednostka,slowka:vSlowka,fiszki:vFiszki,cwicz:vCwicz,tlumacz:vTlumacz,gram:(id,s)=>s==='quiz'?vGramQuiz(id):vGram(id),dialogi:vDialogi,czytanki:vCzytanki,wymowa:vWymowa,idiomy:vIdiomy,wiecej:vWiecej,ustawienia:vUstawienia,koniec:vKoniec};
 const go=h=>{location.hash='#/'+h;};
 function route(){
   if(!ME)return;
@@ -407,9 +413,11 @@ function route(){
   const [name,...args]=h.split('/');
   if(SES){const j=SES.steps.indexOf(h);if(j>=0)SES.i=j;else if(name!=='koniec'&&!h.startsWith(SES.steps[SES.i]+'/'))SES=null;}
   document.body.classList.remove('intro');($('#pop')).hidden=true;if('speechSynthesis' in window)speechSynthesis.cancel();
+  if(name==='jednostka')FROM=args[0];
+  else if(['start','sciezka','powtorki','wiecej','koniec'].includes(name)||(!args.length&&['slowka','cwicz','tlumacz','gram','dialogi','czytanki'].includes(name)))FROM=null;
   (ROUTES[name]||vStart)(...args);
-  const top={start:'start',sciezka:'sciezka',jednostka:'sciezka',slowka:'slowka',fiszki:'slowka',cwicz:'cwicz'}[name]||'wiecej';
-  $$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.id===(name==='koniec'?'start':top)));
+  const top={start:'start',koniec:'start',sciezka:'sciezka',jednostka:'sciezka',powtorki:'powtorki'}[name]||(h==='fiszki/due'?'powtorki':FROM?'sciezka':'wiecej');
+  $$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.id===top));
   window.scrollTo(0,0);updateChrome();
 }
 window.addEventListener('hashchange',route);

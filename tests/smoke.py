@@ -10,7 +10,7 @@ try:
     pg.add_init_script("localStorage.setItem('angielski.profiles',JSON.stringify([{id:'t',name:'Test',key:'angielski.v1',pin:''}]));sessionStorage.setItem('angielski.user','t');if(!localStorage.getItem('angielski.v1'))localStorage.setItem('angielski.v1',JSON.stringify({intro:1}))")
     base='http://localhost:8123/index.html'
     pg.goto(base);pg.wait_for_selector('.hero')
-    routes=['start','sciezka','jednostka/u1','jednostka/u19','slowka','slowka/a0','slowka/my','fiszki/due','fiszki/unit:u1','fiszki/a0','cwicz','cwicz/luki','cwicz/pisz','cwicz/sluch','cwicz/szyk','cwicz/pary','cwicz/czas','cwicz/luki/dom','tlumacz','tlumacz/mix','tlumacz/b1','gram','gram/byc','gram/byc/quiz','dialogi','dialogi/powitanie','czytanki','czytanki/r1','czytanki/r1/quiz','wymowa','wymowa/alfabet','wymowa/dzwieki/0','wymowa/dzwieki/13','wymowa/slowa','idiomy','wiecej','ustawienia','koniec']
+    routes=['start','powtorki','sciezka','jednostka/u1','jednostka/u19','slowka','slowka/a0','slowka/my','fiszki/due','fiszki/unit:u1','fiszki/a0','cwicz','cwicz/luki','cwicz/pisz','cwicz/sluch','cwicz/szyk','cwicz/pary','cwicz/czas','cwicz/luki/dom','tlumacz','tlumacz/mix','tlumacz/b1','gram','gram/byc','gram/byc/quiz','dialogi','dialogi/powitanie','czytanki','czytanki/r1','czytanki/r1/quiz','wymowa','wymowa/alfabet','wymowa/dzwieki/0','wymowa/dzwieki/13','wymowa/slowa','idiomy','wiecej','ustawienia','koniec']
     for r in routes:
       pg.goto(base+'#/'+r);pg.reload();pg.wait_for_timeout(120)
       n=len(pg.inner_text('#view').strip())
@@ -109,6 +109,14 @@ try:
     if not nowa.url.endswith('#/fiszki/unit:u1') or not nowa.is_visible('#nav'):errs.append('po powitaniu nie ma lekcji: '+nowa.url)
     nowa.goto(base+'#/start');nowa.reload();nowa.wait_for_selector('.hero')
     nowa.close()
+    # cztery zakładki; jednostka pokazuje części po kolei, z zaliczonymi
+    pg.evaluate("localStorage.setItem('angielski.v1',JSON.stringify({intro:1,parts:1,seen:{'g:byc':1}}))")
+    pg.goto(base+'#/jednostka/u1');pg.reload()
+    if pg.locator('#nav a span').all_inner_texts()!=['Start','Ścieżka','Powtórki','Więcej']:errs.append('złe zakładki')
+    nry=pg.locator('.parts .no').all_inner_texts()
+    if nry[:3]!=['1','✓','3']:errs.append('numery części: %s'%nry)
+    # z jednostki do gramatyki i z powrotem do jednostki
+    pg.click('.parts a >> nth=1');pg.click('#view .back');pg.wait_for_selector('.parts')
     # słówko dotknięte w czytance
     pg.goto(base+'#/czytanki/r1');pg.reload();pg.click('.w >> nth=0');pg.wait_for_selector('#pop:not([hidden])')
     b.close()
