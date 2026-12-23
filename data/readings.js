@@ -55,20 +55,3 @@ Bardzo za tobą tęsknię. Zadzwoń, proszę, gdy będziesz miała czas.
 Z miłością, Babcia`,
 q:[['Od jak dawna babcia uczy się angielskiego?','od trzech miesięcy',['od trzech miesięcy','od roku','od tygodnia']],['Dokąd babcia pojedzie w przyszłym roku?','do Londynu',['do Londynu','do Szkocji','do Krakowa']],['Czego babcia ma nadzieję?','pójść razem do muzeum',['pójść razem do muzeum','kupić nowy telefon','zamieszkać w Londynie']]]}
 ];
-window.FACTS=[
-'"How are you?" po angielsku to zwykłe powitanie, nie prawdziwe pytanie o zdrowie. Wystarczy odpowiedzieć: "Fine, thanks. And you?"',
-'Po angielsku nie ma formy "pan / pani". Do wszystkich mówi się po prostu "you". Grzeczność okazuje się słowami: please, thank you, could you.',
-'Anglicy mówią "sorry" i "please" znacznie częściej niż Polacy. Przepraszają nawet wtedy, gdy to ktoś na nich wpadł.',
-'Angielskie "th" (think, this) nie istnieje po polsku. Język lekko wysuwa się między zęby. Na początek można je zastąpić "s" lub "z": nadal cię zrozumieją.',
-'W angielskim pisze się inaczej, niż się mówi. Wednesday czyta się "Łenzdej", a nie "Wednesday". Dlatego w aplikacji przy każdym słówku jest zapis wymowy po polsku.',
-'W USA kelner często pyta: "Regular or decaf?" (zwykła czy bez kofeiny) i "Still or sparkling?" (woda bez gazu czy z gazem).',
-'Rozmowa o pogodzie to w USA i Wielkiej Brytanii zwykły początek rozmowy. "Nice day, isn\'t it?" to miłe zagajenie z każdym.',
-'Wiele słów znasz już po polsku: hotel, bank, internet, taxi, telefon, restaurant, doctor, problem, park. Wymowa jest trochę inna, ale sens ten sam.',
-'Angielskie "I" (ja) zawsze pisze się wielką literą, w środku zdania też.',
-'Rzeczowniki nie mają rodzajów. Nie ma "der, die, das". Dom, stół i kot to po prostu "the house, the table, the cat".',
-'Liczba mnoga zwykle kończy się na -s (cat → cats). Najważniejsze wyjątki: child → children, man → men, woman → women, foot → feet.',
-'W Wielkiej Brytanii mieszkanie to "flat", a w USA "apartment". Winda to "lift" i "elevator". Brytyjczycy mówią "biscuit", Amerykanie "cookie".',
-'Przez telefon literuje się nazwisko po literze: K-O-W-A-L-S-K-A. Warto poznać nazwy liter, są w zakładce Wymowa.',
-'Pytanie na końcu zdania, np. "It is cold, isn\'t it?", to ulubiony sposób Anglików na rozpoczęcie rozmowy.',
-'W USA bardzo popularna jest kawa. Bez mleka powiedz: "Black, please", z mlekiem: "With cream, please".'
-];

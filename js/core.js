@@ -76,19 +76,24 @@ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const CONTR=[["i'm","i am"],["you're","you are"],["he's","he is"],["she's","she is"],["it's","it is"],["we're","we are"],["they're","they are"],["isn't","is not"],["aren't","are not"],["don't","do not"],["doesn't","does not"],["didn't","did not"],["can't","can not"],["cannot","can not"],["won't","will not"],["wasn't","was not"],["weren't","were not"],["haven't","have not"],["hasn't","has not"],["i'd","i would"],["i'll","i will"],["i've","i have"],["you'll","you will"],["we'll","we will"],["let's","let us"],["there's","there is"],["that's","that is"],["what's","what is"],["where's","where is"],["mustn't","must not"],["shouldn't","should not"],["couldn't","could not"],["wouldn't","would not"]];
 const fold=s=>String(s).toLowerCase().replace(/[’‘`]/g,"'");
 const UKUS={colour:'color',centre:'center',favourite:'favorite',neighbour:'neighbor',travelling:'traveling',travelled:'traveled',theatre:'theater',grey:'gray',programme:'program',organise:'organize',realise:'realize',practise:'practice',metre:'meter',kilometre:'kilometer',licence:'license'};
-const norm=s=>{let t=' '+fold(s).replace(/\([^)]*\)/g,' ').replace(/[.,!?;:"“”()\[\]…–—]/g,' ').replace(/\s+/g,' ')+' ';
-  for(const [a,b] of CONTR)t=t.split(' '+a+' ').join(' '+b+' ');
-  return t.trim().split(' ').filter(Boolean).map(w=>UKUS[w]||w);};
+const EXPAND=new Map(CONTR.map(([a,b])=>[a,b.split(' ')]));
+/* słowa do porównania: k = postać do porównywania (małe litery), t = postać do pokazania (pisownia z oryginału) */
+const toks=s=>String(s).replace(/[’‘`]/g,"'").replace(/\([^)]*\)/g,' ').replace(/[.,!?;:"“”()\[\]…–—]/g,' ').split(/\s+/).filter(Boolean).flatMap(w=>{
+  const low=w.toLowerCase(),ex=EXPAND.get(low);
+  if(!ex)return [{t:w,k:UKUS[low]||low}];
+  return ex.map((k,i)=>({k,t:i?k:(w[0]!==low[0]?k[0].toUpperCase()+k.slice(1):k)}));
+});
+const norm=s=>toks(s).map(x=>x.k);
 const same=(a,b)=>norm(a).join(' ')===norm(b).join(' ');
 function diff(user,model){
-  const a=norm(user),b=norm(model),n=a.length,m=b.length;
+  const A=toks(user),B=toks(model),a=A.map(x=>x.k),b=B.map(x=>x.k),n=a.length,m=b.length;
   const L=Array.from({length:n+1},()=>Array(m+1).fill(0));
   for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
   const you=[],good=[];let i=0,j=0;
   while(i<n||j<m){
-    if(i<n&&j<m&&a[i]===b[j]){you.push(`<span class="ok">${esc(a[i])}</span>`);good.push(esc(b[j]));i++;j++;}
-    else if(j>=m||(i<n&&L[i+1][j]>=L[i][j+1])){you.push(`<span class="bad">${esc(a[i])}</span>`);i++;}
-    else{good.push(`<span class="miss">${esc(b[j])}</span>`);j++;}
+    if(i<n&&j<m&&a[i]===b[j]){you.push(`<span class="ok">${esc(A[i].t)}</span>`);good.push(esc(B[j].t));i++;j++;}
+    else if(j>=m||(i<n&&L[i+1][j]>=L[i][j+1])){you.push(`<span class="bad">${esc(A[i].t)}</span>`);i++;}
+    else{good.push(`<span class="miss">${esc(B[j].t)}</span>`);j++;}
   }
   return {you:you.join(' '),good:good.join(' '),score:m?L[0][0]/Math.max(m,n):0};
 }

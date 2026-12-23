@@ -7,10 +7,10 @@ try:
   with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(viewport={'width':390,'height':800})
     pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('console',lambda m:m.type=='error' and errs.append(m.text))
-    pg.add_init_script("localStorage.setItem('angielski.profiles',JSON.stringify([{id:'t',name:'Test',key:'angielski.v1',pin:''}]));sessionStorage.setItem('angielski.user','t')")
+    pg.add_init_script("localStorage.setItem('angielski.profiles',JSON.stringify([{id:'t',name:'Test',key:'angielski.v1',pin:''}]));sessionStorage.setItem('angielski.user','t');if(!localStorage.getItem('angielski.v1'))localStorage.setItem('angielski.v1',JSON.stringify({intro:1}))")
     base='http://localhost:8123/index.html'
     pg.goto(base);pg.wait_for_selector('.hero')
-    routes=['start','sciezka','jednostka/u1','jednostka/u19','slowka','slowka/a0','slowka/my','fiszki/due','fiszki/unit:u1','fiszki/a0','cwicz','cwicz/luki','cwicz/pisz','cwicz/sluch','cwicz/szyk','cwicz/pary','cwicz/czas','cwicz/luki/dom','tlumacz','tlumacz/mix','tlumacz/b1','gram','gram/byc','gram/byc/quiz','dialogi','dialogi/powitanie','czytanki','czytanki/r1','czytanki/r1/quiz','wymowa','idiomy','wiecej','ustawienia','koniec']
+    routes=['start','powtorki','sciezka','jednostka/u1','jednostka/u19','slowka','slowka/a0','slowka/my','fiszki/due','fiszki/unit:u1','fiszki/a0','cwicz','cwicz/luki','cwicz/pisz','cwicz/sluch','cwicz/szyk','cwicz/pary','cwicz/czas','cwicz/luki/dom','tlumacz','tlumacz/mix','tlumacz/b1','gram','gram/byc','gram/byc/quiz','dialogi','dialogi/powitanie','czytanki','czytanki/r1','czytanki/r1/quiz','wymowa','wymowa/alfabet','wymowa/dzwieki/0','wymowa/dzwieki/13','wymowa/slowa','idiomy','wiecej','ustawienia','koniec']
     for r in routes:
       pg.goto(base+'#/'+r);pg.reload();pg.wait_for_timeout(120)
       n=len(pg.inner_text('#view').strip())
@@ -22,6 +22,101 @@ try:
       elif pg.query_selector('#rv'):pg.click('#rv')
       elif pg.query_selector('[data-g="2"]'):pg.click('[data-g="2"]')
       pg.wait_for_timeout(80)
+    # przy pustym postępie zadania losują się tylko z pierwszych zdań (z0) i słówek a0
+    pg.evaluate("localStorage.clear()")
+    pg.goto(base+'#/start');pg.reload()
+    z0=pg.evaluate("SENT.filter(s=>s.set==='z0').map(s=>[s.pl,s.en[0]])")
+    pl={x[0] for x in z0};en={x[1] for x in z0}
+    a0=set(pg.evaluate("deckWords('a0').map(gapWord)"))
+    for _ in range(6):
+      for r in ['cwicz/szyk','tlumacz/mix','cwicz/sluch','cwicz/luki']:
+        pg.goto(base+'#/'+r);pg.reload();pg.wait_for_selector('#box .prompt')
+        if r=='cwicz/sluch':
+          if pg.get_attribute('#box [data-say]','data-say') not in en:errs.append('dyktando spoza z0')
+        elif r=='cwicz/luki':
+          opts=set(pg.locator('.opt').all_inner_texts())
+          if not opts<=a0:errs.append('luki spoza a0: %s'%(opts-a0))
+        elif pg.inner_text('#box p.big').strip() not in pl:errs.append(r+' spoza z0')
+    # „wróć” jest na każdym ekranie poza dolnymi zakładkami, co najmniej 44 px
+    tabs=set(pg.eval_on_selector_all('#nav a','a=>a.map(x=>x.dataset.id)'))
+    def wroc(gdzie):
+      el=pg.query_selector('#view .back')
+      if not el:errs.append('brak „wróć”: '+gdzie)
+      elif el.bounding_box()['height']<44:errs.append('„wróć” za małe: '+gdzie)
+    for r in routes:
+      if r in tabs:continue
+      pg.goto(base+'#/'+r);pg.reload();pg.wait_for_timeout(80);wroc(r)
+    pg.goto(base+'#/start');pg.reload();pg.click('#go');pg.wait_for_timeout(200)
+    for _ in range(30):
+      if 'koniec' in pg.url:break
+      wroc('lekcja '+pg.url.split('#/')[1])
+      for sel in ['#nx','#rv','[data-g="2"]','#view a[href^="#/"].primary']:
+        if pg.query_selector(sel):pg.click(sel);break
+      else:break
+      pg.wait_for_timeout(80)
+    wroc('koniec lekcji')
+    # przypomnienie o kopii: po 2 tygodniach nauki, znika po zapisaniu
+    stare="localStorage.setItem('angielski.v1',JSON.stringify({srs:{'a0:hello':{ivl:1,due:0}},days:{'2026-01-01':3}}))"
+    pg.evaluate(stare);pg.goto(base+'#/start');pg.reload()
+    with pg.expect_download():pg.click('#bk')
+    pg.reload();pg.wait_for_selector('.hero')
+    if pg.query_selector('#bk'):errs.append('przypomnienie o kopii nie znika')
+    # porównanie zdań zachowuje wielkie litery, ale ich nie wymaga
+    d=pg.evaluate("diff(\"I'm from poland\",'I am from Poland.')")
+    text=lambda h:pg.evaluate("h=>{const e=document.createElement('p');e.innerHTML=h;return e.textContent}",h)
+    if text(d['good'])!='I am from Poland' or text(d['you'])!='I am from poland' or d['score']!=1:errs.append('porównanie: %s'%d)
+    if not pg.evaluate("same('i like tea.','I like tea')"):errs.append('wielkość liter liczy się przy porównaniu')
+    # 320 px i największy tekst: nic nie wystaje w bok, zakładki się nie nakładają
+    pg.set_viewport_size({'width':320,'height':700})
+    pg.evaluate("localStorage.setItem('angielski.v1',JSON.stringify({intro:1,fs:3,srs:{'a0:hello':{ivl:1,due:0}}}))")
+    szer='''()=>{const W=document.documentElement.clientWidth,o=[];
+      if(document.documentElement.scrollWidth>W)o.push('przewijanie w bok '+document.documentElement.scrollWidth);
+      for(const e of document.querySelectorAll('#top *, #view *')){const r=e.getBoundingClientRect();
+        if(r.width&&(r.right>W+1||r.left<-1)){o.push('wystaje: '+e.tagName+'.'+e.className+' '+e.textContent.slice(0,30));break;}}
+      const t=[...document.querySelectorAll('#nav a')].map(a=>({a:a.getBoundingClientRect(),s:a.querySelector('span').getBoundingClientRect(),n:a.textContent}));
+      t.forEach((x,i)=>{if(x.s.left<x.a.left-.5||x.s.right>x.a.right+.5||x.a.right>W+.5||(i&&x.a.left<t[i-1].a.right-.5))o.push('zakładka: '+x.n);});
+      return o;}'''
+    for r in routes:
+      pg.goto(base+'#/'+r);pg.reload();pg.wait_for_timeout(100)
+      zle=pg.evaluate(szer)
+      if zle:errs.append('320 px, '+r+': '+'; '.join(zle[:3]))
+    pg.set_viewport_size({'width':390,'height':800})
+    # lekcja prowadzi przez całą jednostkę: słówka poznane to jeszcze nie koniec
+    def stan(js):
+      pg.evaluate("localStorage.setItem('angielski.v1',JSON.stringify(%s))"%js);pg.goto(base+'#/start');pg.reload();pg.wait_for_selector('.hero')
+    a0="Object.fromEntries(deckWords('a0').map(w=>[w.id,{ivl:3,due:4e12}]))"
+    stan("{intro:1,parts:1,srs:%s}"%a0)
+    if 'jednostka 1,' not in pg.inner_text('.hero') or 'część 2 z' not in pg.inner_text('.hero'):errs.append('po słówkach powinna zostać jednostka 1: '+pg.inner_text('.hero'))
+    pg.click('#go');pg.wait_for_timeout(150)
+    if not pg.url.endswith('#/gram/byc'):errs.append('lekcja nie prowadzi do gramatyki: '+pg.url)
+    # zdania zaliczają się po zrobieniu do końca
+    pg.goto(base+'#/tlumacz/z0/u1');pg.reload()
+    for _ in range(6):pg.click('#ck');pg.click('#nx')
+    if not pg.evaluate("S.seen['t:u1']"):errs.append('zdania nie zaliczone')
+    stan("{intro:1,parts:1,srs:%s,seen:{'g:byc':1,'d:powitanie':1,'t:u1':1,'l:a0':1,'p:a0':1}}"%a0)
+    if 'jednostka 2,' not in pg.inner_text('.hero'):errs.append('po wszystkich częściach powinna być jednostka 2')
+    # dawne postępy: jednostki za nami nie wracają przez nowe rodzaje części
+    stan("{srs:Object.assign(%s,{['liczby:'+deckWords('liczby')[0].en]:{ivl:1,due:4e12}}),seen:{'g:byc':1,'d:powitanie':1}}"%a0)
+    if 'jednostka 2,' not in pg.inner_text('.hero'):errs.append('dawne postępy cofnęły na jednostkę 1')
+    # pierwsze uruchomienie: trzy ekrany, potem od razu lekcja; dalej się nie powtarza
+    nowa=b.new_page(viewport={'width':320,'height':700});nowa.on('pageerror',lambda e:errs.append(str(e)))
+    nowa.goto(base);nowa.wait_for_selector('#next')
+    if nowa.is_visible('#nav'):errs.append('menu widoczne na powitaniu')
+    nowa.click('.howto summary');nowa.click('#next');nowa.click('#no');nowa.click('#next')
+    nowa.click('[data-fs="3"]')
+    if nowa.evaluate("document.documentElement.scrollWidth")>320:errs.append('powitanie wystaje w bok')
+    nowa.click('#next');nowa.wait_for_timeout(200)
+    if not nowa.url.endswith('#/fiszki/unit:u1') or not nowa.is_visible('#nav'):errs.append('po powitaniu nie ma lekcji: '+nowa.url)
+    nowa.goto(base+'#/start');nowa.reload();nowa.wait_for_selector('.hero')
+    nowa.close()
+    # cztery zakładki; jednostka pokazuje części po kolei, z zaliczonymi
+    pg.evaluate("localStorage.setItem('angielski.v1',JSON.stringify({intro:1,parts:1,seen:{'g:byc':1}}))")
+    pg.goto(base+'#/jednostka/u1');pg.reload()
+    if pg.locator('#nav a span').all_inner_texts()!=['Start','Ścieżka','Powtórki','Więcej']:errs.append('złe zakładki')
+    nry=pg.locator('.parts .no').all_inner_texts()
+    if nry[:3]!=['1','✓','3']:errs.append('numery części: %s'%nry)
+    # z jednostki do gramatyki i z powrotem do jednostki
+    pg.click('.parts a >> nth=1');pg.click('#view .back');pg.wait_for_selector('.parts')
     # słówko dotknięte w czytance
     pg.goto(base+'#/czytanki/r1');pg.reload();pg.click('.w >> nth=0');pg.wait_for_selector('#pop:not([hidden])')
     b.close()
