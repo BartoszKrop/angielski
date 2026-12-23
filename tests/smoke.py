@@ -7,7 +7,7 @@ try:
   with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(viewport={'width':390,'height':800})
     pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('console',lambda m:m.type=='error' and errs.append(m.text))
-    pg.add_init_script("localStorage.setItem('angielski.profiles',JSON.stringify([{id:'t',name:'Test',key:'angielski.v1',pin:''}]));sessionStorage.setItem('angielski.user','t')")
+    pg.add_init_script("localStorage.setItem('angielski.profiles',JSON.stringify([{id:'t',name:'Test',key:'angielski.v1',pin:''}]));sessionStorage.setItem('angielski.user','t');if(!localStorage.getItem('angielski.v1'))localStorage.setItem('angielski.v1',JSON.stringify({intro:1}))")
     base='http://localhost:8123/index.html'
     pg.goto(base);pg.wait_for_selector('.hero')
     routes=['start','sciezka','jednostka/u1','jednostka/u19','slowka','slowka/a0','slowka/my','fiszki/due','fiszki/unit:u1','fiszki/a0','cwicz','cwicz/luki','cwicz/pisz','cwicz/sluch','cwicz/szyk','cwicz/pary','cwicz/czas','cwicz/luki/dom','tlumacz','tlumacz/mix','tlumacz/b1','gram','gram/byc','gram/byc/quiz','dialogi','dialogi/powitanie','czytanki','czytanki/r1','czytanki/r1/quiz','wymowa','idiomy','wiecej','ustawienia','koniec']
@@ -68,7 +68,7 @@ try:
     if not pg.evaluate("same('i like tea.','I like tea')"):errs.append('wielkość liter liczy się przy porównaniu')
     # 320 px i największy tekst: nic nie wystaje w bok, zakładki się nie nakładają
     pg.set_viewport_size({'width':320,'height':700})
-    pg.evaluate("localStorage.setItem('angielski.v1',JSON.stringify({fs:3,srs:{'a0:hello':{ivl:1,due:0}}}))")
+    pg.evaluate("localStorage.setItem('angielski.v1',JSON.stringify({intro:1,fs:3,srs:{'a0:hello':{ivl:1,due:0}}}))")
     szer='''()=>{const W=document.documentElement.clientWidth,o=[];
       if(document.documentElement.scrollWidth>W)o.push('przewijanie w bok '+document.documentElement.scrollWidth);
       for(const e of document.querySelectorAll('#top *, #view *')){const r=e.getBoundingClientRect();
@@ -85,7 +85,7 @@ try:
     def stan(js):
       pg.evaluate("localStorage.setItem('angielski.v1',JSON.stringify(%s))"%js);pg.goto(base+'#/start');pg.reload();pg.wait_for_selector('.hero')
     a0="Object.fromEntries(deckWords('a0').map(w=>[w.id,{ivl:3,due:4e12}]))"
-    stan("{parts:1,srs:%s}"%a0)
+    stan("{intro:1,parts:1,srs:%s}"%a0)
     if 'jednostka 1,' not in pg.inner_text('.hero') or 'część 2 z' not in pg.inner_text('.hero'):errs.append('po słówkach powinna zostać jednostka 1: '+pg.inner_text('.hero'))
     pg.click('#go');pg.wait_for_timeout(150)
     if not pg.url.endswith('#/gram/byc'):errs.append('lekcja nie prowadzi do gramatyki: '+pg.url)
@@ -93,11 +93,22 @@ try:
     pg.goto(base+'#/tlumacz/z0/u1');pg.reload()
     for _ in range(6):pg.click('#ck');pg.click('#nx')
     if not pg.evaluate("S.seen['t:u1']"):errs.append('zdania nie zaliczone')
-    stan("{parts:1,srs:%s,seen:{'g:byc':1,'d:powitanie':1,'t:u1':1,'l:a0':1,'p:a0':1}}"%a0)
+    stan("{intro:1,parts:1,srs:%s,seen:{'g:byc':1,'d:powitanie':1,'t:u1':1,'l:a0':1,'p:a0':1}}"%a0)
     if 'jednostka 2,' not in pg.inner_text('.hero'):errs.append('po wszystkich częściach powinna być jednostka 2')
     # dawne postępy: jednostki za nami nie wracają przez nowe rodzaje części
     stan("{srs:Object.assign(%s,{['liczby:'+deckWords('liczby')[0].en]:{ivl:1,due:4e12}}),seen:{'g:byc':1,'d:powitanie':1}}"%a0)
     if 'jednostka 2,' not in pg.inner_text('.hero'):errs.append('dawne postępy cofnęły na jednostkę 1')
+    # pierwsze uruchomienie: trzy ekrany, potem od razu lekcja; dalej się nie powtarza
+    nowa=b.new_page(viewport={'width':320,'height':700});nowa.on('pageerror',lambda e:errs.append(str(e)))
+    nowa.goto(base);nowa.wait_for_selector('#next')
+    if nowa.is_visible('#nav'):errs.append('menu widoczne na powitaniu')
+    nowa.click('.howto summary');nowa.click('#next');nowa.click('#no');nowa.click('#next')
+    nowa.click('[data-fs="3"]')
+    if nowa.evaluate("document.documentElement.scrollWidth")>320:errs.append('powitanie wystaje w bok')
+    nowa.click('#next');nowa.wait_for_timeout(200)
+    if not nowa.url.endswith('#/fiszki/unit:u1') or not nowa.is_visible('#nav'):errs.append('po powitaniu nie ma lekcji: '+nowa.url)
+    nowa.goto(base+'#/start');nowa.reload();nowa.wait_for_selector('.hero')
+    nowa.close()
     # słówko dotknięte w czytance
     pg.goto(base+'#/czytanki/r1');pg.reload();pg.click('.w >> nth=0');pg.wait_for_selector('#pop:not([hidden])')
     b.close()

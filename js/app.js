@@ -71,8 +71,37 @@ function backupDue(){
   S.remindAt=Date.now();S.remindDay=today();save();return true;
 }
 
+/* ================= PIERWSZE URUCHOMIENIE ================= */
+const HOWTO=`<details class="howto"><summary>Dodaj aplikację na ekran telefonu</summary>
+  <h3>iPhone (przeglądarka Safari)</h3><ol><li>Stuknij przycisk „Udostępnij” (kwadrat ze strzałką w górę). Czasem chowa się pod trzema kropkami.</li><li>Wybierz „Do ekranu początkowego”.</li><li>Stuknij „Dodaj”.</li></ol>
+  <h3>Android (przeglądarka Chrome)</h3><ol><li>Stuknij trzy kropki w prawym górnym rogu.</li><li>Wybierz „Dodaj do ekranu głównego” albo „Zainstaluj aplikację”.</li><li>Potwierdź.</li></ol>
+  <p class="muted">Potem otwieraj aplikację z nowej ikony. Najlepiej zrobić to przed pierwszą lekcją, bo na iPhonie ikona ma osobne postępy.</p></details>`;
+const standalone=()=>navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+const firstRun=()=>!S.intro&&!Object.keys(S.srs).length&&!Object.keys(S.days).length;
+function vPowitanie(step=1){
+  document.body.classList.add('intro');window.scrollTo(0,0);
+  const top=(t)=>`<header class="ph">${step>1?'<button class="back" id="prev">← wróć</button>':''}<p class="muted">Krok ${step} z 3</p><h1>${t}</h1></header>`;
+  if(step===1){
+    view.innerHTML=top('Dzień dobry!')+`<div class="card"><p>To nauka angielskiego od zera, po kawałku: słówka z wymową zapisaną po polsku, krótkie zdania i rozmowy.</p><p>Wystarczy jedna lekcja dziennie. Bez pośpiechu i bez ocen.</p></div>${standalone()?'':HOWTO}<button class="btn primary big wide" id="next">Dalej</button>`;
+  }else if(step===2){
+    view.innerHTML=top('Sprawdźmy głos')+`<div class="card center"><button class="btn big" id="play">Odtwórz</button><p class="big ask">Słyszysz „Hello”?</p><p class="note" id="help" hidden>Zrób głośniej, wyłącz tryb cichy (na iPhonie przełącznik z boku) i stuknij „Odtwórz” jeszcze raz. Bez głosu też można się uczyć.</p></div>
+    <div class="acts"><button class="btn primary big wide" id="next">Tak, słyszę</button><button class="btn wide" id="no">Nie słyszę</button></div>`;
+    $('#play').onclick=()=>speak('Hello');
+    $('#no').onclick=()=>{$('#help').hidden=false;$('#no').hidden=true;$('#next').textContent='Dalej';};
+    setTimeout(()=>{if($('#play'))speak('Hello');},350);
+  }else{
+    view.innerHTML=top('Wielkość tekstu')+`<div class="flash open"><div class="en">hello</div><span class="pr">heloł</span><div class="ans">cześć, dzień dobry</div></div>
+    <div class="sizes">${['Mały','Średni','Duży','Bardzo duży'].map((n,i)=>`<button class="btn ${S.fs===i?'on':''}" data-fs="${i}">${n}</button>`).join('')}</div>
+    <button class="btn warm big wide" id="next">Zaczynamy pierwszą lekcję</button>`;
+    $$('[data-fs]').forEach(b=>b.onclick=()=>{S.fs=+b.dataset.fs;applyFs();save();$$('[data-fs]').forEach(x=>x.classList.toggle('on',x===b));});
+  }
+  const prev=$('#prev');if(prev)prev.onclick=()=>vPowitanie(step-1);
+  $('#next').onclick=()=>{if(step<3)return vPowitanie(step+1);S.intro=1;save();document.body.classList.remove('intro');startLesson();};
+}
+
 /* ================= START ================= */
 const vStart=()=>{
+  if(firstRun())return vPowitanie();
   const u=currentUnit(),due=dueWords().length,n=S.days[today()]||0,st=streak();
   view.innerHTML=`<section class="hero"><small>${new Date().toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'})}</small>
     <h1>Dzień dobry!</h1>
@@ -350,7 +379,7 @@ const vUstawienia=()=>{
   <label>Szybkość głosu${sel('rate',[[0.7,'Bardzo wolno'],[0.85,'Wolno'],[1,'Normalnie']],S.rate)}</label>
   <label class="switch"><input type="checkbox" id="pron" ${S.showPron?'checked':''}> Pokazuj zapis wymowy po polsku</label>
   <label class="switch"><input type="checkbox" id="rev" ${S.rev?'checked':''}> Fiszki: pytaj po polsku (trudniej)</label>
-  <div class="row"><button class="btn" id="test">Sprawdź głos</button></div></div>
+  <div class="row"><button class="btn" id="test">Sprawdź głos</button></div></div>${HOWTO}
   <div class="card"><h2>Postępy</h2><div class="row"><button class="btn" id="exp">Zapisz kopię postępów</button><label class="btn">Wczytaj kopię<input type="file" id="imp" accept=".json" hidden></label><button class="btn danger" id="rst">Zacznij od zera</button></div></div>`;
   const bind=(id,fn)=>{$('#'+id).onchange=e=>{fn(e.target);save();};};
   bind('fs',t=>{S.fs=+t.value;applyFs();});bind('goal',t=>{S.goal=+t.value;updateChrome();});bind('newN',t=>S.newN=+t.value);bind('accent',t=>S.accent=t.value);bind('rate',t=>S.rate=+t.value);
@@ -369,7 +398,7 @@ function route(){
   const h=(location.hash.replace(/^#\/?/,'')||'start');
   const [name,...args]=h.split('/');
   if(SES){const j=SES.steps.indexOf(h);if(j>=0)SES.i=j;else if(name!=='koniec'&&!h.startsWith(SES.steps[SES.i]+'/'))SES=null;}
-  ($('#pop')).hidden=true;if('speechSynthesis' in window)speechSynthesis.cancel();
+  document.body.classList.remove('intro');($('#pop')).hidden=true;if('speechSynthesis' in window)speechSynthesis.cancel();
   (ROUTES[name]||vStart)(...args);
   const top={start:'start',sciezka:'sciezka',jednostka:'sciezka',slowka:'slowka',fiszki:'slowka',cwicz:'cwicz'}[name]||'wiecej';
   $$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.id===(name==='koniec'?'start':top)));
