@@ -86,7 +86,7 @@ const vSlowka=id=>{
   if(id){
     const d=id==='my'?{name:'Moje słówka'}:deckInfo(id);if(!d)return go('slowka');
     const ws=deckWords(id);
-    view.innerHTML=head(esc(d.name),ws.length+' '+plural(ws.length),'slowka')+`<div class="row"><a class="btn primary big" href="#/fiszki/${id}">Fiszki</a><a class="btn" href="#/cwicz/luki/${id}">Luki</a><a class="btn" href="#/cwicz/pary/${id}">Pary</a><a class="btn" href="#/cwicz/pisz/${id}">Pisanie</a></div><ul class="words">${ws.map(wordRow).join('')||'<li>Pusto. Oznacz słówko gwiazdką.</li>'}</ul>`;
+    view.innerHTML=head(esc(d.name),ws.length+' '+plural(ws.length),'slowka')+`<div class="acts"><a class="btn primary big wide" href="#/fiszki/${id}">Fiszki</a><div class="cols"><a class="btn" href="#/cwicz/luki/${id}">Luki</a><a class="btn" href="#/cwicz/pary/${id}">Pary</a><a class="btn" href="#/cwicz/pisz/${id}">Pisanie</a></div></div><ul class="words">${ws.map(wordRow).join('')||'<li>Pusto. Oznacz słówko gwiazdką.</li>'}</ul>`;
     return;
   }
   view.innerHTML=head('Słówka','Fiszki powtarzają się w odpowiednich odstępach czasu, żeby zostały w głowie.')+
@@ -142,6 +142,7 @@ function run(title,back,items,render){
   step();
 }
 function after(box,ok,html,next){
+  $$('.acts',box).forEach(x=>x.hidden=true);
   box.insertAdjacentHTML('beforeend',`<div class="res ${ok?'good':'wrong'}"><p class="verdict">${ok?'Dobrze!':'Jeszcze nie'}</p>${html||''}<button class="btn primary big wide" id="nx">Dalej</button></div>`);
   const b=$('#nx');b.onclick=()=>next(ok);b.focus();
 }
@@ -187,7 +188,7 @@ const vCwicz=(kind,deck)=>{
   }else if(kind==='pisz'){
     const items=shuffle(ws).slice(0,8);
     run('Pisanie słówek','cwicz',items,(w,box,next)=>{
-      box.innerHTML=`<p class="prompt">Jak to się mówi po angielsku?</p><p class="big">${esc(w.pl)}</p><input id="ans" autocapitalize="none" autocomplete="off" spellcheck="false"><div class="row"><button class="btn primary big" id="ck">Sprawdź</button><button class="btn" id="hn">Podpowiedź</button></div>`;
+      box.innerHTML=`<p class="prompt">Jak to się mówi po angielsku?</p><p class="big">${esc(w.pl)}</p><input id="ans" autocapitalize="none" autocomplete="off" spellcheck="false"><div class="acts"><button class="btn primary big wide" id="ck">Sprawdź</button><div class="cols"><button class="btn" id="hn">Podpowiedź</button></div></div>`;
       const a=$('#ans');a.focus();
       $('#hn').onclick=()=>{a.value=w.en.slice(0,1);a.focus();toast('Wymowa: '+(w.pron||''));};
       const ck=()=>{$('#ck').disabled=true;const v=a.value.trim();const model=w.en.replace(/^(to|a|an|the) /,'');
@@ -197,7 +198,7 @@ const vCwicz=(kind,deck)=>{
   }else if(kind==='sluch'){
     const items=shuffle(knownSent().filter(s=>s.en[0].split(' ').length<=9)).slice(0,5);
     run('Dyktando','cwicz',items,(s,box,next)=>{
-      box.innerHTML=`<p class="prompt">Posłuchaj i napisz, co usłyszano.</p><div class="row">${say(s.en[0])}<button class="btn" data-say="${esc(s.en[0])}" data-slow="1">Wolniej</button></div><textarea id="ans" rows="2" autocapitalize="none" spellcheck="false"></textarea><div class="row"><button class="btn primary big" id="ck">Sprawdź</button><button class="btn" id="hn">Pokaż po polsku</button></div>`;
+      box.innerHTML=`<p class="prompt">Posłuchaj i napisz, co usłyszano.</p><div class="row">${say(s.en[0])}<button class="btn" data-say="${esc(s.en[0])}" data-slow="1">Wolniej</button></div><textarea id="ans" rows="2" autocapitalize="none" spellcheck="false"></textarea><div class="acts"><button class="btn primary big wide" id="ck">Sprawdź</button><div class="cols"><button class="btn" id="hn">Pokaż po polsku</button></div></div>`;
       setTimeout(()=>speak(s.en[0]),300);
       $('#hn').onclick=()=>toast(s.pl);
       $('#ck').onclick=()=>{$('#ck').disabled=true;const v=$('#ans').value,b=closest(v,s.en),ok=s.en.some(m=>same(v,m));
@@ -207,11 +208,11 @@ const vCwicz=(kind,deck)=>{
     const items=shuffle(knownSent().filter(s=>{const n=s.en[0].split(' ').length;return n>=3&&n<=9;})).slice(0,5);
     run('Układanie zdań','cwicz',items,(s,box,next)=>{
       const words=s.en[0].split(' ');let pool=shuffle(words.map((w,i)=>({w,i}))),line=[];
-      const draw=()=>{box.innerHTML=`<p class="prompt">Ułóż po angielsku:</p><p class="big">${esc(s.pl)}</p><div class="line" id="line">${line.map(x=>`<button class="tok" data-r="${x.i}">${esc(x.w)}</button>`).join('')||'<span class="muted">dotykaj słów poniżej</span>'}</div><div class="line pool">${pool.map(x=>`<button class="tok" data-a="${x.i}">${esc(x.w)}</button>`).join('')}</div><div class="row"><button class="btn primary big" id="ck" ${pool.length?'disabled':''}>Sprawdź</button></div>`;
+      const draw=()=>{box.innerHTML=`<p class="prompt">Ułóż po angielsku:</p><p class="big">${esc(s.pl)}</p><div class="line" id="line">${line.map(x=>`<button class="tok" data-r="${x.i}">${esc(x.w)}</button>`).join('')||'<span class="muted">dotykaj słów poniżej</span>'}</div><div class="line pool">${pool.map(x=>`<button class="tok" data-a="${x.i}">${esc(x.w)}</button>`).join('')}</div><div class="acts"><button class="btn primary big wide" id="ck" ${pool.length?'disabled':''}>Sprawdź</button></div>`;
         $$('[data-a]').forEach(b=>b.onclick=()=>{const k=pool.find(x=>x.i==b.dataset.a);pool=pool.filter(x=>x!==k);line.push(k);draw();});
         $$('[data-r]').forEach(b=>b.onclick=()=>{const k=line.find(x=>x.i==b.dataset.r);line=line.filter(x=>x!==k);pool.push(k);draw();});
         $('#ck').onclick=()=>{const v=line.map(x=>x.w).join(' ');const ok=s.en.some(m=>same(v,m));
-          $$('.tok').forEach(t=>t.disabled=true);$('#ck').remove();after(box,ok,`<p class="model">${esc(s.en[0])} ${say(s.en[0])}</p>`,next);};};
+          $$('.tok').forEach(t=>t.disabled=true);after(box,ok,`<p class="model">${esc(s.en[0])} ${say(s.en[0])}</p>`,next);};};
       draw();
     });
   }else if(kind==='pary'){
@@ -226,7 +227,7 @@ const vCwicz=(kind,deck)=>{
   }else if(kind==='czas'){
     const items=shuffle(IRREGULAR).slice(0,8);
     run('Czasowniki nieregularne','cwicz',items,(v,box,next)=>{
-      box.innerHTML=`<p class="big">${esc(v[0])} <span class="muted">(${esc(v[1])})</span></p><label>Czas przeszły<input id="a1" autocapitalize="none" autocomplete="off"></label><label>Trzecia forma (have ___)<input id="a2" autocapitalize="none" autocomplete="off"></label><div class="row"><button class="btn primary big" id="ck">Sprawdź</button></div>`;
+      box.innerHTML=`<p class="big">${esc(v[0])} <span class="muted">(${esc(v[1])})</span></p><label>Czas przeszły<input id="a1" autocapitalize="none" autocomplete="off"></label><label>Trzecia forma (have ___)<input id="a2" autocapitalize="none" autocomplete="off"></label><div class="acts"><button class="btn primary big wide" id="ck">Sprawdź</button></div>`;
       $('#a1').focus();
       $('#ck').onclick=()=>{$('#ck').disabled=true;const ok1=v[2].split('/').map(x=>x.trim()).includes(fold($('#a1').value.trim())),ok2=v[3].split('/').map(x=>x.trim()).includes(fold($('#a2').value.trim()));
         after(box,ok1&&ok2,`<p class="model">${esc(v[0])} – ${esc(v[2])} – ${esc(v[3])}</p>`,next);};
@@ -241,7 +242,7 @@ const vTlumacz=set=>{
   const items=shuffle(base).sort((a,b)=>(S.mistakes.includes(a.id)?0:1)-(S.mistakes.includes(b.id)?0:1)).slice(0,set==='mix'?8:6);
   if(!items.length)return go('tlumacz');
   run('Tłumaczenie','tlumacz',items,(s,box,next)=>{
-    box.innerHTML=`<p class="prompt">Po angielsku:</p><p class="big">${esc(s.pl)}</p><textarea id="ans" rows="3" placeholder="Napisz tutaj…" autocapitalize="sentences" spellcheck="false"></textarea><div class="row"><button class="btn primary big" id="ck">Sprawdź</button>${s.hint?'<button class="btn" id="hn">Podpowiedź</button>':''}${SR?'<button class="btn" id="mic">Powiedz</button>':''}</div>`;
+    box.innerHTML=`<p class="prompt">Po angielsku:</p><p class="big">${esc(s.pl)}</p><textarea id="ans" rows="3" placeholder="Napisz tutaj…" autocapitalize="sentences" spellcheck="false"></textarea><div class="acts"><button class="btn primary big wide" id="ck">Sprawdź</button>${s.hint||SR?`<div class="cols">${s.hint?'<button class="btn" id="hn">Podpowiedź</button>':''}${SR?'<button class="btn" id="mic">Powiedz</button>':''}</div>`:''}</div>`;
     const a=$('#ans');a.focus();
     const h=$('#hn');if(h)h.onclick=()=>toast('Podpowiedź: '+s.hint);
     const m=$('#mic');if(m)m.onclick=()=>{const r=new SR();r.lang=S.accent;toast('Słucham…');r.onresult=e=>a.value=e.results[0][0].transcript;r.onerror=()=>toast('Mikrofon nie zadziałał.');try{r.start();}catch(e){toast('Mikrofon nie zadziałał.');}};
