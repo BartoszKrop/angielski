@@ -105,7 +105,7 @@ window.SIMS = [
 window.IRREGULAR = [
 ['be','być','was / were','been'],['have','mieć','had','had'],['do','robić','did','done'],['go','iść, jechać','went','gone'],
 ['come','przychodzić','came','come'],['see','widzieć','saw','seen'],['take','brać','took','taken'],['make','robić','made','made'],
-['get','dostawać','got','got'],['give','dawać','gave','given'],['know','wiedzieć','knew','known'],['think','myśleć','thought','thought'],
+['get','dostawać','got','gotten / got'],['give','dawać','gave','given'],['know','wiedzieć','knew','known'],['think','myśleć','thought','thought'],
 ['say','mówić','said','said'],['tell','mówić komuś','told','told'],['eat','jeść','ate','eaten'],['drink','pić','drank','drunk'],
 ['buy','kupować','bought','bought'],['bring','przynosić','brought','brought'],['find','znajdować','found','found'],['lose','gubić','lost','lost'],
 ['leave','wychodzić','left','left'],['meet','spotykać','met','met'],['write','pisać','wrote','written'],['read','czytać','read','read'],

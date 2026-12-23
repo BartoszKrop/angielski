@@ -22,7 +22,7 @@ Would you mind…?|Czy mógłbyś…? (grzecznie)|Would you mind closing the win
 I'm afraid not|Niestety nie|Is there a table? I'm afraid not.|uprzejme
 That's very kind of you|To bardzo miłe z twojej strony|A cup of tea? That's very kind of you.|uprzejme
 Awesome|Super, świetnie|Dinner at six? Awesome!|codzienne
-Watch your step|Uważaj na stopień|Watch your step, please.|codzienne
+Watch your step|Patrz pod nogi|Watch your step, please.|codzienne
 You bet|Jasne, pewnie|Can you help? You bet.|codzienne
 I'm all ears|Słucham uważnie|Tell me. I'm all ears.|przysłowie
 Hang on a minute|Zaczekaj chwilę|Hang on a minute, I'll get my coat.|codzienne

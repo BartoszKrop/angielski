@@ -33,6 +33,9 @@ function save(){if(!PKEY)return;try{localStorage.setItem(KEY,JSON.stringify(S));
 const applyFs=()=>{document.documentElement.style.fontSize=[16,18,21,24][S.fs]+'px';};applyFs();
 
 /* ---------- powtórki (uproszczone SM-2): 0 = nie wiem, 2 = wiem ---------- */
+/* hasła, które zmieniły zapis: przenosimy postępy i gwiazdki na nowe id */
+const RENAMED={'miasto:straight on':'miasto:straight ahead','praca:sport':'praca:sports'};
+Object.entries(RENAMED).forEach(([a,b])=>['srs','stars'].forEach(k=>{if(S[k][a]){S[k][b]??=S[k][a];delete S[k][a];}}));
 const allWords=()=>WORDS;
 const deckWords=id=>id==='all'?WORDS:id==='my'?WORDS.filter(w=>S.stars[w.id]):WORDS.filter(w=>w.deck===id);
 function rate(id,g){

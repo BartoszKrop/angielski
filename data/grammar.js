@@ -2,7 +2,7 @@ window.GRAMMAR = [
 {id:'byc',title:'Czasownik "być": I am, you are…',short:'am / is / are',
 body:`<p>Po angielsku zawsze trzeba powiedzieć, kto to robi: <i>I am</i>, nie samo "am". Czasownik "być" ma trzy formy.</p>
 <div class="ex"><mark>I am</mark> Anna. (jestem)</div>
-<div class="ex"><mark>You are</mark> kind. (jesteś / jesteście / są panie)</div>
+<div class="ex"><mark>You are</mark> kind. (jesteś, jesteście; także: pan jest, pani jest)</div>
 <div class="ex"><mark>He is</mark> a doctor. <mark>She is</mark> nice. <mark>It is</mark> cold.</div>
 <div class="ex"><mark>We are</mark> from Poland. <mark>They are</mark> at home.</div>
 <p>W mowie skracamy: <b>I'm, you're, he's, she's, it's, we're, they're</b>.</p>
@@ -10,11 +10,11 @@ body:`<p>Po angielsku zawsze trzeba powiedzieć, kto to robi: <i>I am</i>, nie s
 quiz:[['She ___ my sister.','is',['is','am','are']],['We ___ from Poland.','are',['are','is','am']],['I ___ fifty years old.','am',['am','is','are']],['Pytanie: ___ you hungry?','Are',['Are','Is','Am']]]},
 
 {id:'an',title:'A, an, the: małe słówka',short:'rodzajniki',
-body:`<p>Po angielsku nie ma rodzaju (der/die/das). Są tylko trzy małe słowa.</p>
+body:`<p>Angielskie rzeczowniki nie mają rodzaju. Są tylko trzy małe słowa, które stoją przed nimi.</p>
 <div class="ex"><mark>a</mark> book, <mark>a</mark> house (przed spółgłoską)</div>
 <div class="ex"><mark>an</mark> apple, <mark>an</mark> hour (przed samogłoską w wymowie)</div>
 <div class="ex"><mark>the</mark> sun, <mark>the</mark> book on the table (ten konkretny)</div>
-<p>a / an: "jakiś, jeden", mówimy o czymś pierwszy raz. the: wiemy, o który chodzi. Przed liczbą mnogą i rzeczami bez liczby nie ma a/an: <i>I like tea</i>.</p>`,
+<p>a / an: "jakiś, jeden", mówimy o czymś pierwszy raz. the: wiemy, o który chodzi. Przed liczbą mnogą i rzeczami, których nie liczymy na sztuki, nie ma a/an: <i>I like tea</i>.</p>`,
 quiz:[['I have ___ apple.','an',['an','a','the']],['She is ___ teacher.','a',['a','an','the']],['Close ___ door, please.','the',['the','a','an']],['I like ___ music.','— (nic)',['— (nic)','a','an']]]},
 
 {id:'mam',title:'Mam: I have',short:'have / has',
@@ -29,7 +29,7 @@ body:`<p>Gdy mówimy, że coś <b>jest</b> w jakimś miejscu, zaczynamy od <b>th
 <div class="ex"><mark>There is</mark> a bed in the room.</div>
 <div class="ex"><mark>There are</mark> two cups on the table.</div>
 <p>Pytanie: <i>Is there a bank near here?</i> Przeczenie: <i>There isn't any milk.</i></p>`,
-quiz:[['___ a cat in the garden.','There is',['There is','There are','It is']],['___ three chairs in the kitchen.','There are',['There are','There is','They are']],['___ there a shop near here?','Is',['Is','Are','Do']],['There ___ any bread.','isn\'t',['isn\'t','aren\'t','doesn\'t']]]},
+quiz:[['___ a cat in the garden.','There is',['There is','There are','It is']],['___ three chairs in the kitchen.','There are',['There are','There is','They are']],['___ there a store near here?','Is',['Is','Are','Do']],['There ___ any bread.','isn\'t',['isn\'t','aren\'t','doesn\'t']]]},
 
 {id:'would',title:'Grzecznie: can, could, would like',short:'prośby i zamówienia',
 body:`<p>Najprzydatniejsze zdania, gdy chcesz coś dostać lub o coś poprosić.</p>
@@ -42,9 +42,9 @@ quiz:[['Grzecznie w kawiarni: I ___ a coffee, please.','would like',['would like
 {id:'przyim',title:'In, on, at: gdzie i kiedy',short:'przyimki miejsca i czasu',
 body:`<p>Trzy przyimki robią największą robotę.</p>
 <div class="ex"><mark>at</mark> six o'clock, <mark>at</mark> home, <mark>at</mark> the station (punkt)</div>
-<div class="ex"><mark>on</mark> Monday, <mark>on</mark> the table, <mark>on</mark> 5 May (dzień, powierzchnia)</div>
+<div class="ex"><mark>on</mark> Monday, <mark>on</mark> the table, <mark>on</mark> May 5 (dzień, powierzchnia)</div>
 <div class="ex"><mark>in</mark> June, <mark>in</mark> 2020, <mark>in</mark> the morning, <mark>in</mark> Krakow (większa przestrzeń)</div>
-<p>Wyjątek: <i>at night</i>, <i>at the weekend</i>. Rano/po południu/wieczorem: in the morning/afternoon/evening.</p>`,
+<p>Wyjątek: <i>at night</i> (w nocy). W weekend: <i>on the weekend</i>. Rano/po południu/wieczorem: in the morning/afternoon/evening.</p>`,
 quiz:[['I get up ___ six o\'clock.','at',['at','on','in']],['We visit them ___ Sunday.','on',['on','in','at']],['My birthday is ___ June.','in',['in','on','at']],['The book is ___ the table.','on',['on','in','at']]]},
 
 {id:'pres',title:'Present Simple: co robię zwykle',short:'I work, she works',
@@ -60,7 +60,7 @@ body:`<p>Przymiotnik nigdy się nie zmienia (ani rodzaj, ani liczba) i stoi prze
 <div class="ex">big → <mark>bigger</mark> → the <mark>biggest</mark></div>
 <div class="ex">interesting → <mark>more interesting</mark> → the <mark>most interesting</mark></div>
 <p>Krótkie: -er / -est. Długie (3+ sylaby): more / the most. Porównanie: <i>bigger <b>than</b> mine</i>. Nieregularne: good → better → best, bad → worse → worst.</p>`,
-quiz:[['This room is ___ than mine.','bigger',['bigger','more big','biggest']],['It is the ___ hotel in town.','best',['best','better','most good']],['The book is ___ than the film.','more interesting',['more interesting','interestinger','most interesting']],['Dwa małe koty: two ___ cats.','small',['small','smalls','smalled']]]},
+quiz:[['This room is ___ than mine.','bigger',['bigger','more big','biggest']],['It is the ___ hotel in town.','best',['best','better','most good']],['The book is ___ than the movie.','more interesting',['more interesting','interestinger','most interesting']],['Dwa małe koty: two ___ cats.','small',['small','smalls','smalled']]]},
 
 {id:'rozk',title:'Polecenia: Come in! Don\'t worry!',short:'tryb rozkazujący',
 body:`<p>Najprostsza forma: sama podstawa czasownika.</p>
@@ -120,7 +120,7 @@ body:`<p>Trzy słowa o stopniu.</p>
 <div class="ex">The tea is <mark>too</mark> hot. (za, nie da się wypić)</div>
 <div class="ex">The tea is not hot <mark>enough</mark>. (niewystarczająco)</div>
 <p><i>enough</i> stoi po przymiotniku, przed rzeczownikiem: <i>enough time</i>.</p>`,
-quiz:[['Za gorąco: It is ___ hot.','too',['too','very','enough']],['Mamy dość czasu: We have ___ time.','enough',['enough','too','very']],['Bardzo miły: She is ___ kind.','very',['very','too much','enough']],['Nie wystarczająco duży: It is not big ___.','enough',['enough','too','very']]]},
+quiz:[['Za gorąco: It is ___ hot.','too',['too','very','enough']],['Mamy dość czasu: We have ___ time.','enough',['enough','too','very']],['Bardzo miła: She is ___ kind.','very',['very','too much','enough']],['Nie wystarczająco duży: It is not big ___.','enough',['enough','too','very']]]},
 
 {id:'fut',title:'Przyszłość: will i going to',short:'I will, I am going to',
 body:`<p>Dwie proste drogi.</p>
@@ -134,7 +134,7 @@ quiz:[['Plan na jutro: I am ___ visit my sister.','going to',['going to','will t
 body:`<p>Łączy przeszłość z teraźniejszością: <b>have / has + forma trzecia (-ed lub nieregularna)</b>.</p>
 <div class="ex">I <mark>have lived</mark> here <mark>for</mark> ten years. (mieszkam od 10 lat)</div>
 <div class="ex">She <mark>has been</mark> to London <mark>three times</mark>.</div>
-<div class="ex"><mark>Have you ever</mark> eaten haggis? I have <mark>already</mark> eaten. Not <mark>yet</mark>.</div>
+<div class="ex"><mark>Have you ever</mark> eaten sushi? I have <mark>already</mark> eaten. Not <mark>yet</mark>.</div>
 <p>for + okres (for two years), since + punkt (since 2020). Gdy jest konkretny czas przeszły (yesterday, in 2019), używamy Past Simple.</p>`,
 quiz:[['I ___ here for ten years.','have lived',['have lived','lived','am living']],['___ you ever been to London?','Have',['Have','Did','Are']],['I have lived here ___ 2015.','since',['since','for','from']],['She has been retired ___ two years.','for',['for','since','from']]]},
 

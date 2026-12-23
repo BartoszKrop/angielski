@@ -114,7 +114,22 @@ try:
     pg.goto(base+'#/jednostka/u1');pg.reload()
     if pg.locator('#nav a span').all_inner_texts()!=['Start','Ścieżka','Powtórki','Więcej']:errs.append('złe zakładki')
     nry=pg.locator('.parts .no').all_inner_texts()
-    if nry[:3]!=['1','✓','3']:errs.append('numery części: %s'%nry)
+    if nry[:3]!=['','✓',''] or not pg.inner_text('.parts li >> nth=2').strip().startswith('3.'):errs.append('części jednostki: %s'%nry)
+    if pg.inner_text('.lead h2')!='Słówka' or 'Część 1 z 6' not in pg.inner_text('.lead'):errs.append('karta następnej części: '+pg.inner_text('.lead'))
+    # droga: jedno „tu jesteś”
+    pg.goto(base+'#/sciezka');pg.reload()
+    if pg.locator('.road li.cur').count()!=1 or pg.locator('.road .stop').count()!=19:errs.append('droga: zła liczba przystanków')
+    pg.goto(base+'#/jednostka/u1');pg.reload()
+    # rysunki: każdy pasuje do jakiegoś słówka; na pytaniu po angielsku nie zdradza odpowiedzi
+    brak=pg.evaluate("Object.keys(DRAW).filter(k=>!WORDS.some(w=>w.en===k&&pic(w)))")
+    if brak:errs.append('rysunki bez słówka: %s'%brak)
+    pg.evaluate("vFiszki('dom')")
+    if pg.locator('.pic').count():errs.append('rysunek zdradza odpowiedź')
+    # stare id po zmianie hasła przenosi postępy
+    stan("{intro:1,parts:1,srs:{'miasto:straight on':{ivl:3,due:4e12}}}")
+    if not pg.evaluate("S.srs['miasto:straight ahead']&&!S.srs['miasto:straight on']"):errs.append('postępy nie przeszły na nowe hasło')
+    pg.evaluate("localStorage.setItem('angielski.v1',JSON.stringify({intro:1,parts:1,seen:{'g:byc':1}}))")
+    pg.goto(base+'#/jednostka/u1');pg.reload()
     # z jednostki do gramatyki i z powrotem do jednostki
     pg.click('.parts a >> nth=1');pg.click('#view .back');pg.wait_for_selector('.parts')
     # słówko dotknięte w czytance
