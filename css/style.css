@@ -24,15 +24,11 @@ button.back{border:0;background:none;color:var(--acc);font-family:inherit;cursor
 .howto{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px 18px;margin-bottom:14px}.howto summary{font-weight:600;min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--acc)}.howto h3{margin:8px 0 4px}.howto ol{padding-left:1.2em}.howto p{margin:8px 0 12px}
 .sizes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}.sizes .btn{padding-left:6px;padding-right:6px}.sizes .btn.on{border-color:var(--acc);border-width:3px;background:#0f6e6e1a}
 .center{text-align:center}.muted{color:var(--mut)}.big{font-size:1.25rem}.mini{font-size:.85rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-bottom:14px}.grid .card{margin:0}
-.tile{color:var(--ink);display:block}.tile:active{transform:scale(.98)}.tile p{color:var(--mut);font-size:.9rem}
 .bar{height:8px;background:var(--line);border-radius:5px;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
 .hero{border-radius:22px;color:#fff;background:linear-gradient(150deg,#0f5c5c,#1d8c83);padding:22px;margin-bottom:14px}
 .hero small{opacity:.85;display:block}.hero small::first-letter{text-transform:uppercase}.hero h1{margin:4px 0 6px}.hero p{margin-bottom:12px}.hero .mini{margin:10px 0 0;opacity:.9}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}.stats .card{margin:0;padding:12px 4px;color:var(--ink);text-align:center}.stats b{display:block;font-size:1.7rem;color:var(--acc)}.stats span{font-size:min(.78rem,3.6vw);overflow-wrap:anywhere;color:var(--mut);line-height:1.2;display:block}
 .lv{margin:18px 0 8px;color:var(--warm)}
-.list{display:flex;flex-direction:column;gap:10px}
-.unit{display:flex;gap:14px;align-items:center;margin:0;color:var(--ink)}.unit>div{flex:1}.unit p{color:var(--mut);font-size:.88rem;line-height:1.35}.parts{list-style:none;margin-bottom:14px}.unit.done .no{background:var(--ok)}.unit .ok{font-size:.88rem}.unit.now{border:2px solid var(--warm)}.unit .here{color:var(--warm);font-weight:700}
+.here{color:var(--warm)!important;font-weight:700}
 .no{flex:0 0 42px;height:42px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0;align-items:center}.row.center{justify-content:center}.row>input{flex:1;min-width:150px}
 .btn{font:inherit;font-weight:600;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:12px 18px;border-radius:14px;cursor:pointer;display:inline-block;text-align:center;min-height:48px}
@@ -73,3 +69,35 @@ button.icon{border:0;background:#0f6e6e1a;color:var(--acc);width:42px;height:42p
 #login{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:20px}#login .card{width:100%;max-width:420px}#login .btn.wide{margin:6px 0}#login input{margin:8px 0}
 .form select{margin-top:6px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* @@CSS-LISTY: karta główna (.hero, .lead) ma cień i jest jedna; reszta to spokojne listy z cienką linią */
+.card{box-shadow:none}.card.lead,.hero,.stop.card{box-shadow:var(--shadow)}
+.lead h2{font-size:1.4rem;margin:2px 0}.lead .btn{margin-top:6px}
+.list,.words{list-style:none;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:16px}.words:empty{display:none}
+.list>*+*,.words li+li{border-top:1px solid var(--line)}
+.tile{display:flex;align-items:center;gap:14px;padding:14px 16px;min-height:68px;color:var(--ink)}.tile>div{flex:1;min-width:0}.tile p{color:var(--mut);font-size:.9rem;line-height:1.35}.tile:active{background:#0f6e6e0f}
+.tile::after{content:"";flex:0 0 9px;height:9px;border:solid var(--mut);border-width:2px 2px 0 0;transform:rotate(45deg);opacity:.6}
+.ti{flex:0 0 44px;height:44px;border-radius:13px;display:grid;place-items:center;color:var(--acc);background:#0f6e6e17}.ti svg{width:24px;height:24px}
+.words li{border:0;border-radius:0;margin:0;background:none}
+.nr{color:var(--mut);font-weight:600}.no.small{flex-basis:30px;height:30px;background:none;border:2px solid var(--line);font-size:.95rem}.no.done,.no.small.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.dots{display:flex;gap:6px;margin:10px 0 14px}.dots i{flex:1;height:8px;border-radius:5px;background:var(--line)}.dots .done{background:var(--ok)}.dots .cur{background:var(--warm)}
+.hero .dots i{background:#ffffff40}.hero .dots .done{background:#fff}.hero .dots .cur{background:#ffc27a}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;margin:20px 0}.stats>*{color:var(--ink);padding:0 4px}.stats>*+*{border-left:1px solid var(--line)}.stats b{display:block;font-size:1.8rem;line-height:1.2;color:var(--acc)}.stats span{display:block;font-size:min(.8rem,3.6vw);color:var(--mut);line-height:1.25;overflow-wrap:anywhere}
+/* @@CSS-DROGA: droga po lewej (jezdnia z przerywaną linią), przystanki na niej */
+.road{list-style:none;margin:6px 0 20px}
+.road li{position:relative;padding:0 0 26px 62px}
+.road li::before{content:"";position:absolute;left:13px;top:0;bottom:0;width:18px;background:repeating-linear-gradient(180deg,#fff 0 9px,transparent 9px 20px) center/2px 100% no-repeat,#d9ccb6}
+.road li.past::before{background:repeating-linear-gradient(180deg,#ffffffb0 0 9px,transparent 9px 20px) center/2px 100% no-repeat,var(--acc)}
+.road li.cur::before{background:repeating-linear-gradient(180deg,#fff 0 9px,transparent 9px 20px) center/2px 100% no-repeat,linear-gradient(180deg,var(--acc) 44px,#d9ccb6 44px)}
+.road li:first-child::before{top:14px;border-radius:9px 9px 0 0}.road li.end::before{bottom:auto;height:22px;border-radius:0 0 9px 9px}
+.road .sign{padding-bottom:18px}.road .sign h2{color:var(--warm);margin:0;padding-top:4px;display:flex;gap:8px;align-items:center}.road .sign svg{width:22px;height:22px;flex:none}
+.stop{display:block;color:var(--ink);min-height:44px}.stop p{color:var(--mut);font-size:.92rem;line-height:1.4}
+.stop .no{position:absolute;left:0;top:0;width:44px;height:44px;border:3px solid var(--bg);background:#fff;color:var(--mut);box-shadow:0 0 0 2px #d9ccb6}
+.stop .no.done{background:var(--ok);color:#fff;box-shadow:0 0 0 2px var(--ok)}
+.stop.card{border:2px solid var(--warm);margin:0}.stop.card .no{background:var(--warm);color:#fff;box-shadow:0 0 0 3px var(--warm);top:14px}.stop.card .dots{margin-bottom:2px}
+
+/* @@CSS-OBRAZKI: rysunki na fiszkach (data/obrazki.js) */
+.pic{display:block;width:104px;height:104px;margin:0 auto 4px;stroke:#234b4b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.p-a{fill:#bfe0dc}.p-b{fill:#f6d3a6}.p-c{fill:#e58f74}.p-y{fill:#f8dc86}.p-g{fill:#a9cf9a}.p-n{fill:#c69a6e}.p-w{fill:#fff}.p-s{fill:#d5dbdb}.p-x{fill:none}
+.flash:has(.pic){padding-top:14px;padding-bottom:18px}.flash:has(.pic) hr{margin:10px 0}.search{margin-bottom:12px}

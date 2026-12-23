@@ -11,6 +11,7 @@ Działa w przeglądarce, na telefonie można ją dodać do ekranu głównego (PW
 - `js/core.js` silnik (dane, zapis postępów, powtórki, mowa, porównywanie odpowiedzi), `js/app.js` ekrany, `js/profile.js` klucz zapisu (jedna osoba, bez logowania)
 - `data/path.js` ścieżka: 19 jednostek, każda ma słówka, notatkę gramatyczną, zdania i zwykle dialog lub czytankę
 - `data/vocab*.js` słówka, format linii: `angielski~formy|polski|Zdanie z [słowem].|tłumaczenie|wymowa po polsku`
+- `data/obrazki.js` rysunki SVG na fiszkach (znacznik `@@OBRAZKI`), `js/ikony.js` ikony list
 - `data/sentences.js` zdania do tłumaczenia, `data/dialogs.js` dialogi (rola użytkownika: `You`)
 - `data/grammar.js` notatki z quizami, `data/readings.js` czytanki, `data/sounds.js` wymowa
 - `data/practice.js` czasowniki nieregularne (oraz rozmówki i tematy, których apka na razie nie pokazuje), `data/slang.js` zwroty i przysłowia
@@ -25,7 +26,7 @@ W kodzie pole `en` to angielskie słowo, `pl` polskie, `pron` wymowa.
 ## Publikacja
 
 GitHub: Settings, Pages, Deploy from a branch, `main` / `(root)`.
-Przy zmianie plików podbij `V` w `sw.js`.
+Przy zmianie plików podbij `V` w `sw.js`. Gdy zmieniasz angielskie hasło słówka, dopisz stare i nowe id do `RENAMED` w `js/core.js`, żeby nie zginęły postępy.
 
 ## Ograniczenia
 
