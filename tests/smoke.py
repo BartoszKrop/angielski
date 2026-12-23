@@ -81,6 +81,23 @@ try:
       zle=pg.evaluate(szer)
       if zle:errs.append('320 px, '+r+': '+'; '.join(zle[:3]))
     pg.set_viewport_size({'width':390,'height':800})
+    # lekcja prowadzi przez całą jednostkę: słówka poznane to jeszcze nie koniec
+    def stan(js):
+      pg.evaluate("localStorage.setItem('angielski.v1',JSON.stringify(%s))"%js);pg.goto(base+'#/start');pg.reload();pg.wait_for_selector('.hero')
+    a0="Object.fromEntries(deckWords('a0').map(w=>[w.id,{ivl:3,due:4e12}]))"
+    stan("{parts:1,srs:%s}"%a0)
+    if 'jednostka 1,' not in pg.inner_text('.hero') or 'część 2 z' not in pg.inner_text('.hero'):errs.append('po słówkach powinna zostać jednostka 1: '+pg.inner_text('.hero'))
+    pg.click('#go');pg.wait_for_timeout(150)
+    if not pg.url.endswith('#/gram/byc'):errs.append('lekcja nie prowadzi do gramatyki: '+pg.url)
+    # zdania zaliczają się po zrobieniu do końca
+    pg.goto(base+'#/tlumacz/z0/u1');pg.reload()
+    for _ in range(6):pg.click('#ck');pg.click('#nx')
+    if not pg.evaluate("S.seen['t:u1']"):errs.append('zdania nie zaliczone')
+    stan("{parts:1,srs:%s,seen:{'g:byc':1,'d:powitanie':1,'t:u1':1,'l:a0':1,'p:a0':1}}"%a0)
+    if 'jednostka 2,' not in pg.inner_text('.hero'):errs.append('po wszystkich częściach powinna być jednostka 2')
+    # dawne postępy: jednostki za nami nie wracają przez nowe rodzaje części
+    stan("{srs:Object.assign(%s,{['liczby:'+deckWords('liczby')[0].en]:{ivl:1,due:4e12}}),seen:{'g:byc':1,'d:powitanie':1}}"%a0)
+    if 'jednostka 2,' not in pg.inner_text('.hero'):errs.append('dawne postępy cofnęły na jednostkę 1')
     # słówko dotknięte w czytance
     pg.goto(base+'#/czytanki/r1');pg.reload();pg.click('.w >> nth=0');pg.wait_for_selector('#pop:not([hidden])')
     b.close()

@@ -17,15 +17,36 @@ const plural=n=>n===1?'słówko':(n%10>=2&&n%10<=4&&(n%100<10||n%100>20))?'słó
 let SES=null;
 const nextHref=()=>SES?(SES.i+1<SES.steps.length?SES.steps[SES.i+1]:'koniec'):null;
 const stepBtn=()=>{const n=nextHref();return n?`<a class="btn primary big" href="#/${n}">Dalej →</a>`:'';};
+/* @@CZESCI: stała lista części jednostki; następna jednostka zaczyna się po przejściu wszystkich.
+   Znaczniki w S.seen: g: gramatyka, d: dialog, r: czytanka, t: zdania, l: luki, p: pisanie */
+function unitParts(u){
+  const title=(list,id)=>(list.find(x=>x.id===id)||{}).title||'';
+  const p=[{n:'Słówka',d:`${deckWords(u.deck).length} ${plural(deckWords(u.deck).length)}, poznane: ${deckWords(u.deck).length-newWords(u.deck).length}`,done:!newWords(u.deck).length,href:(newWords(u.deck).length?'fiszki/unit:'+u.id:'fiszki/'+u.deck),step:'fiszki/unit:'+u.id}];
+  if(u.gram)p.push({n:'Gramatyka',d:title(GRAMMAR,u.gram),done:!!S.seen['g:'+u.gram],href:'gram/'+u.gram});
+  if(u.dlg)p.push({n:'Dialog',d:title(DLG,u.dlg),done:!!S.seen['d:'+u.dlg],href:'dialogi/'+u.dlg});
+  if(u.read)p.push({n:'Czytanka',d:title(READINGS,u.read),done:!!S.seen['r:'+u.read],href:'czytanki/'+u.read});
+  p.push({n:'Zdania do przetłumaczenia',d:'krótkie zdania z tej części',done:!!S.seen['t:'+u.id],href:'tlumacz/'+u.set+'/'+u.id});
+  p.push({n:'Luki w zdaniach',d:'wybierz brakujące słowo',done:!!S.seen['l:'+u.deck],href:'cwicz/luki/'+u.deck,afterWords:true});
+  p.push({n:'Pisanie słówek',d:'po polsku → po angielsku',done:!!S.seen['p:'+u.deck],href:'cwicz/pisz/'+u.deck,afterWords:true});
+  return p;
+}
+const unitDone=u=>unitParts(u).every(x=>x.done);
+const currentUnit=()=>UNITS.find(u=>!unitDone(u))||null;
+const partText=u=>{const p=unitParts(u);return `część ${Math.min(p.filter(x=>x.done).length+1,p.length)} z ${p.length}`;};
+const seen=key=>{S.seen[key]=1;save();};
+/* postępy sprzed podziału na części: w jednostkach, które są już za nami, nowe rodzaje części liczą się jako zrobione */
+if(!S.parts){
+  const last=UNITS.reduce((m,u,i)=>newWords(u.deck).length<deckWords(u.deck).length?i:m,-1);
+  UNITS.slice(0,Math.max(last,0)).forEach(u=>{if(!newWords(u.deck).length)['t:'+u.id,'l:'+u.deck,'p:'+u.deck].forEach(k=>S.seen[k]=1);});
+  S.parts=1;save();
+}
 function startLesson(){
-  const u=nextUnit(),steps=[];
-  if(u&&newWords(u.deck).length)steps.push('fiszki/unit:'+u.id);
+  const u=currentUnit(),steps=[],fresh=u?newWords(u.deck).length:0;
+  if(fresh)steps.push('fiszki/unit:'+u.id);
   if(dueWords().length)steps.push('fiszki/due');
-  const eu=u||UNITS[UNITS.length-1];
-  if(eu.gram&&!S.seen['g:'+eu.gram])steps.push('gram/'+eu.gram);
-  else if(eu.dlg&&!S.seen['d:'+eu.dlg])steps.push('dialogi/'+eu.dlg);
-  else if(eu.read&&!S.seen['r:'+eu.read])steps.push('czytanki/'+eu.read);
-  else steps.push('tlumacz/'+eu.set);
+  const part=u&&unitParts(u).slice(1).find(x=>!x.done&&!(x.afterWords&&fresh));
+  if(part)steps.push(part.href);
+  if(!steps.length)steps.push('tlumacz/mix');
   SES={steps,i:0};location.hash='#/'+steps[0];
 }
 function finish(title,msg,back){
@@ -52,10 +73,10 @@ function backupDue(){
 
 /* ================= START ================= */
 const vStart=()=>{
-  const u=nextUnit(),due=dueWords().length,n=S.days[today()]||0,st=streak();
+  const u=currentUnit(),due=dueWords().length,n=S.days[today()]||0,st=streak();
   view.innerHTML=`<section class="hero"><small>${new Date().toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'})}</small>
     <h1>Dzień dobry!</h1>
-    <p>${u?`Dziś: jednostka ${u.n}, „${esc(u.title)}”.`:'Wszystkie jednostki za Tobą. Zostają powtórki.'}</p>
+    <p>${u?`Dziś: jednostka ${u.n}, „${esc(u.title)}”, ${partText(u)}.`:'Wszystkie jednostki za Tobą. Zostają powtórki.'}</p>
     <button class="btn warm big wide" id="go">Dzisiejsza lekcja</button>
     <p class="mini">${n>=S.goal?'Cel na dziś zrobiony.':`Cel na dziś: ${Math.min(n,S.goal)} z ${S.goal} kroków.`}</p></section>
   <section class="stats">
@@ -73,21 +94,21 @@ const vStart=()=>{
 const LVL={A0:'Zaczynamy od zera (A0)',A1:'Podstawy (A1)',A2:'Coraz swobodniej (A2)',B1:'Rozmowa (B1)'};
 const vSciezka=()=>{
   let html=head('Ścieżka nauki','Idź po kolei, jedna jednostka po drugiej. Możesz też wejść w dowolną.');
-  const nu=nextUnit();
+  const nu=currentUnit();
   ['A0','A1','A2','B1'].forEach(l=>{
-    html+=`<h2 class="lv">${LVL[l]}</h2><div class="list">`+UNITS.filter(u=>u.lvl===l).map(u=>{const p=unitProgress(u),on=nu&&nu.id===u.id;
-      return `<a class="card unit ${on?'now':''}" href="#/jednostka/${u.id}"><span class="no">${p>=0.75?'✓':u.n}</span><div><h3>${esc(u.title)}</h3><p>${esc(u.info)}</p>${bar(p)}</div></a>`;}).join('')+'</div>';
+    html+=`<h2 class="lv">${LVL[l]}</h2><div class="list">`+UNITS.filter(u=>u.lvl===l).map(u=>{const parts=unitParts(u),p=parts.filter(x=>x.done).length/parts.length,on=nu&&nu.id===u.id;
+      return `<a class="card unit ${on?'now':''}" href="#/jednostka/${u.id}"><span class="no">${unitDone(u)?'✓':u.n}</span><div><h3>${esc(u.title)}</h3><p>${esc(u.info)}</p>${on?`<p class="here">Tu jesteś: ${partText(u)}</p>`:''}${bar(p)}</div></a>`;}).join('')+'</div>';
   });
   view.innerHTML=html;
 };
 const vJednostka=id=>{
   const u=UNITS.find(x=>x.id===id);if(!u)return go('sciezka');
   const ws=deckWords(u.deck),g=GRAMMAR.find(x=>x.id===u.gram),d=DLG.find(x=>x.id===u.dlg),r=READINGS.find(x=>x.id===u.read);
-  view.innerHTML=head(`${u.n}. ${esc(u.title)}`,esc(u.info),'sciezka')+`
+  view.innerHTML=head(`${u.n}. ${esc(u.title)}`,esc(u.info)+` (${unitDone(u)?'zrobione':partText(u)})`,'sciezka')+`
   <div class="grid">
   ${tile('#/fiszki/'+u.deck,'Słówka',`${ws.length} ${plural(ws.length)}, poznane: ${learned(u.deck)}`,bar(ws.length?solid(u.deck)/ws.length:0))}
   ${g?tile('#/gram/'+g.id,'Gramatyka',esc(g.title)):''}
-  ${tile('#/tlumacz/'+u.set,'Zdania do przetłumaczenia','krótkie zdania z tej części')}
+  ${tile('#/tlumacz/'+u.set+'/'+u.id,'Zdania do przetłumaczenia','krótkie zdania z tej części')}
   ${d?tile('#/dialogi/'+d.id,'Dialog',esc(d.title)):''}
   ${r?tile('#/czytanki/'+r.id,'Czytanka',esc(r.title)):''}
   ${tile('#/cwicz/luki/'+u.deck,'Luki w zdaniach','wybierz brakujące słowo')}
@@ -148,11 +169,11 @@ const vFiszki=(src='due')=>{
 };
 
 /* ================= ĆWICZENIA ================= */
-function run(title,back,items,render){
+function run(title,back,items,render,done){
   let i=0,pts=0;
   const next=ok=>{pts+=ok?1:0;track(1);i++;step();};
   const step=()=>{
-    if(i>=items.length)return finish('Gotowe',`Wynik: ${pts} z ${items.length}.`,back);
+    if(i>=items.length){if(done)done();return finish('Gotowe',`Wynik: ${pts} z ${items.length}.`,back);}
     view.innerHTML=head(title,`${i+1} z ${items.length}`,back.includes('/')?back:up(back))+'<div class="card" id="box"></div>';
     render(items[i],$('#box'),next);
   };
@@ -174,8 +195,9 @@ const poolWords=deck=>{
   return deckWords(deck);
 };
 /* @@ZNANE: zadania losują się tylko z materiału jednostek do bieżącej włącznie */
-const currentUnit=()=>nextUnit();
-const knownSent=()=>{const u=currentUnit(),sets=new Set((u?UNITS.slice(0,u.n):UNITS).map(x=>x.set));return SENT.filter(s=>sets.has(s.set));};
+const knownSent=()=>{
+  const u=currentUnit(),last=UNITS.reduce((m,x)=>newWords(x.deck).length<deckWords(x.deck).length?x.n:m,0);
+  const sets=new Set(UNITS.slice(0,u?Math.max(u.n,last):UNITS.length).map(x=>x.set));return SENT.filter(s=>sets.has(s.set));};
 const gapWord=w=>(w.ex.match(/\[([^\]]+)\]/)||[])[1];
 function gapOthers(ans){
   const pick=ws=>[...new Set(shuffle(ws.map(gapWord).filter(Boolean)).filter(o=>fold(o)!==fold(ans)))];
@@ -201,7 +223,7 @@ const vCwicz=(kind,deck)=>{
     run('Luki w zdaniach','cwicz',items,(w,box,next)=>{
       const ans=gapWord(w),opts=[ans,...gapOthers(ans)];
       choice(box,`${esc(w.ex.replace(/\[[^\]]+\]/,'_____'))}<br><small class="muted">${esc(w.expl)}</small>`,opts,ans,next,`<p class="model">${esc(w.ex.replace(/[\[\]]/g,''))} ${say(w.ex)}</p>`);
-    });
+    },deck&&(()=>seen('l:'+deck)));
   }else if(kind==='pisz'){
     const items=shuffle(ws).slice(0,8);
     run('Pisanie słówek','cwicz',items,(w,box,next)=>{
@@ -211,7 +233,7 @@ const vCwicz=(kind,deck)=>{
       const ck=()=>{$('#ck').disabled=true;const v=a.value.trim();const model=w.en.replace(/^(to|a|an|the) /,'');
         const ok=same(v,w.en)||same(v,model);after(box,ok,`<p class="model">${esc(w.en)} ${say(w.en)}${pr(w)}</p>`,next);};
       $('#ck').onclick=ck;a.onkeydown=e=>{if(e.key==='Enter'&&!$('#ck').disabled)ck();};
-    });
+    },deck&&(()=>seen('p:'+deck)));
   }else if(kind==='sluch'){
     const items=shuffle(knownSent().filter(s=>s.en[0].split(' ').length<=9)).slice(0,5);
     run('Dyktando','cwicz',items,(s,box,next)=>{
@@ -253,7 +275,7 @@ const vCwicz=(kind,deck)=>{
 };
 
 /* ================= TŁUMACZENIA ================= */
-const vTlumacz=set=>{
+const vTlumacz=(set,unit)=>{
   if(!set){view.innerHTML=head('Tłumaczenie zdań','Napisz zdanie po angielsku. Skróty (I\'m, don\'t) są uznawane tak samo jak pełne formy.','cwicz')+`<div class="grid">${tile('#/tlumacz/mix','Mieszanka','8 zdań, najpierw te, które szły słabo')}${SENTENCES.map(g=>tile('#/tlumacz/'+g.id,esc(g.name),SENT.filter(s=>s.set===g.id).length+' zdań')).join('')}</div>`;return;}
   const base=set==='mix'?knownSent():SENT.filter(s=>s.set===set);
   const items=shuffle(base).sort((a,b)=>(S.mistakes.includes(a.id)?0:1)-(S.mistakes.includes(b.id)?0:1)).slice(0,set==='mix'?8:6);
@@ -266,7 +288,7 @@ const vTlumacz=set=>{
     $('#ck').onclick=()=>{$('#ck').disabled=true;const v=a.value,b=closest(v,s.en),ok=s.en.some(x=>same(v,x));
       S.mistakes=S.mistakes.filter(x=>x!==s.id);if(!ok)S.mistakes.push(s.id);
       after(box,ok,`${ok?'':`<p><small>Twoje</small><br>${b.you||'—'}</p><p><small>Wzorzec</small><br>${b.good}</p>`}<p class="model">${tap(b.m)} ${say(b.m)}</p>${s.en.length>1?`<details><summary>Inne poprawne wersje</summary>${s.en.filter(x=>x!==b.m).map(x=>`<p>${tap(x)}</p>`).join('')}</details>`:''}${s.hint?`<p class="note">${esc(s.hint)}</p>`:''}`,next);};
-  });
+  },unit&&(()=>seen('t:'+unit)));
 };
 
 /* ================= GRAMATYKA / DIALOGI / CZYTANKI ================= */
@@ -346,8 +368,7 @@ function route(){
   if(!ME)return;
   const h=(location.hash.replace(/^#\/?/,'')||'start');
   const [name,...args]=h.split('/');
-  const key=name+(args[0]?'/'+args[0]:'');
-  if(SES){const j=SES.steps.indexOf(key);if(j>=0)SES.i=j;else if(name!=='koniec')SES=null;}
+  if(SES){const j=SES.steps.indexOf(h);if(j>=0)SES.i=j;else if(name!=='koniec'&&!h.startsWith(SES.steps[SES.i]+'/'))SES=null;}
   ($('#pop')).hidden=true;if('speechSynthesis' in window)speechSynthesis.cancel();
   (ROUTES[name]||vStart)(...args);
   const top={start:'start',sciezka:'sciezka',jednostka:'sciezka',slowka:'slowka',fiszki:'slowka',cwicz:'cwicz'}[name]||'wiecej';
