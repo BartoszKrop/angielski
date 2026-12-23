@@ -22,6 +22,21 @@ try:
       elif pg.query_selector('#rv'):pg.click('#rv')
       elif pg.query_selector('[data-g="2"]'):pg.click('[data-g="2"]')
       pg.wait_for_timeout(80)
+    # przy pustym postępie zadania losują się tylko z pierwszych zdań (z0) i słówek a0
+    pg.evaluate("localStorage.clear()")
+    pg.goto(base+'#/start');pg.reload()
+    z0=pg.evaluate("SENT.filter(s=>s.set==='z0').map(s=>[s.pl,s.en[0]])")
+    pl={x[0] for x in z0};en={x[1] for x in z0}
+    a0=set(pg.evaluate("deckWords('a0').map(gapWord)"))
+    for _ in range(6):
+      for r in ['cwicz/szyk','tlumacz/mix','cwicz/sluch','cwicz/luki']:
+        pg.goto(base+'#/'+r);pg.reload();pg.wait_for_selector('#box .prompt')
+        if r=='cwicz/sluch':
+          if pg.get_attribute('#box [data-say]','data-say') not in en:errs.append('dyktando spoza z0')
+        elif r=='cwicz/luki':
+          opts=set(pg.locator('.opt').all_inner_texts())
+          if not opts<=a0:errs.append('luki spoza a0: %s'%(opts-a0))
+        elif pg.inner_text('#box p.big').strip() not in pl:errs.append(r+' spoza z0')
     # słówko dotknięte w czytance
     pg.goto(base+'#/czytanki/r1');pg.reload();pg.click('.w >> nth=0');pg.wait_for_selector('#pop:not([hidden])')
     b.close()

@@ -155,6 +155,16 @@ const poolWords=deck=>{
   if(deck==='learned'||!deck){const l=WORDS.filter(w=>S.srs[w.id]);return l.length>=6?l:deckWords('a0');}
   return deckWords(deck);
 };
+/* @@ZNANE: zadania losują się tylko z materiału jednostek do bieżącej włącznie */
+const currentUnit=()=>nextUnit();
+const knownSent=()=>{const u=currentUnit(),sets=new Set((u?UNITS.slice(0,u.n):UNITS).map(x=>x.set));return SENT.filter(s=>sets.has(s.set));};
+const gapWord=w=>(w.ex.match(/\[([^\]]+)\]/)||[])[1];
+function gapOthers(ans){
+  const pick=ws=>[...new Set(shuffle(ws.map(gapWord).filter(Boolean)).filter(o=>fold(o)!==fold(ans)))];
+  const out=pick(WORDS.filter(w=>S.srs[w.id])).slice(0,3);
+  for(const o of pick(deckWords('a0')))if(out.length<3&&!out.some(x=>fold(x)===fold(o)))out.push(o);
+  return out;
+}
 const vCwicz=(kind,deck)=>{
   if(!kind){
     view.innerHTML=head('Ćwiczenia','Wybierz, co chcesz robić. Słówka są z tego, co już poznano.')+`<div class="grid">
@@ -170,10 +180,8 @@ const vCwicz=(kind,deck)=>{
   const ws=poolWords(deck);
   if(kind==='luki'){
     const items=shuffle(ws.filter(w=>/\[/.test(w.ex))).slice(0,8);
-    const br=w=>w.ex.match(/\[([^\]]+)\]/)[1];
-    const others=shuffle(WORDS.filter(w=>/\[/.test(w.ex)).map(br));
     run('Luki w zdaniach','cwicz',items,(w,box,next)=>{
-      const ans=br(w),opts=[ans,...others.filter(o=>fold(o)!==fold(ans)).slice(0,3)];
+      const ans=gapWord(w),opts=[ans,...gapOthers(ans)];
       choice(box,`${esc(w.ex.replace(/\[[^\]]+\]/,'_____'))}<br><small class="muted">${esc(w.expl)}</small>`,opts,ans,next,`<p class="model">${esc(w.ex.replace(/[\[\]]/g,''))} ${say(w.ex)}</p>`);
     });
   }else if(kind==='pisz'){
@@ -187,7 +195,7 @@ const vCwicz=(kind,deck)=>{
       $('#ck').onclick=ck;a.onkeydown=e=>{if(e.key==='Enter'&&!$('#ck').disabled)ck();};
     });
   }else if(kind==='sluch'){
-    const items=shuffle(SENT.filter(s=>s.en[0].split(' ').length<=9)).slice(0,5);
+    const items=shuffle(knownSent().filter(s=>s.en[0].split(' ').length<=9)).slice(0,5);
     run('Dyktando','cwicz',items,(s,box,next)=>{
       box.innerHTML=`<p class="prompt">Posłuchaj i napisz, co usłyszano.</p><div class="row">${say(s.en[0])}<button class="btn" data-say="${esc(s.en[0])}" data-slow="1">Wolniej</button></div><textarea id="ans" rows="2" autocapitalize="none" spellcheck="false"></textarea><div class="row"><button class="btn primary big" id="ck">Sprawdź</button><button class="btn" id="hn">Pokaż po polsku</button></div>`;
       setTimeout(()=>speak(s.en[0]),300);
@@ -196,7 +204,7 @@ const vCwicz=(kind,deck)=>{
         after(box,ok,`${ok?'':`<p><small>Twoje</small><br>${b.you||'—'}</p><p><small>Poprawnie</small><br>${b.good}</p>`}<p class="model">${esc(b.m)}</p><p class="muted">${esc(s.pl)}</p>`,next);};
     });
   }else if(kind==='szyk'){
-    const items=shuffle(SENT.filter(s=>{const n=s.en[0].split(' ').length;return n>=3&&n<=9;})).slice(0,5);
+    const items=shuffle(knownSent().filter(s=>{const n=s.en[0].split(' ').length;return n>=3&&n<=9;})).slice(0,5);
     run('Układanie zdań','cwicz',items,(s,box,next)=>{
       const words=s.en[0].split(' ');let pool=shuffle(words.map((w,i)=>({w,i}))),line=[];
       const draw=()=>{box.innerHTML=`<p class="prompt">Ułóż po angielsku:</p><p class="big">${esc(s.pl)}</p><div class="line" id="line">${line.map(x=>`<button class="tok" data-r="${x.i}">${esc(x.w)}</button>`).join('')||'<span class="muted">dotykaj słów poniżej</span>'}</div><div class="line pool">${pool.map(x=>`<button class="tok" data-a="${x.i}">${esc(x.w)}</button>`).join('')}</div><div class="row"><button class="btn primary big" id="ck" ${pool.length?'disabled':''}>Sprawdź</button></div>`;
@@ -229,7 +237,7 @@ const vCwicz=(kind,deck)=>{
 /* ================= TŁUMACZENIA ================= */
 const vTlumacz=set=>{
   if(!set){view.innerHTML=head('Tłumaczenie zdań','Napisz zdanie po angielsku. Skróty (I\'m, don\'t) są uznawane tak samo jak pełne formy.')+`<div class="grid">${tile('#/tlumacz/mix','Mieszanka','8 zdań, najpierw te, które szły słabo')}${SENTENCES.map(g=>tile('#/tlumacz/'+g.id,esc(g.name),SENT.filter(s=>s.set===g.id).length+' zdań')).join('')}</div>`;return;}
-  const base=set==='mix'?SENT:SENT.filter(s=>s.set===set);
+  const base=set==='mix'?knownSent():SENT.filter(s=>s.set===set);
   const items=shuffle(base).sort((a,b)=>(S.mistakes.includes(a.id)?0:1)-(S.mistakes.includes(b.id)?0:1)).slice(0,set==='mix'?8:6);
   if(!items.length)return go('tlumacz');
   run('Tłumaczenie','tlumacz',items,(s,box,next)=>{
