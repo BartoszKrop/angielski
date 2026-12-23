@@ -66,6 +66,21 @@ try:
     text=lambda h:pg.evaluate("h=>{const e=document.createElement('p');e.innerHTML=h;return e.textContent}",h)
     if text(d['good'])!='I am from Poland' or text(d['you'])!='I am from poland' or d['score']!=1:errs.append('porównanie: %s'%d)
     if not pg.evaluate("same('i like tea.','I like tea')"):errs.append('wielkość liter liczy się przy porównaniu')
+    # 320 px i największy tekst: nic nie wystaje w bok, zakładki się nie nakładają
+    pg.set_viewport_size({'width':320,'height':700})
+    pg.evaluate("localStorage.setItem('angielski.v1',JSON.stringify({fs:3,srs:{'a0:hello':{ivl:1,due:0}}}))")
+    szer='''()=>{const W=document.documentElement.clientWidth,o=[];
+      if(document.documentElement.scrollWidth>W)o.push('przewijanie w bok '+document.documentElement.scrollWidth);
+      for(const e of document.querySelectorAll('#top *, #view *')){const r=e.getBoundingClientRect();
+        if(r.width&&(r.right>W+1||r.left<-1)){o.push('wystaje: '+e.tagName+'.'+e.className+' '+e.textContent.slice(0,30));break;}}
+      const t=[...document.querySelectorAll('#nav a')].map(a=>({a:a.getBoundingClientRect(),s:a.querySelector('span').getBoundingClientRect(),n:a.textContent}));
+      t.forEach((x,i)=>{if(x.s.left<x.a.left-.5||x.s.right>x.a.right+.5||x.a.right>W+.5||(i&&x.a.left<t[i-1].a.right-.5))o.push('zakładka: '+x.n);});
+      return o;}'''
+    for r in routes:
+      pg.goto(base+'#/'+r);pg.reload();pg.wait_for_timeout(100)
+      zle=pg.evaluate(szer)
+      if zle:errs.append('320 px, '+r+': '+'; '.join(zle[:3]))
+    pg.set_viewport_size({'width':390,'height':800})
     # słówko dotknięte w czytance
     pg.goto(base+'#/czytanki/r1');pg.reload();pg.click('.w >> nth=0');pg.wait_for_selector('#pop:not([hidden])')
     b.close()
