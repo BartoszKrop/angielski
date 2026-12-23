@@ -30,7 +30,7 @@ Test: `python3 tests/smoke.py`. Struktura plików: `README.md`.
 - [x] 2026-12-23 E3. `[sonnet medium]` „← wróć” większe (min. 44 px wysokości) i na każdym ekranie poza dolnymi zakładkami, także w Tłumaczeniu zdań i w trakcie lekcji.
 - [x] 2026-12-23 E4. `[sonnet medium]` Ochrona postępów: `navigator.storage.persist()` po starcie i łagodne przypomnienie o kopii raz na 2 tygodnie z jednym przyciskiem.
 - [x] 2026-12-23 E5. `[sonnet medium]` Wyniki porównania zdań pokazują wszystko małymi literami („i like tea”). Zachowaj pisownię z wzorca i z odpowiedzi, porównuj po cichu bez wielkości liter.
-- [ ] E6. `[sonnet medium]` Porządki: `PLAN.md` to plan niemieckiego skopiowany przez pomyłkę, usuń go. „jak mówią Anglicy” zmień na „jak mówią Amerykanie”. Usuń nieużywane `FACTS` i style po nich. Uzupełnij `README.md`.
+- [x] 2026-12-23 E6. `[sonnet medium]` Porządki: `PLAN.md` to plan niemieckiego skopiowany przez pomyłkę, usuń go. „jak mówią Anglicy” zmień na „jak mówią Amerykanie”. Usuń nieużywane `FACTS` i style po nich. Uzupełnij `README.md`.
 - [ ] E7. `[sonnet medium]` Test rozszerz o 320 px i największy rozmiar tekstu: brak przewijania w bok i nachodzących na siebie zakładek.
 
 ### Sonnet high

@@ -317,7 +317,7 @@ const vIdiomy=()=>{
 };
 
 /* ================= WIĘCEJ / USTAWIENIA ================= */
-const vWiecej=()=>{view.innerHTML=head('Więcej','')+`<div class="grid">${tile('#/gram','Gramatyka','19 krótkich notatek z quizem')}${tile('#/dialogi','Dialogi','rozmowy z życia')}${tile('#/czytanki','Czytanki','krótkie teksty i pytania')}${tile('#/wymowa','Wymowa','alfabet i trudne dźwięki')}${tile('#/idiomy','Zwroty i przysłowia','jak mówią Anglicy')}${tile('#/tlumacz','Tłumaczenie zdań','pisanie po angielsku')}${tile('#/ustawienia','Ustawienia','rozmiar tekstu, prędkość głosu')}</div>`;};
+const vWiecej=()=>{view.innerHTML=head('Więcej','')+`<div class="grid">${tile('#/gram','Gramatyka','19 krótkich notatek z quizem')}${tile('#/dialogi','Dialogi','rozmowy z życia')}${tile('#/czytanki','Czytanki','krótkie teksty i pytania')}${tile('#/wymowa','Wymowa','alfabet i trudne dźwięki')}${tile('#/idiomy','Zwroty i przysłowia','jak mówią Amerykanie')}${tile('#/tlumacz','Tłumaczenie zdań','pisanie po angielsku')}${tile('#/ustawienia','Ustawienia','rozmiar tekstu, prędkość głosu')}</div>`;};
 const vUstawienia=()=>{
   const sel=(id,opts,cur)=>`<select id="${id}">${opts.map(([v,n])=>`<option value="${v}" ${String(v)===String(cur)?'selected':''}>${n}</option>`).join('')}</select>`;
   view.innerHTML=head('Ustawienia','','wiecej')+`<div class="card form">
