@@ -11,21 +11,29 @@ const DAY=864e5;
 
 /* ---------- treść ---------- */
 const WORDS=[],BY_ID={};
+/* dopisane słówka (data/vocab4.js) wchodzą w środek talii, po podanym haśle */
+const NEWER=new Set();
+ADDED.forEach(({deck,after,text})=>{
+  const d=VOCAB.find(x=>x.id===deck),L=d.text.trim().split('\n'),i=L.findIndex(l=>l.split(/[~|]/)[0]===after);
+  const add=text.trim().split('\n');add.forEach(l=>NEWER.add(deck+':'+l.split(/[~|]/)[0]));
+  L.splice(i<0?L.length:i+1,0,...add);d.text=L.join('\n');
+});
 VOCAB.forEach(deck=>lines(deck.text).forEach(([en,pl,ex,expl,pron])=>{
   const [head,forms]=en.split('~');
   const w={id:deck.id+':'+head,deck:deck.id,en:head,forms:forms||'',pl,ex:ex||'',expl:expl||'',pron:pron||''};
   WORDS.push(w);BY_ID[w.id]=w;
 }));
 const SENT=[];
-SENTENCES.forEach(g=>lines(g.text).forEach(([pl,en,hint])=>SENT.push({id:'s:'+pl,set:g.id,level:g.level,pl,en:en.split('##'),hint:hint||''})));
+SENTENCES.forEach(g=>lines(g.text).forEach(([pl,en,hint])=>SENT.push({id:'s:'+pl,set:g.id,pl,en:en.split('##'),hint:hint||''})));
 const DLG=DIALOGS.map(d=>({...d,lines:lines(d.text).map(([who,en,pl])=>({who,en,pl}))}));
 const IDIOMS=lines(SLANG).map(([en,pl,ex,tag])=>({en,pl,ex,tag}));
-const UNITS=PATH.map((u,i)=>({...u,n:i+1}));
+const UNITS=PATH.map((u,i)=>({...u,set:u.id,n:i+1}));
+SENTENCES.forEach(g=>{const u=UNITS.find(x=>x.id===g.id);g.name=u.n+'. '+u.title;});
 const deckInfo=id=>VOCAB.find(d=>d.id===id);
 
 /* ---------- zapis postępów ---------- */
 const KEY=PKEY||'angielski.guest';
-const DEFAULT={srs:{},days:{},met:{},goal:20,rate:0.85,accent:'en-US',fs:2,newN:6,showPron:true,rev:false,seen:{},stars:{},mistakes:[]};
+const DEFAULT={srs:{},days:{},met:{},goal:20,rate:0.85,accent:'en-US',fs:2,newN:6,showPron:true,rev:false,seen:{},stars:{},mistakes:[],fin:{}};
 let S;
 try{S=Object.assign(structuredClone(DEFAULT),JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){S=structuredClone(DEFAULT);}
 let storageOk=true;
@@ -34,7 +42,9 @@ const applyFs=()=>{document.documentElement.style.fontSize=[16,18,21,24][S.fs]+'
 
 /* ---------- powtórki (uproszczone SM-2): 0 = nie wiem, 2 = wiem ---------- */
 /* hasła, które zmieniły zapis: przenosimy postępy i gwiazdki na nowe id */
-const RENAMED={'miasto:straight on':'miasto:straight ahead','praca:sport':'praca:sports'};
+const RENAMED={'miasto:straight on':'miasto:straight ahead','praca:sport':'praca:sports','miasto:opposite':'miasto:across from','uczucia:clever':'uczucia:smart','cialo:tablet':'cialo:pill','a0:Mr':'a0:Mr.','a0:Mrs':'a0:Mrs.'};
+/* talie podzielone na dwie: miesiące i kolory były w „liczby”, połowa czasowników w „cz1” */
+[['liczby','kolory'],['cz1','cz1b']].forEach(([a,b])=>WORDS.filter(w=>w.deck===b).forEach(w=>RENAMED[a+':'+w.en]=b+':'+w.en));
 Object.entries(RENAMED).forEach(([a,b])=>['srs','stars'].forEach(k=>{if(S[k][a]){S[k][b]??=S[k][a];delete S[k][a];}}));
 const allWords=()=>WORDS;
 const deckWords=id=>id==='all'?WORDS:id==='my'?WORDS.filter(w=>S.stars[w.id]):WORDS.filter(w=>w.deck===id);
@@ -56,27 +66,29 @@ function track(n){
 function streak(){let n=0;const d=new Date();if(!S.met[today(d)])d.setDate(d.getDate()-1);while(S.met[today(d)]){n++;d.setDate(d.getDate()-1);}return n;}
 const unitProgress=u=>{const ws=deckWords(u.deck);return ws.length?solid(u.deck)/ws.length:0;};
 const unitStarted=u=>learned(u.deck)>0;
-const nextUnit=()=>UNITS.find(u=>newWords(u.deck).length>0)||null;
 
 /* ---------- mowa ---------- */
 let voices=[];
 if('speechSynthesis' in window){const lv=()=>voices=speechSynthesis.getVoices();lv();speechSynthesis.onvoiceschanged=lv;}
+function utter(t,rate){
+  const u=new SpeechSynthesisUtterance(t);
+  u.lang=S.accent;u.rate=rate||S.rate;
+  const re=new RegExp('^'+S.accent.replace('-','[-_]'));
+  const v=voices.find(v=>re.test(v.lang)&&/Google|Natural|Daniel|Samantha|Serena|Libby/.test(v.name))||voices.find(v=>re.test(v.lang))||voices.find(v=>/^en/.test(v.lang));
+  if(v)u.voice=v;
+  return u;
+}
 function speak(text,slow){
   if(!('speechSynthesis' in window))return toast('Ta przeglądarka nie czyta na głos.');
   speechSynthesis.cancel();
   let t=String(text).replace(/[\[\]]/g,'');
   if(/^[A-Za-z]$/.test(t)&&window.LETTERSAY)t=t.toLowerCase()==='a'?'uh':LETTERSAY[t.toLowerCase()];
-  const u=new SpeechSynthesisUtterance(t);
-  u.lang=S.accent;u.rate=slow?0.6:S.rate;
-  const re=new RegExp('^'+S.accent.replace('-','[-_]'));
-  const v=voices.find(v=>re.test(v.lang)&&/Google|Natural|Daniel|Samantha|Serena|Libby/.test(v.name))||voices.find(v=>re.test(v.lang))||voices.find(v=>/^en/.test(v.lang));
-  if(v)u.voice=v;
-  speechSynthesis.speak(u);
+  speechSynthesis.speak(utter(t,slow?0.6:0));
 }
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 
 /* ---------- porównywanie odpowiedzi (z rozwijaniem skrótów: I'm = I am) ---------- */
-const CONTR=[["i'm","i am"],["you're","you are"],["he's","he is"],["she's","she is"],["it's","it is"],["we're","we are"],["they're","they are"],["isn't","is not"],["aren't","are not"],["don't","do not"],["doesn't","does not"],["didn't","did not"],["can't","can not"],["cannot","can not"],["won't","will not"],["wasn't","was not"],["weren't","were not"],["haven't","have not"],["hasn't","has not"],["i'd","i would"],["i'll","i will"],["i've","i have"],["you'll","you will"],["we'll","we will"],["let's","let us"],["there's","there is"],["that's","that is"],["what's","what is"],["where's","where is"],["mustn't","must not"],["shouldn't","should not"],["couldn't","could not"],["wouldn't","would not"]];
+const CONTR=[["i'm","i am"],["you're","you are"],["he's","he is"],["she's","she is"],["it's","it is"],["we're","we are"],["they're","they are"],["isn't","is not"],["aren't","are not"],["don't","do not"],["doesn't","does not"],["didn't","did not"],["can't","can not"],["cannot","can not"],["won't","will not"],["wasn't","was not"],["weren't","were not"],["haven't","have not"],["hasn't","has not"],["i'd","i would"],["i'll","i will"],["i've","i have"],["you'll","you will"],["we'll","we will"],["let's","let us"],["there's","there is"],["who's","who is"],["you'd","you would"],["they'll","they will"],["she'll","she will"],["he'll","he will"],["it'll","it will"],["we've","we have"],["you've","you have"],["that's","that is"],["what's","what is"],["where's","where is"],["mustn't","must not"],["shouldn't","should not"],["couldn't","could not"],["wouldn't","would not"]];
 const fold=s=>String(s).toLowerCase().replace(/[’‘`]/g,"'");
 const UKUS={colour:'color',centre:'center',favourite:'favorite',neighbour:'neighbor',travelling:'traveling',travelled:'traveled',theatre:'theater',grey:'gray',programme:'program',organise:'organize',realise:'realize',practise:'practice',metre:'meter',kilometre:'kilometer',licence:'license'};
 const EXPAND=new Map(CONTR.map(([a,b])=>[a,b.split(' ')]));
@@ -102,11 +114,29 @@ function diff(user,model){
 }
 const closest=(user,models)=>models.map(m=>({m,...diff(user,m)})).sort((x,y)=>y.score-x.score)[0];
 
+/* sama literówka: jedna litera różnicy w dłuższym słowie, o ile nie wyszło inne prawdziwe słowo (live / like) */
+function edit1(a,b){
+  if(a===b||Math.abs(a.length-b.length)>1)return false;
+  let i=0;while(i<a.length&&a[i]===b[i])i++;
+  const x=a.slice(i),y=b.slice(i);
+  return x.slice(1)===y.slice(1)||x.slice(1)===y||x===y.slice(1)||(x[0]===y[1]&&x[1]===y[0]&&x.slice(2)===y.slice(2));
+}
+function typo(user,model){
+  const a=norm(user),b=norm(model);if(a.length!==b.length)return false;
+  let n=0;
+  for(let i=0;i<a.length;i++){if(a[i]===b[i])continue;
+    if(++n>1||b[i].length<4||lookup(a[i])||!edit1(a[i],b[i]))return false;}
+  return n===1;
+}
+/* znaczenia polskie bez dopisków w nawiasach: „matka, mama” → matka, mama */
+const senses=w=>w.pl.replace(/\([^)]*\)/g,'').split(',').map(x=>fold(x).trim()).filter(Boolean);
+const synonyms=(a,b)=>{const s=senses(a);return senses(b).some(x=>s.includes(x));};
+
 /* ---------- słowniczek pod palcem ---------- */
 const MINI=Object.fromEntries(`i=ja|you=ty, wy|he=on|she=ona|it=ono, to|we=my|they=oni, one|me=mnie|him=jego|her=jej, ją|us=nas, nam|them=ich|my=mój|your=twój|his=jego|our=nasz|their=ich|a=jakiś, jeden|an=jakiś, jeden|the=ten, ta, to (rodzajnik)|and=i|or=lub|but=ale|because=ponieważ|so=więc|if=jeśli|when=kiedy, gdy|that=że, tamten|this=ten, to|these=te|those=tamte|is=jest|am=jestem|are=jest, są|was=był, była|were=byli|be=być|been=był (imiesłów)|have=mieć|has=ma|had=miał|do=robić; (pomocnicze)|does=robi; (pomocnicze)|did=zrobił; (pomocnicze)|will=będzie|would=(grzeczne)|can=mogę, umiem|could=mógłbym|should=powinnam|must=muszę|not=nie|no=nie, żaden|yes=tak|very=bardzo|too=za, też|also=także|just=tylko, właśnie|only=tylko|all=wszystko|some=trochę, kilka|any=jakiś, żaden|much=dużo|many=wiele|a lot=dużo|of=z, od, (czego)|in=w|on=na|at=w, o|to=do, żeby|for=dla, na|from=z, od|with=z|without=bez|by=przez, obok|about=o|after=po|before=przed|under=pod|over=nad|between=między|near=blisko|next=następny|there=tam|here=tutaj|where=gdzie|what=co, jaki|who=kto|why=dlaczego|how=jak|which=który|now=teraz|then=wtedy|today=dziś|tomorrow=jutro|yesterday=wczoraj|always=zawsze|never=nigdy|often=często|sometimes=czasami|usually=zwykle|again=znowu|please=proszę|thanks=dzięki|thank=dziękować|sorry=przepraszam|hello=cześć|goodbye=do widzenia|good=dobry|bad=zły|big=duży|small=mały|new=nowy|old=stary|nice=miły|lovely=cudowny|go=iść|goes=idzie|went=poszedł|come=przychodzić|came=przyszedł|get=dostać|got=dostał|make=robić|made=zrobił|take=brać|took=wziął|see=widzieć|saw=widział|say=mówić|said=powiedział|know=wiedzieć|think=myśleć|want=chcieć|like=lubić; jak|love=kochać|need=potrzebować|let=pozwolić|put=położyć|give=dawać|find=znajdować|tell=mówić komuś|ask=pytać|work=pracować|call=dzwonić|try=próbować|help=pomagać`.split('|').map(x=>x.split('=')));
 const INDEX={};
 function indexWord(w){
-  const add=f=>{if(f)INDEX[fold(f)]??=w;};
+  const add=f=>{if(f)INDEX[fold(f).replace(/\.$/,'')]??=w;};
   add(w.en.replace(/^(to|a|an|the) /,''));
   w.forms.split(',').forEach(f=>add(f.trim()));
   [...w.ex.matchAll(/\[([^\]]+)\]/g)].forEach(m=>{if(!m[1].includes(' ')&&!MINI[fold(m[1])])add(m[1]);});

@@ -32,7 +32,7 @@ fridge|lodówka|The milk is in the [fridge].|Mleko jest w lodówce.|frydż
 clock|zegar|The [clock] is slow.|Zegar się spóźnia.|klok
 towel|ręcznik|Here is a clean [towel].|Oto czysty ręcznik.|tałel
 soap|mydło|I need [soap].|Potrzebuję mydła.|sołp
-shower|prysznic|I take a [shower] every morning.|Co rano biorę prysznic.|szaur
+shower|prysznic|I take a [shower] every morning.|Co rano biorę prysznic.|szauer
 money|pieniądze|I have no [money] today.|Dziś nie mam pieniędzy.|mani
 wall|ściana|There is a clock on the [wall].|Na ścianie jest zegar.|łol
 floor|podłoga, piętro|The [floor] is cold.|Podłoga jest zimna.|flor
@@ -49,8 +49,8 @@ breakfast|śniadanie|I have [breakfast] at eight.|Jem śniadanie o ósmej.|brekf
 lunch|obiad (w środku dnia)|We have [lunch] at one.|Jemy obiad o pierwszej.|lancz
 dinner|kolacja, obiad|[Dinner] is ready.|Kolacja jest gotowa.|dyner
 bread|chleb|I buy fresh [bread].|Kupuję świeży chleb.|bred
-butter|masło|Bread and [butter], please.|Poproszę chleb z masłem.|bader
-cheese|ser|I love [cheese].|Uwielbiam ser.|czyz
+butter|masło|Bread and [butter], please.|Poproszę chleb z masłem.|bater
+cheese|ser|I love [cheese].|Uwielbiam ser.|cziz
 egg|jajko|I eat an [egg] for breakfast.|Jem jajko na śniadanie.|eg
 milk|mleko|A glass of [milk], please.|Szklankę mleka, proszę.|mylk
 tea|herbata|I drink [tea] with lemon.|Piję herbatę z cytryną.|ti
@@ -65,7 +65,7 @@ rice|ryż|I like [rice].|Lubię ryż.|rajs
 potato~potatoes|ziemniak|[Potatoes] are cheap.|Ziemniaki są tanie.|potejtoł
 soup|zupa|The [soup] is hot.|Zupa jest gorąca.|sup
 salad|sałatka|A [salad], please.|Poproszę sałatkę.|selad
-vegetable|warzywo|Eat your [vegetables].|Jedz warzywa.|wedżtabl
+vegetable|warzywo|Eat your [vegetables].|Jedz warzywa.|wedżtebl
 fruit|owoc, owoce|I eat [fruit] every day.|Jem owoce codziennie.|frut
 apple|jabłko|An [apple] a day.|Jedno jabłko dziennie.|apl
 banana|banan|The [banana] is yellow.|Banan jest żółty.|banana
@@ -75,19 +75,19 @@ cake|ciasto, tort|A piece of [cake], please.|Kawałek ciasta, proszę.|kejk
 sweet|słodki|The tea is too [sweet].|Herbata jest za słodka.|słit
 hungry|głodny|I am [hungry].|Jestem głodna.|hangri
 thirsty|spragniony|I am [thirsty].|Chce mi się pić.|thersti
-delicious|pyszny|The cake is [delicious].|Ciasto jest pyszne.|dylyszys
+delicious|pyszny|The cake is [delicious].|Ciasto jest pyszne.|dylyszes
 menu|menu, jadłospis|Can I see the [menu]?|Mogę zobaczyć menu?|menju
 check|rachunek (w restauracji)|The [check], please.|Poproszę rachunek.|czek
 drink|pić, napój|What would you like to [drink]?|Co chciałbyś wypić?|drynk
 eat~ate, eaten|jeść|I want to [eat].|Chcę jeść.|it
 cook|gotować|I [cook] every day.|Gotuję codziennie.|kuk
-beer|piwo|A [beer], please.|Piwo, proszę.|byr
+beer|piwo|A [beer], please.|Piwo, proszę.|bir
 wine|wino|A glass of red [wine], please.|Poproszę kieliszek czerwonego wina.|łajn
 `);
 
 addDeck('czas','Czas i pogoda','A1',`
 time|czas, godzina|What [time] is it?|Która jest godzina?|tajm
-today|dziś|I am free [today].|Dziś jestem wolna.|tudej
+today|dziś|I am free [today].|Dziś mam czas.|tudej
 tomorrow|jutro|See you [tomorrow].|Do zobaczenia jutro.|tumoroł
 yesterday|wczoraj|I was sick [yesterday].|Wczoraj byłam chora.|jesterdej
 now|teraz|I am busy [now].|Jestem teraz zajęta.|nau
@@ -104,7 +104,7 @@ minute|minuta|Wait a [minute].|Poczekaj chwilę.|mynyt
 early|wcześnie|I get up [early].|Wstaję wcześnie.|erli
 late|późno, spóźniony|I am [late].|Jestem spóźniona.|lejt
 always|zawsze|I [always] drink tea.|Zawsze piję herbatę.|olłejz
-usually|zwykle|I [usually] walk to work.|Zwykle chodzę do pracy pieszo.|juzuali
+usually|zwykle|I [usually] walk to work.|Zwykle chodzę do pracy pieszo.|jużuali
 often|często|We [often] visit them.|Często ich odwiedzamy.|ofn
 sometimes|czasami|[Sometimes] I cook fish.|Czasami gotuję rybę.|samtajmz
 never|nigdy|I [never] drink beer.|Nigdy nie piję piwa.|newer
@@ -123,46 +123,49 @@ fall|jesień|The leaves change color in the [fall].|Jesienią liście zmieniają
 winter|zima|[Winter] is long.|Zima jest długa.|łynter
 `);
 
-addDeck('cz1','Podstawowe czasowniki','A1',`
+addDeck('cz1','Najważniejsze czasowniki','A1',`
 be~am/is/are, was/were, been|być|I want to [be] happy.|Chcę być szczęśliwa.|bi
 have~has, had, had|mieć|I [have] two sons.|Mam dwóch synów.|hew
-do~does, did, done|robić|What do you [do]?|Czym się zajmujesz?|du
-go~went, gone|iść, jechać|I [go] to the store every day.|Codziennie chodzę do sklepu.|goł
-come~came, come|przychodzić|Please [come] in.|Proszę wejść.|kam
 want|chcieć|I [want] some tea.|Chcę trochę herbaty.|łont
 like|lubić|I [like] flowers.|Lubię kwiaty.|lajk
-love|kochać|I [love] my family.|Kocham swoją rodzinę.|law
 need|potrzebować|I [need] help.|Potrzebuję pomocy.|nid
-see~saw, seen|widzieć|I [see] a bird.|Widzę ptaka.|si
-look|patrzeć, wyglądać|[Look] at this!|Spójrz na to!|luk
-listen|słuchać|I [listen] to music.|Słucham muzyki.|lysn
-hear~heard, heard|słyszeć|I can [hear] you.|Słyszę cię.|hir
+love|kochać|I [love] my family.|Kocham swoją rodzinę.|law
+go~went, gone|iść, jechać|I [go] to the store every day.|Codziennie chodzę do sklepu.|goł
+come~came, come|przychodzić|Please [come] in.|Proszę wejść.|kam
+live|mieszkać, żyć|Where do you [live]?|Gdzie mieszkasz?|lyw
+work|pracować, praca|I [work] in a store.|Pracuję w sklepie.|łerk
+do~does, did, done|robić|What do you [do]?|Czym się zajmujesz?|du
 speak~spoke, spoken|mówić|I [speak] a little English.|Mówię trochę po angielsku.|spik
-say~said, said|powiedzieć|What did you [say]?|Co powiedziałeś?|sej
-tell~told, told|powiedzieć komuś|[Tell] me, please.|Powiedz mi, proszę.|tel
-ask|pytać, prosić|Can I [ask] a question?|Mogę zadać pytanie?|ask
-answer|odpowiadać, odpowiedź|Please [answer] me.|Proszę mi odpowiedzieć.|anser
+understand~understood, understood|rozumieć|I [understand] you.|Rozumiem cię.|anderstend
 know~knew, known|znać, wiedzieć|I [know] him well.|Dobrze go znam.|noł
 think~thought, thought|myśleć|I [think] it is good.|Myślę, że to dobre.|thynk
-understand~understood, understood|rozumieć|I [understand] you.|Rozumiem cię.|anderstend
+say~said, said|powiedzieć|What did you [say]?|Co powiedziałeś?|sej
 learn|uczyć się|I [learn] new words every day.|Codziennie uczę się nowych słów.|lern
 read~read, read|czytać|I [read] the news.|Czytam wiadomości.|rid
 write~wrote, written|pisać|I [write] letters to my son.|Piszę listy do syna.|rajt
-work|pracować, praca|I [work] in a store.|Pracuję w sklepie.|łerk
+see~saw, seen|widzieć|I [see] a bird.|Widzę ptaka.|si
+look|patrzeć, wyglądać|[Look] at this!|Spójrz na to!|luk
+listen|słuchać|I [listen] to music.|Słucham muzyki.|lysn
+ask|pytać, prosić|Can I [ask] a question?|Mogę zadać pytanie?|ask
+buy~bought, bought|kupować|I [buy] bread every day.|Codziennie kupuję chleb.|baj
+wait|czekać|Please [wait] here.|Proszę tu poczekać.|łejt
+`);
+
+addDeck('cz1b','Czasowniki, część druga','A1',`
+hear~heard, heard|słyszeć|I can [hear] you.|Słyszę cię.|hir
+tell~told, told|powiedzieć komuś|[Tell] me, please.|Powiedz mi, proszę.|tel
+answer|odpowiadać, odpowiedź|Please [answer] me.|Proszę mi odpowiedzieć.|anser
 play|grać, bawić się|Children [play] outside.|Dzieci bawią się na dworze.|plej
 give~gave, given|dawać|Please [give] me the key.|Proszę dać mi klucz.|gyw
 take~took, taken|brać|[Take] a seat.|Usiądź.|tejk
 get~got, gotten|dostać, stać się|I [get] a lot of emails.|Dostaję dużo e-maili.|get
-buy~bought, bought|kupować|I [buy] bread every day.|Codziennie kupuję chleb.|baj
 sell~sold, sold|sprzedawać|They [sell] fruit.|Oni sprzedają owoce.|sel
 pay~paid, paid|płacić|I [pay] with a card.|Płacę kartą.|pej
-open|otwierać, otwarty|[Open] the door, please.|Otwórz drzwi, proszę.|ołpn
+open|otwierać, otwarty|[Open] the door, please.|Otwórz drzwi, proszę.|ołpen
 close|zamykać|Please [close] the window.|Proszę zamknąć okno.|klołz
-wait|czekać|Please [wait] here.|Proszę tu poczekać.|łejt
 stop|zatrzymać (się)|[Stop] here, please.|Zatrzymaj się tutaj, proszę.|stop
 start|zaczynać|The movie will [start] soon.|Film wkrótce się zacznie.|start
 finish|kończyć|I [finish] work at five.|Kończę pracę o piątej.|fynysz
-live|mieszkać, żyć|Where do you [live]?|Gdzie mieszkasz?|lyw
 sleep~slept, slept|spać|I [sleep] well.|Dobrze śpię.|slip
 help me|pomóż mi|Please [help me].|Proszę, pomóż mi.|help mi
 walk|chodzić, spacerować|I [walk] every day.|Chodzę na spacery codziennie.|łok
@@ -170,14 +173,14 @@ run~ran, run|biegać|I don't [run].|Nie biegam.|ran
 drive~drove, driven|prowadzić auto|I [drive] to work.|Jeżdżę do pracy autem.|drajw
 travel|podróżować|I like to [travel].|Lubię podróżować.|trewl
 wash|myć, prać|I [wash] the dishes.|Myję naczynia.|łosz
-clean|sprzątać, czysty|I [clean] the house on Saturday.|W sobotę sprzątam dom.|klin
+clean|sprzątać|I [clean] the house on Saturday.|W sobotę sprzątam dom.|klin
 sit~sat, sat|siedzieć, usiąść|Please [sit] down.|Proszę usiąść.|syt
 stand~stood, stood|stać|People [stand] in line.|Ludzie stoją w kolejce.|stend
 `);
 
 addDeck('przym','Opisujemy rzeczy','A1',`
 good|dobry|This is a [good] book.|To jest dobra książka.|gud
-bad|zły, kiepski|It is a [bad] day.|To zły dzień.|bed
+bad|zły, kiepski|It was a [bad] day.|To był zły dzień.|bed
 big|duży|We have a [big] garden.|Mamy duży ogród.|byg
 small|mały|I have a [small] car.|Mam mały samochód.|smol
 long|długi|It is a [long] road.|To długa droga.|lon
@@ -188,10 +191,10 @@ beautiful|piękny|The view is [beautiful].|Widok jest piękny.|bjutyfl
 nice|miły, ładny|She is a [nice] woman.|To miła kobieta.|najs
 happy|szczęśliwy|I am [happy] today.|Jestem dziś szczęśliwa.|hepi
 sad|smutny|He is [sad].|On jest smutny.|sed
-tired|zmęczony|I am [tired].|Jestem zmęczona.|tajrd
+tired|zmęczony|I am [tired].|Jestem zmęczona.|tajerd
 sick|chory|My husband is [sick].|Mój mąż jest chory.|syk
 busy|zajęty|I am very [busy].|Jestem bardzo zajęta.|bizi
-free|wolny, darmowy|I am [free] on Sunday.|W niedzielę jestem wolna.|fri
+free|wolny, darmowy|I am [free] on Sunday.|W niedzielę mam czas.|fri
 easy|łatwy|English is [easy] for me.|Angielski jest dla mnie łatwy.|izi
 difficult|trudny|This word is [difficult].|To słowo jest trudne.|dyfykalt
 cheap|tani|The bread is [cheap].|Chleb jest tani.|czip
@@ -242,7 +245,7 @@ turn|skręcać|[Turn] left.|Skręć w lewo.|tern
 here|tutaj|I live [here].|Mieszkam tutaj.|hir
 there|tam|The bank is [there].|Bank jest tam.|dher
 next to|obok|The bank is [next to] the store.|Bank jest obok sklepu.|nekst tu
-opposite|naprzeciwko|The park is [opposite] the church.|Park jest naprzeciwko kościoła.|opozyt
+across from|naprzeciwko|The park is [across from] the church.|Park jest naprzeciwko kościoła.|akros from
 behind|za|The garden is [behind] the house.|Ogród jest za domem.|byhajnd
 in front of|przed|The car is [in front of] the house.|Samochód stoi przed domem.|yn frant ow
 `);

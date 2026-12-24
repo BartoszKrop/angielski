@@ -53,5 +53,49 @@ Dziękuję za wiadomość i piękne zdjęcia. Jestem z ciebie bardzo dumna. Jeś
 Uczę się angielskiego od trzech miesięcy i już potrafię pisać krótkie listy. W przyszłym roku odwiedzę cię w Londynie. Mam nadzieję, że pójdziemy razem do muzeum.
 Bardzo za tobą tęsknię. Zadzwoń, proszę, gdy będziesz miała czas.
 Całuję, Babcia`,
-q:[['Od jak dawna babcia uczy się angielskiego?','od trzech miesięcy',['od trzech miesięcy','od roku','od tygodnia']],['Dokąd babcia pojedzie w przyszłym roku?','do Londynu',['do Londynu','do Szkocji','do Krakowa']],['Na co babcia ma nadzieję?','pójść razem do muzeum',['pójść razem do muzeum','kupić nowy telefon','zamieszkać w Londynie']]]}
+q:[['Od jak dawna babcia uczy się angielskiego?','od trzech miesięcy',['od trzech miesięcy','od roku','od tygodnia']],['Dokąd babcia pojedzie w przyszłym roku?','do Londynu',['do Londynu','do Szkocji','do Krakowa']],['Na co babcia ma nadzieję?','pójść razem do muzeum',['pójść razem do muzeum','kupić nowy telefon','zamieszkać w Londynie']]]},
+{id:'r7',title:'Obiad w restauracji',lvl:'A1',
+en:`Today is Sunday. Anna and Marek are in a restaurant. They are very hungry.
+Marek wants soup and chicken with potatoes. Anna doesn't eat meat. She would like fish and a salad.
+The food is delicious. After dinner they have tea and apple cake.
+"The check, please," says Marek. Anna says, "Thank you for the nice dinner!"`,
+pl:`Dziś jest niedziela. Anna i Marek są w restauracji. Są bardzo głodni.
+Marek chce zupę i kurczaka z ziemniakami. Anna nie je mięsa. Chciałaby rybę i sałatkę.
+Jedzenie jest pyszne. Po obiedzie piją herbatę i jedzą szarlotkę.
+"Poproszę rachunek" mówi Marek. Anna mówi: "Dziękuję za miły obiad!"`,
+q:[['Czego nie je Anna?','mięsa',['mięsa','ryb','sałatek']],['Co jest po obiedzie?','herbata i szarlotka',['herbata i szarlotka','kawa i lody','wino i ser']],['Kto prosi o rachunek?','Marek',['Marek','Anna','kelner']]]},
+{id:'r8',title:'Chory Marek',lvl:'A2',
+en:`Marek doesn't feel well today. He has a headache and a bad cough. He can't go to work.
+Anna calls the doctor. They have an appointment at eleven o'clock.
+The doctor says, "You have a cold. You should rest and drink a lot of water. Take this medicine twice a day."
+Marek asks, "Do I have to stay in bed?" "Yes, for three days," says the doctor.
+Anna makes chicken soup. In the evening Marek feels better.`,
+pl:`Marek źle się dziś czuje. Boli go głowa i ma silny kaszel. Nie może iść do pracy.
+Anna dzwoni do lekarza. Mają wizytę o jedenastej.
+Lekarz mówi: "Jest pan przeziębiony. Powinien pan odpoczywać i pić dużo wody. Proszę brać ten lek dwa razy dziennie."
+Marek pyta: "Czy muszę leżeć w łóżku?" "Tak, przez trzy dni" mówi lekarz.
+Anna robi rosół. Wieczorem Marek czuje się lepiej.`,
+q:[['Co dolega Markowi?','ból głowy i kaszel',['ból głowy i kaszel','ból pleców','ból zęba']],['Ile dni Marek ma leżeć w łóżku?','trzy',['jeden','trzy','siedem']],['Co robi Anna?','zupę',['zupę','kawę','ciasto']]]},
+{id:'r9',title:'Stara przyjaciółka',lvl:'A2',
+en:`Last Friday Anna met her old friend Ewa at the station. They were at school together thirty years ago.
+At first Anna was nervous. "Will she know me?" she thought. But Ewa smiled and said, "You look the same!"
+They went to a small café and talked for four hours. They laughed a lot.
+Ewa is taller than Anna and has short gray hair now. She is still very funny.
+When Anna came home, she was tired but very happy.`,
+pl:`W zeszły piątek Anna spotkała na dworcu swoją starą przyjaciółkę Ewę. Trzydzieści lat temu chodziły razem do szkoły.
+Na początku Anna była zdenerwowana. "Czy ona mnie pozna?" myślała. Ale Ewa uśmiechnęła się i powiedziała: "Wyglądasz tak samo!"
+Poszły do małej kawiarni i rozmawiały cztery godziny. Dużo się śmiały.
+Ewa jest wyższa od Anny i ma teraz krótkie siwe włosy. Nadal jest bardzo zabawna.
+Kiedy Anna wróciła do domu, była zmęczona, ale bardzo szczęśliwa.`,
+q:[['Gdzie Anna spotkała Ewę?','na dworcu',['na dworcu','na lotnisku','w szkole']],['Jak długo rozmawiały?','cztery godziny',['godzinę','cztery godziny','cały dzień']],['Jaka jest Ewa?','wyższa od Anny',['wyższa od Anny','niższa od Anny','młodsza od Anny']]]},
+{id:'r10',title:'Pierwsza rozmowa po angielsku',lvl:'B1',
+en:`I started learning English last year. At first it was difficult, and I often forgot new words. However, I didn't stop. I practiced a little every day.
+Last week I was at the airport when a woman asked me for help. She was lost and didn't speak Polish.
+Although I was nervous, I explained the way to her in English. Of course I made some mistakes, but she understood everything!
+If I had more time, I would study two hours a day. But even fifteen minutes is enough if you do it every day.`,
+pl:`Zaczęłam uczyć się angielskiego w zeszłym roku. Na początku było trudno i często zapominałam nowych słów. Jednak nie przestałam. Ćwiczyłam codziennie po trochu.
+W zeszłym tygodniu byłam na lotnisku, kiedy pewna kobieta poprosiła mnie o pomoc. Zgubiła się i nie mówiła po polsku.
+Chociaż byłam zdenerwowana, wyjaśniłam jej drogę po angielsku. Oczywiście zrobiłam kilka błędów, ale ona wszystko zrozumiała!
+Gdybym miała więcej czasu, uczyłabym się dwie godziny dziennie. Ale nawet piętnaście minut wystarczy, jeśli robi się to codziennie.`,
+q:[['Gdzie była rozmowa po angielsku?','na lotnisku',['na lotnisku','w hotelu','w sklepie']],['Dlaczego kobieta prosiła o pomoc?','zgubiła się',['zgubiła się','była chora','nie miała biletu']],['Ile nauki dziennie wystarczy?','piętnaście minut',['piętnaście minut','dwie godziny','cały wieczór']]]}
 ];

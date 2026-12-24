@@ -44,13 +44,13 @@ const IC={
   path:'M5 21V4h11l-1.5 4L16 12H5'
 };
 const ICON_OF={
-  a0:'chat',liczby:'hash',ja:'people',dom:'home',jedz:'fork',czas:'sun',cz1:'arrow',przym:'star',miasto:'pin',pyt:'ask',zak:'bag',cialo:'health',praca:'work',podroz:'camera',cz2:'arrow',uczucia:'heart',b1:'chat',tel:'phone',lacz:'link',my:'star',
-  luki:'gap',pisz:'pen',sluch:'ear',szyk:'blocks',pary:'pairs',
-  slowka:'cards',cwicz:'pen',fiszki:'cards',tlumacz:'swap',gram:'gram',dialogi:'chat',czytanki:'doc',wymowa:'wave',alfabet:'letters',dzwieki:'ear',slowa:'swap',idiomy:'quote',ustawienia:'gear',sciezka:'path',powtorki:'repeat'
+  a0:'chat',liczby:'hash',kolory:'cal',ja:'people',dom:'home',jedz:'fork',czas:'sun',cz1:'arrow',cz1b:'arrow',przym:'star',miasto:'pin',pyt:'ask',zak:'bag',cialo:'health',praca:'work',podroz:'camera',cz2:'arrow',uczucia:'heart',b1:'chat',tel:'phone',lacz:'link',my:'star',
+  luki:'gap',pisz:'pen',sluch:'ear',szyk:'blocks',pary:'pairs',rozmowa:'chat',
+  slowka:'cards',cwicz:'pen',fiszki:'cards',tlumacz:'swap',gram:'gram',rozmowki:'quote',dialogi:'chat',czytanki:'doc',wymowa:'wave',alfabet:'letters',dzwieki:'ear',slowa:'swap',idiomy:'quote',ustawienia:'gear',sciezka:'path',powtorki:'repeat'
 };
 const iconKey=href=>{const [a,b,c]=href.replace(/^#\//,'').split('/');
   if(a==='cwicz'&&b==='czas')return 'table';
-  if(['gram','dialogi','czytanki','tlumacz','fiszki'].includes(a))return ICON_OF[a];
+  if(['gram','rozmowki','dialogi','czytanki','tlumacz','fiszki'].includes(a))return ICON_OF[a];
   return ICON_OF[b]||ICON_OF[a]||'chat';};
 const svgIc=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[k]||IC.chat}"/></svg>`;
 const tileIcon=href=>`<span class="ti">${svgIc(iconKey(href))}</span>`;

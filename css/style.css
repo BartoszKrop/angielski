@@ -101,3 +101,5 @@ button.icon{border:0;background:#0f6e6e1a;color:var(--acc);width:42px;height:42p
 .pic{display:block;width:104px;height:104px;margin:0 auto 4px;stroke:#234b4b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .p-a{fill:#bfe0dc}.p-b{fill:#f6d3a6}.p-c{fill:#e58f74}.p-y{fill:#f8dc86}.p-g{fill:#a9cf9a}.p-n{fill:#c69a6e}.p-w{fill:#fff}.p-s{fill:#d5dbdb}.p-x{fill:none}
 .flash:has(.pic){padding-top:14px;padding-bottom:18px}.flash:has(.pic) hr{margin:10px 0}.search{margin-bottom:12px}
+
+.hide-me .msg.me:not(.show) .line-en>span{filter:blur(7px);user-select:none}.hide-me .msg.me:not(.show) .line-en .w{pointer-events:none}.hide-me .msg.me:not(.show){cursor:pointer}

@@ -105,10 +105,10 @@ body:`<p>Przeszłość zwykłych czasowników: dodaj <b>-ed</b>. Dla wszystkich 
 <div class="ex">I <mark>visited</mark> my daughter. We <mark>worked</mark> a lot.</div>
 <p>Czasownik "być" w przeszłości: <b>was</b> (I, he, she, it) i <b>were</b> (you, we, they): <i>I <b>was</b> tired. They <b>were</b> at home.</i></p>
 <p>Pytanie i przeczenie z <b>did</b>, czasownik wraca do podstawy: <i><b>Did</b> you visit her? I <b>didn't</b> visit her.</i></p>`,
-quiz:[['Yesterday I ___ my friend.','visited',['visited','visit','visiting']],['They ___ at home.','were',['were','was','are']],['___ you work yesterday?','Did',['Did','Do','Were']],['I didn\'t ___ him.','see',['see','saw','seen']]]},
+quiz:[['Yesterday I ___ my friend.','visited',['visited','visit','visiting']],['They ___ at home.','were',['were','was','are']],['___ you work yesterday?','Did',['Did','Do','Were']],['I didn\'t ___ her.','visit',['visit','visited','visiting']]]},
 
 {id:'past2',title:'Past Simple: czasowniki nieregularne',short:'went, had, saw, bought',
-body:`<p>Najczęstsze czasowniki mają własną formę przeszłą. Trzeba je znać na pamięć (są w ćwiczeniu "czasowniki").</p>
+body:`<p>Najczęstsze czasowniki mają własną formę przeszłą. Trzeba je zapamiętać. Do powtarzania jest ćwiczenie "Czasowniki nieregularne".</p>
 <div class="ex">go → <mark>went</mark>, have → <mark>had</mark>, see → <mark>saw</mark>, buy → <mark>bought</mark></div>
 <div class="ex">eat → <mark>ate</mark>, take → <mark>took</mark>, make → <mark>made</mark>, come → <mark>came</mark></div>
 <p>Zaprzeczenie nadal z <i>did not</i> + podstawa: <i>I didn't go.</i> (nie "didn't went")</p>`,

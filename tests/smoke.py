@@ -10,7 +10,7 @@ try:
     pg.add_init_script("localStorage.setItem('angielski.profiles',JSON.stringify([{id:'t',name:'Test',key:'angielski.v1',pin:''}]));sessionStorage.setItem('angielski.user','t');if(!localStorage.getItem('angielski.v1'))localStorage.setItem('angielski.v1',JSON.stringify({intro:1}))")
     base='http://localhost:8123/index.html'
     pg.goto(base);pg.wait_for_selector('.hero')
-    routes=['start','powtorki','sciezka','jednostka/u1','jednostka/u19','slowka','slowka/a0','slowka/my','fiszki/due','fiszki/unit:u1','fiszki/a0','cwicz','cwicz/luki','cwicz/pisz','cwicz/sluch','cwicz/szyk','cwicz/pary','cwicz/czas','cwicz/luki/dom','tlumacz','tlumacz/mix','tlumacz/b1','gram','gram/byc','gram/byc/quiz','dialogi','dialogi/powitanie','czytanki','czytanki/r1','czytanki/r1/quiz','wymowa','wymowa/alfabet','wymowa/dzwieki/0','wymowa/dzwieki/13','wymowa/slowa','idiomy','wiecej','ustawienia','koniec']
+    routes=['start','powtorki','sciezka','jednostka/u1','jednostka/u19','slowka','slowka/a0','slowka/my','fiszki/due','fiszki/unit:u1','fiszki/a0','fiszki/extra','rozmowki','rozmowki/0','cwicz','cwicz/rozmowa','cwicz/luki','cwicz/pisz','cwicz/sluch','cwicz/szyk','cwicz/pary','cwicz/czas','cwicz/luki/dom','tlumacz','tlumacz/mix','tlumacz/u19','gram','gram/byc','gram/byc/quiz','dialogi','dialogi/powitanie','czytanki','czytanki/r1','czytanki/r1/quiz','wymowa','wymowa/alfabet','wymowa/dzwieki/0','wymowa/dzwieki/13','wymowa/slowa','idiomy','wiecej','ustawienia','koniec']
     for r in routes:
       pg.goto(base+'#/'+r);pg.reload();pg.wait_for_timeout(120)
       n=len(pg.inner_text('#view').strip())
@@ -22,21 +22,21 @@ try:
       elif pg.query_selector('#rv'):pg.click('#rv')
       elif pg.query_selector('[data-g="2"]'):pg.click('[data-g="2"]')
       pg.wait_for_timeout(80)
-    # przy pustym postępie zadania losują się tylko z pierwszych zdań (z0) i słówek a0
+    # przy pustym postępie zadania losują się tylko z pierwszych zdań (jednostka 1) i słówek a0
     pg.evaluate("localStorage.clear()")
     pg.goto(base+'#/start');pg.reload()
-    z0=pg.evaluate("SENT.filter(s=>s.set==='z0').map(s=>[s.pl,s.en[0]])")
-    pl={x[0] for x in z0};en={x[1] for x in z0}
+    z1=pg.evaluate("SENT.filter(s=>s.set==='u1').map(s=>[s.pl,s.en[0]])")
+    pl={x[0] for x in z1};en={x[1] for x in z1}
     a0=set(pg.evaluate("deckWords('a0').map(gapWord)"))
     for _ in range(6):
       for r in ['cwicz/szyk','tlumacz/mix','cwicz/sluch','cwicz/luki']:
         pg.goto(base+'#/'+r);pg.reload();pg.wait_for_selector('#box .prompt')
         if r=='cwicz/sluch':
-          if pg.get_attribute('#box [data-say]','data-say') not in en:errs.append('dyktando spoza z0')
+          if pg.get_attribute('#box [data-say]','data-say') not in en:errs.append('dyktando spoza jednostki 1')
         elif r=='cwicz/luki':
           opts=set(pg.locator('.opt').all_inner_texts())
           if not opts<=a0:errs.append('luki spoza a0: %s'%(opts-a0))
-        elif pg.inner_text('#box p.big').strip() not in pl:errs.append(r+' spoza z0')
+        elif pg.inner_text('#box p.big').strip() not in pl:errs.append(r+' spoza jednostki 1')
     # „wróć” jest na każdym ekranie poza dolnymi zakładkami, co najmniej 44 px
     tabs=set(pg.eval_on_selector_all('#nav a','a=>a.map(x=>x.dataset.id)'))
     def wroc(gdzie):
@@ -90,14 +90,26 @@ try:
     pg.click('#go');pg.wait_for_timeout(150)
     if not pg.url.endswith('#/gram/byc'):errs.append('lekcja nie prowadzi do gramatyki: '+pg.url)
     # zdania zaliczają się po zrobieniu do końca
-    pg.goto(base+'#/tlumacz/z0/u1');pg.reload()
-    for _ in range(6):pg.click('#ck');pg.click('#nx')
+    pg.goto(base+'#/tlumacz/u1/u1');pg.reload()
+    for _ in range(12):pg.click('#ck');pg.click('#nx')
     if not pg.evaluate("S.seen['t:u1']"):errs.append('zdania nie zaliczone')
     stan("{intro:1,parts:1,srs:%s,seen:{'g:byc':1,'d:powitanie':1,'t:u1':1,'l:a0':1,'p:a0':1}}"%a0)
     if 'jednostka 2,' not in pg.inner_text('.hero'):errs.append('po wszystkich częściach powinna być jednostka 2')
     # dawne postępy: jednostki za nami nie wracają przez nowe rodzaje części
     stan("{srs:Object.assign(%s,{['liczby:'+deckWords('liczby')[0].en]:{ivl:1,due:4e12}}),seen:{'g:byc':1,'d:powitanie':1}}"%a0)
     if 'jednostka 2,' not in pg.inner_text('.hero'):errs.append('dawne postępy cofnęły na jednostkę 1')
+    # stara ścieżka: zaliczone jednostki zostają zaliczone mimo nowej kolejności, dopisanych słówek i nowych dialogów
+    stan("{intro:1,parts:1,srs:Object.fromEntries(WORDS.filter(w=>['a0','liczby','kolory'].includes(w.deck)&&!NEWER.has(w.id)).map(w=>[(w.deck==='kolory'?'liczby':w.deck)+':'+w.en,{ivl:3,due:4e12}])),seen:{'g:byc':1,'d:powitanie':1,'t:u1':1,'l:a0':1,'p:a0':1,'g:an':1,'d:pogoda':1,'t:u2':1,'l:liczby':1,'p:liczby':1}}")
+    if pg.evaluate("Object.keys(S.fin).sort().join()")!='u1,u2,u2b' or 'jednostka 3,' not in pg.inner_text('.hero'):errs.append('migracja ścieżki: '+pg.inner_text('.hero'))
+    if not pg.evaluate("S.srs['kolory:January']&&!S.srs['liczby:January']&&extraWords().length>0"):errs.append('migracja słówek')
+    pg.click('#go');pg.wait_for_timeout(100)
+    if not pg.url.endswith('#/fiszki/unit:u3'):errs.append('lekcja po migracji: '+pg.url)
+    # literówka przechodzi, inne prawdziwe słowo nie; synonim w pisaniu
+    if pg.evaluate("[typo('I have two sisterz','I have two sisters'),typo('I like here','I live here'),typo('I am tierd','I am tired')].join()")!='true,false,true':errs.append('literówki')
+    if not pg.evaluate("synonyms(BY_ID['miasto:town'],BY_ID['miasto:city'])"):errs.append('synonimy')
+    # żaden zapis quizu nie traci zdania
+    zle=pg.evaluate("GRAMMAR.flatMap(g=>g.quiz.map(quizFull)).filter(x=>x.includes('_')||x.length<5||/[ąćęłńóśźż]/i.test(x))")
+    if zle:errs.append('quizFull: %s'%zle)
     # pierwsze uruchomienie: trzy ekrany, potem od razu lekcja; dalej się nie powtarza
     nowa=b.new_page(viewport={'width':320,'height':700});nowa.on('pageerror',lambda e:errs.append(str(e)))
     nowa.goto(base);nowa.wait_for_selector('#next')
@@ -118,7 +130,7 @@ try:
     if pg.inner_text('.lead h2')!='Słówka' or 'Część 1 z 6' not in pg.inner_text('.lead'):errs.append('karta następnej części: '+pg.inner_text('.lead'))
     # droga: jedno „tu jesteś”
     pg.goto(base+'#/sciezka');pg.reload()
-    if pg.locator('.road li.cur').count()!=1 or pg.locator('.road .stop').count()!=19:errs.append('droga: zła liczba przystanków')
+    if pg.locator('.road li.cur').count()!=1 or pg.locator('.road .stop').count()!=21:errs.append('droga: zła liczba przystanków')
     pg.goto(base+'#/jednostka/u1');pg.reload()
     # rysunki: każdy pasuje do jakiegoś słówka; na pytaniu po angielsku nie zdradza odpowiedzi
     brak=pg.evaluate("Object.keys(DRAW).filter(k=>!WORDS.some(w=>w.en===k&&pic(w)))")

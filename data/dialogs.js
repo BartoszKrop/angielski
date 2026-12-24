@@ -138,3 +138,88 @@ You|I would like a new one, please.|Poproszę nowy.
 Assistant|No problem. Please wait a moment.|Nie ma problemu. Proszę chwilę poczekać.
 You|Thank you for your help.|Dziękuję za pomoc.
 `);
+
+addDlg('numer','Numer telefonu','Na kursie',`
+Teacher|Hello! What is your name?|Dzień dobry! Jak ma pani na imię?
+You|My name is Anna.|Mam na imię Anna.
+Teacher|What is your phone number, Anna?|Jaki jest pani numer telefonu?
+You|It's five, five, five, two, zero, one, nine.|Pięć, pięć, pięć, dwa, zero, jeden, dziewięć.
+Teacher|Sorry, again please?|Przepraszam, jeszcze raz?
+You|Five, five, five, two, zero, one, nine.|Pięć, pięć, pięć, dwa, zero, jeden, dziewięć.
+Teacher|Thank you. See you on Monday!|Dziękuję. Do zobaczenia w poniedziałek!
+You|See you on Monday. Goodbye!|Do zobaczenia w poniedziałek. Do widzenia!
+`);
+
+addDlg('lubie','Co lubisz?','Przy kawie',`
+Emma|Do you like coffee, Anna?|Lubisz kawę, Anno?
+You|No, I don't. I like tea.|Nie. Lubię herbatę.
+Emma|I love coffee! Do you work here?|Ja uwielbiam kawę! Pracujesz tutaj?
+You|Yes, I work in a school. And you?|Tak, pracuję w szkole. A ty?
+Emma|I work in a bank. You speak English well!|Ja pracuję w banku. Dobrze mówisz po angielsku!
+You|Thank you! I learn every day.|Dziękuję! Uczę się codziennie.
+Emma|That's great!|To świetnie!
+`);
+
+addDlg('pytania','Nowa sąsiadka','Przed domem',`
+Sue|Hi! Who are you?|Cześć! Kim jesteś?
+You|I'm Anna. I'm your new neighbor.|Jestem Anna. Jestem twoją nową sąsiadką.
+Sue|Welcome! Where are you from?|Witaj! Skąd jesteś?
+You|I'm from Poland. How old is your dog?|Jestem z Polski. Ile lat ma twój pies?
+Sue|He is three. What do you do?|Ma trzy lata. Czym się zajmujesz?
+You|I'm a teacher. And what is his name?|Jestem nauczycielką. A jak on się wabi?
+Sue|His name is Max. This cake is for you!|Wabi się Max. To ciasto jest dla ciebie!
+You|For me? Thank you very much!|Dla mnie? Bardzo dziękuję!
+`);
+
+addDlg('urodziny','Prezent urodzinowy','W domu',`
+Tom|When is your birthday?|Kiedy masz urodziny?
+You|It's in May. And yours?|W maju. A ty?
+Tom|My birthday is today!|Ja mam urodziny dzisiaj!
+You|Oh! Happy birthday!|O! Wszystkiego najlepszego!
+Tom|Thank you. What is your favorite color?|Dziękuję. Jaki jest twój ulubiony kolor?
+You|Green. I love green. And you?|Zielony. Uwielbiam zielony. A twój?
+Tom|I like blue. I have three blue bags.|Lubię niebieski. Mam trzy niebieskie torby.
+`);
+
+addDlg('dzien','Mój zwykły dzień','W pracy',`
+Emma|What time do you get up?|O której wstajesz?
+You|I get up at six. I start work at eight.|Wstaję o szóstej. Zaczynam pracę o ósmej.
+Emma|So early! Do you drive to work?|Tak wcześnie! Jeździsz do pracy samochodem?
+You|No, I don't. I walk. It's not far.|Nie. Chodzę pieszo. To niedaleko.
+Emma|And what do you do in the evening?|A co robisz wieczorem?
+You|I cook dinner and watch TV with my husband.|Gotuję kolację i oglądam telewizję z mężem.
+Emma|Does he help you?|Pomaga ci?
+You|Yes, he does. He washes the dishes!|Tak. Zmywa naczynia!
+`);
+
+addDlg('mieszkanie','Nowe mieszkanie','Rozmowa z Emmą',`
+Emma|How is your new apartment?|Jakie jest twoje nowe mieszkanie?
+You|It's small, but very nice.|Jest małe, ale bardzo ładne.
+Emma|Is it bigger than the old one?|Jest większe niż stare?
+You|No, it's smaller. But it's cheaper!|Nie, jest mniejsze. Ale jest tańsze!
+Emma|Is the street quiet?|Czy ulica jest cicha?
+You|Yes, it's very quiet. The old street was too loud.|Tak, jest bardzo cicha. Stara ulica była za głośna.
+Emma|I'm happy for you!|Cieszę się!
+`);
+
+addDlg('praca','Co teraz robisz?','Przez telefon',`
+Emma|Hi, Anna! Are you busy?|Cześć, Anno! Jesteś zajęta?
+You|A little. I'm writing an email to my boss.|Trochę. Piszę e-mail do szefa.
+Emma|Are you working today? It's Saturday!|Pracujesz dzisiaj? Jest sobota!
+You|I know. We have a big meeting on Monday.|Wiem. W poniedziałek mamy duże spotkanie.
+Emma|And what is your husband doing?|A co robi twój mąż?
+You|He's watching a movie. He's on vacation!|Ogląda film. Ma urlop!
+Emma|You should rest too. Let's have coffee tomorrow.|Ty też powinnaś odpocząć. Chodźmy jutro na kawę.
+You|Good idea. See you tomorrow!|Dobry pomysł. Do zobaczenia jutro!
+`);
+
+addDlg('uczucia','Co się stało?','Przy kawie',`
+Emma|You look sad. Are you OK?|Wyglądasz na smutną. Wszystko w porządku?
+You|I'm a little worried. My daughter has an exam today.|Trochę się martwię. Córka ma dziś egzamin.
+Emma|Don't worry. She is very smart.|Nie martw się. Jest bardzo mądra.
+You|I know, but she was so nervous this morning.|Wiem, ale rano była taka zdenerwowana.
+Emma|That's normal. Did she call you?|To normalne. Dzwoniła do ciebie?
+You|Not yet. Oh, wait. It's her!|Jeszcze nie. O, poczekaj. To ona!
+Emma|And?|I co?
+You|She passed! I'm so proud of her!|Zdała! Jestem z niej taka dumna!
+`);

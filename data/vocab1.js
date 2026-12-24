@@ -1,5 +1,5 @@
 // Format linii: angielski~formy nieregularne|polski|przykład z [luką]|tłumaczenie przykładu|wymowa po polsku
-// (pola w kodzie nazywają się de/pl/ex/expl/pron; "de" oznacza tu słowo angielskie)
+// (pola w kodzie: en/pl/ex/expl/pron)
 window.VOCAB = window.VOCAB || [];
 const addDeck = (id, name, icon, text) => VOCAB.push({id, name, icon, text});
 
@@ -18,7 +18,7 @@ excuse me|przepraszam (zwrócenie uwagi)|[Excuse me], where is the restroom?|Prz
 yes|tak|[Yes], I can.|Tak, mogę.|jes
 no|nie|[No], thank you.|Nie, dziękuję.|noł
 OK|dobrze, w porządku|It is [OK].|W porządku.|ołkej
-welcome|witaj, proszę bardzo|[Welcome] to my home.|Witaj w moim domu.|łelkam
+welcome|witaj, witamy|[Welcome] to my home.|Witaj w moim domu.|łelkam
 How are you?|Jak się masz?|[How are you] today?|Jak się dziś masz?|hau ar ju
 I'm fine|mam się dobrze|[I'm fine], thank you.|Mam się dobrze, dziękuję.|ajm fajn
 my name is|mam na imię|Hello, [my name is] Maria.|Cześć, mam na imię Maria.|maj nejm yz
@@ -26,17 +26,17 @@ nice to meet you|miło cię poznać|[Nice to meet you], Anna.|Miło cię poznać
 I don't understand|nie rozumiem|Sorry, [I don't understand].|Przepraszam, nie rozumiem.|aj dont anderstend
 Pardon?|słucham? (proszę powtórzyć)|[Pardon]? Can you repeat?|Słucham? Możesz powtórzyć?|pardn
 slowly|powoli|Please speak [slowly].|Proszę mówić powoli.|slołli
-again|jeszcze raz|Say it [again], please.|Powiedz to jeszcze raz, proszę.|egen
+again|jeszcze raz|Say it [again], please.|Powiedz to jeszcze raz, proszę.|agen
 I know|wiem|Yes, [I know].|Tak, wiem.|aj noł
 I don't know|nie wiem|[I don't know] this word.|Nie znam tego słowa.|aj dont noł
 help|pomoc, pomagać|I need [help].|Potrzebuję pomocy.|help
-Mr|pan (przed nazwiskiem)|Good morning, [Mr] Brown.|Dzień dobry, panie Brown.|mister
-Mrs|pani (przed nazwiskiem)|This is [Mrs] Smith.|To jest pani Smith.|mysys
+Mr.|pan (przed nazwiskiem)|Good morning, [Mr.] Brown.|Dzień dobry, panie Brown.|mister
+Mrs.|pani (przed nazwiskiem)|This is [Mrs.] Smith.|To jest pani Smith.|mysyz
 restroom|toaleta|Where is the [restroom]?|Gdzie jest toaleta?|restrum
 water|woda|A glass of [water], please.|Szklanka wody, proszę.|łoter
 `);
 
-addDeck('liczby','Liczby, dni, miesiące, kolory','A0',`
+addDeck('liczby','Liczby i dni tygodnia','A0',`
 zero|zero|My phone number has a [zero].|W moim numerze telefonu jest zero.|ziroł
 one|jeden|I have [one] daughter.|Mam jedną córkę.|łan
 two|dwa|We have [two] cats.|Mamy dwa koty.|tu
@@ -61,8 +61,11 @@ Tuesday|wtorek|See you on [Tuesday].|Do zobaczenia we wtorek.|tuzdej
 Wednesday|środa|[Wednesday] is market day.|Środa to dzień targowy.|łenzdej
 Thursday|czwartek|The doctor's office is open on [Thursday].|Gabinet lekarski jest otwarty w czwartek.|thersdej
 Friday|piątek|We eat fish on [Friday].|W piątek jemy rybę.|frajdej
-Saturday|sobota|We rest on [Saturday].|W sobotę odpoczywamy.|saturdej
+Saturday|sobota|We rest on [Saturday].|W sobotę odpoczywamy.|saterdej
 Sunday|niedziela|We visit family on [Sunday].|W niedzielę odwiedzamy rodzinę.|sandej
+`);
+
+addDeck('kolory','Miesiące i kolory','A1',`
 January|styczeń|It is cold in [January].|W styczniu jest zimno.|dżenjueri
 February|luty|[February] is short.|Luty jest krótki.|februeri
 March|marzec|Spring starts in [March].|Wiosna zaczyna się w marcu.|marcz
@@ -70,7 +73,7 @@ April|kwiecień|[April] is rainy.|Kwiecień jest deszczowy.|ejpryl
 May|maj|My birthday is in [May].|Moje urodziny są w maju.|mej
 June|czerwiec|We often travel in [June].|W czerwcu często podróżujemy.|dżun
 July|lipiec|[July] is hot.|Lipiec jest upalny.|dżulaj
-August|sierpień|We go to the beach in [August].|W sierpniu jeździmy na plażę.|ogust
+August|sierpień|We go to the beach in [August].|W sierpniu jeździmy na plażę.|ogest
 September|wrzesień|School starts in [September].|Szkoła zaczyna się we wrześniu.|september
 October|październik|[October] is golden.|Październik jest złoty.|oktołber
 November|listopad|[November] is gray.|Listopad jest szary.|nołwember

@@ -45,3 +45,4 @@ Test: `python3 tests/smoke.py`. Struktura plików: `README.md`.
 - [x] 2026-12-23 E12. `[opus]` Wygląd: ikony przy częściach jednostki, jedna wyraźna karta główna, reszta jako spokojne listy. Ścieżka jako widoczna droga z miejscem, w którym się jest.
 - [x] 2026-12-23 E13. `[opus]` Obrazki do konkretnych słówek z pierwszych jednostek (dom, jedzenie, ubrania): proste, jednolite rysunki SVG na fiszce.
 - [x] 2026-12-23 E14. `[opus]` Przegląd treści: naturalność zdań, zgodność tłumaczeń, wymowa słówek według zasad u góry. Lista poprawek w commicie.
+- [x] 2026-12-24 E15. Przegląd nauki: nowa kolejność i podział (21 jednostek), osobne zdania do każdej jednostki tylko ze znanych słów, dopisane słówka, dialogi, czytanki, notatki i pytania, poprawki wymowy, tolerancja literówek, powtórka pomyłek na końcu ćwiczenia, rozmówki i „Co odpowiesz?”.

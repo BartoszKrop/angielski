@@ -3,7 +3,7 @@ price|cena|What is the [price]?|Jaka jest cena?|prajs
 cost~cost, cost|kosztować|How much does it [cost]?|Ile to kosztuje?|kost
 cash|gotówka|I pay in [cash].|Płacę gotówką.|kesz
 card|karta|Can I pay by [card]?|Mogę zapłacić kartą?|kard
-change|reszta, zmieniać|Keep the [change].|Proszę zatrzymać resztę.|czejndż
+change|reszta (pieniądze)|Keep the [change].|Proszę zatrzymać resztę.|czejndż
 receipt|paragon|Can I have a [receipt]?|Mogę dostać paragon?|rysit
 size|rozmiar|What [size] are you?|Jaki nosisz rozmiar?|sajz
 try on|przymierzyć|Can I [try on] this dress?|Mogę przymierzyć tę sukienkę?|traj on
@@ -39,12 +39,12 @@ arm|ramię, ręka|My [arm] hurts.|Boli mnie ręka.|arm
 leg|noga|My [leg] is sore.|Boli mnie noga.|leg
 foot~feet|stopa|My [foot] is swollen.|Moja stopa jest spuchnięta.|fut
 back|plecy|My [back] hurts.|Bolą mnie plecy.|bek
-stomach|brzuch, żołądek|My [stomach] hurts.|Boli mnie brzuch.|stamak
+stomach|brzuch, żołądek|My [stomach] hurts.|Boli mnie brzuch.|stamek
 heart|serce|My [heart] is fine.|Moje serce jest w porządku.|hart
 doctor|lekarz|I need to see a [doctor].|Muszę iść do lekarza.|dokter
 nurse|pielęgniarka|The [nurse] is kind.|Pielęgniarka jest miła.|ners
 medicine|lekarstwo|Take this [medicine].|Weź to lekarstwo.|medysyn
-tablet|tabletka|One [tablet] a day.|Jedna tabletka dziennie.|teblet
+pill|tabletka|Take one [pill] a day.|Proszę brać jedną tabletkę dziennie.|pyl
 appointment|wizyta, umówione spotkanie|I have an [appointment] at ten.|Mam wizytę o dziesiątej.|apojntment
 pain|ból|I have a [pain] in my back.|Mam ból pleców.|pejn
 hurt~hurt, hurt|boleć, ranić|My leg [hurts].|Boli mnie noga.|hert
@@ -53,7 +53,7 @@ a cold|przeziębienie|I have [a cold].|Jestem przeziębiona.|e kołld
 fever|gorączka|He has a [fever].|On ma gorączkę.|fiwer
 cough|kaszel|I have a bad [cough].|Mam silny kaszel.|kof
 allergic|uczulony|I am [allergic] to nuts.|Jestem uczulona na orzechy.|alerdżyk
-better|lepiej|I feel [better] today.|Dziś czuję się lepiej.|beder
+better|lepiej|I feel [better] today.|Dziś czuję się lepiej.|beter
 healthy|zdrowy|Fruit is [healthy].|Owoce są zdrowe.|helthi
 emergency|nagły wypadek|Call the [emergency] number.|Zadzwoń pod numer alarmowy.|imerdżensi
 ambulance|karetka|Call an [ambulance]!|Wezwij karetkę!|ambjulans
@@ -65,7 +65,7 @@ addDeck('praca','Praca i szkoła','A2',`
 job|praca, zawód|I have a good [job].|Mam dobrą pracę.|dżob
 office|biuro|I work in an [office].|Pracuję w biurze.|ofys
 teacher|nauczyciel|My daughter is a [teacher].|Moja córka jest nauczycielką.|ticzer
-student|student, uczeń|My son is a [student].|Mój syn jest studentem.|studnt
+student|student, uczeń|My son is a [student].|Mój syn jest studentem.|student
 lesson|lekcja|The [lesson] starts at nine.|Lekcja zaczyna się o dziewiątej.|lesn
 class|klasa, zajęcia|I go to an English [class].|Chodzę na zajęcia z angielskiego.|klas
 homework|praca domowa|I do my [homework] in the evening.|Wieczorem odrabiam pracę domową.|hołmłerk
@@ -115,7 +115,7 @@ beach|plaża|We go to the [beach].|Idziemy na plażę.|bicz
 sea|morze|The [sea] is calm.|Morze jest spokojne.|si
 mountain|góra|We walk in the [mountains].|Chodzimy po górach.|mauntyn
 lake|jezioro|We swim in the [lake].|Pływamy w jeziorze.|lejk
-museum|muzeum|The [museum] is closed.|Muzeum jest zamknięte.|mjuzium
+museum|muzeum|The [museum] is closed.|Muzeum jest zamknięte.|mjuzijem
 tourist|turysta|He is a [tourist].|On jest turystą.|turyst
 guide|przewodnik|The [guide] is very good.|Przewodnik jest bardzo dobry.|gajd
 photo|zdjęcie|Can you take a [photo]?|Możesz zrobić zdjęcie?|fołtoł
@@ -164,7 +164,7 @@ hope|mieć nadzieję|I [hope] you are well.|Mam nadzieję, że masz się dobrze.
 addDeck('uczucia','Uczucia i opisy ludzi','A2',`
 angry|zły, rozgniewany|Why are you [angry]?|Dlaczego jesteś zła?|engri
 afraid|przestraszony|I am [afraid] of dogs.|Boję się psów.|afrejd
-nervous|zdenerwowany|I am [nervous] today.|Jestem dziś zdenerwowana.|nerwys
+nervous|zdenerwowany|I am [nervous] today.|Jestem dziś zdenerwowana.|nerwes
 surprised|zaskoczony, zdziwiony|I am [surprised].|Jestem zaskoczona.|serprajzd
 excited|podekscytowany|I am [excited] about the trip.|Nie mogę się doczekać wycieczki.|eksajtyd
 bored|znudzony|I am [bored].|Nudzę się.|bord
@@ -174,7 +174,7 @@ lonely|samotny|I feel [lonely].|Czuję się samotna.|lołnli
 kind|miły, życzliwy|My neighbor is [kind].|Mój sąsiad jest życzliwy.|kajnd
 friendly|przyjazny|The people are [friendly].|Ludzie są przyjaźni.|frendli
 funny|śmieszny|He is very [funny].|On jest bardzo zabawny.|fani
-clever|mądry|My daughter is [clever].|Moja córka jest mądra.|klewer
+smart|mądry, bystry|My daughter is [smart].|Moja córka jest mądra.|smart
 polite|grzeczny|The boy is [polite].|Chłopiec jest grzeczny.|polajt
 lazy|leniwy|My cat is [lazy].|Mój kot jest leniwy.|lejzi
 strong|silny|He is [strong].|On jest silny.|stron
@@ -192,17 +192,17 @@ look like|wyglądać jak, być podobnym do|She [looks like] her mother.|Ona jest
 
 addDeck('b1','Opinie, plany, marzenia','B1',`
 opinion|opinia|In my [opinion], it is good.|Moim zdaniem to dobre.|opynjen
-agree|zgadzać się|I [agree] with you.|Zgadzam się z tobą.|egri
+agree|zgadzać się|I [agree] with you.|Zgadzam się z tobą.|agri
 disagree|nie zgadzać się|I [disagree] with that.|Nie zgadzam się z tym.|dysegri
 believe|wierzyć, sądzić|I [believe] you.|Wierzę ci.|byliw
 probably|prawdopodobnie|It will [probably] rain.|Prawdopodobnie będzie padać.|probabli
 perhaps|być może|[Perhaps] we can go.|Być może możemy pójść.|perheps
 certainly|na pewno|I will [certainly] come.|Na pewno przyjdę.|sertenli
-important|ważny|Family is [important].|Rodzina jest ważna.|ymportnt
+important|ważny|Family is [important].|Rodzina jest ważna.|ymportent
 possible|możliwy|It is [possible].|To jest możliwe.|posybl
 impossible|niemożliwy|It is [impossible].|To jest niemożliwe.|ympossybl
 problem|problem|I have a [problem].|Mam problem.|problem
-idea|pomysł|That is a good [idea].|To dobry pomysł.|ajdia
+idea|pomysł|That is a good [idea].|To dobry pomysł.|ajdija
 plan|plan, planować|We have a [plan].|Mamy plan.|plan
 future|przyszłość|I think about the [future].|Myślę o przyszłości.|fjuczer
 past|przeszłość|I like to remember the [past].|Lubię wspominać przeszłość.|past
@@ -224,7 +224,7 @@ information|informacja|I need more [information].|Potrzebuję więcej informacji
 reason|powód|What is the [reason]?|Jaki jest powód?|rizn
 result|wynik|The [result] is good.|Wynik jest dobry.|ryzalt
 chance|szansa|This is my [chance].|To moja szansa.|czans
-success|sukces|I wish you [success].|Życzę ci sukcesu.|saksess
+success|sukces|I wish you [success].|Życzę ci sukcesu.|sakses
 mistake|błąd|It is a small [mistake].|To mały błąd.|mystejk
 improve|poprawiać (się)|I want to [improve] my English.|Chcę poprawić swój angielski.|ympruw
 practice|ćwiczyć|I [practice] every day.|Ćwiczę codziennie.|praktys
