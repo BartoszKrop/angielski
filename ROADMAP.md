@@ -46,3 +46,4 @@ Test: `python3 tests/smoke.py`. Struktura plików: `README.md`.
 - [x] 2026-12-23 E13. `[opus]` Obrazki do konkretnych słówek z pierwszych jednostek (dom, jedzenie, ubrania): proste, jednolite rysunki SVG na fiszce.
 - [x] 2026-12-23 E14. `[opus]` Przegląd treści: naturalność zdań, zgodność tłumaczeń, wymowa słówek według zasad u góry. Lista poprawek w commicie.
 - [x] 2026-12-24 E15. Przegląd nauki: nowa kolejność i podział (21 jednostek), osobne zdania do każdej jednostki tylko ze znanych słów, dopisane słówka, dialogi, czytanki, notatki i pytania, poprawki wymowy, tolerancja literówek, powtórka pomyłek na końcu ćwiczenia, rozmówki i „Co odpowiesz?”.
+- [x] 2026-12-24 E16. Rozbudowa przed startem nauki: 30 jednostek (długie podzielone, 5 nowych na B1), wymowa w ścieżce i ekran „Jak czytać wymowę”, trening zaraz po nowych słówkach, słuchanie ze zrozumieniem, mówienie, powtórka poziomu, 14 nowych rysunków. Układ lekcji jest opisany przy `startLesson`.

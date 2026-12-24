@@ -22,6 +22,7 @@ const IC={
   pen:'M4 20h16M6 16l10-10 3 3-10 10H6z',
   ear:'M4 14v-2a8 8 0 0116 0v2M4 14h4v6H4zM16 14h4v6h-4z',
   pairs:'M4 5h7v6H4zM13 13h7v6h-7zM11 8h5v5M13 16H8v-5',
+  mic:'M12 3a3 3 0 00-3 3v5a3 3 0 006 0V6a3 3 0 00-3-3zM6 11a6 6 0 0012 0M12 17v4M9 21h6',
   blocks:'M3 8h7v8H3zM14 8h7v8h-7zM10 12h4',
   gap:'M3 18h18M4 12h3M17 12h3M10 7h4v6h-4z',
   table:'M4 5h16v14H4zM4 10h16M4 14.5h16M10 5v14',
@@ -44,8 +45,8 @@ const IC={
   path:'M5 21V4h11l-1.5 4L16 12H5'
 };
 const ICON_OF={
-  a0:'chat',liczby:'hash',kolory:'cal',ja:'people',dom:'home',jedz:'fork',czas:'sun',cz1:'arrow',cz1b:'arrow',przym:'star',miasto:'pin',pyt:'ask',zak:'bag',cialo:'health',praca:'work',podroz:'camera',cz2:'arrow',uczucia:'heart',b1:'chat',tel:'phone',lacz:'link',my:'star',
-  luki:'gap',pisz:'pen',sluch:'ear',szyk:'blocks',pary:'pairs',rozmowa:'chat',
+  a0:'chat',liczby:'hash',kolory:'cal',ja:'people',rodzina:'heart',dom:'home',rzeczy:'cup',jedz:'bag',rest:'fork',czas:'clock',pogoda:'sun',cz1:'arrow',cz1b:'arrow',przym:'star',miasto:'pin',pyt:'ask',zak:'bag',cialo:'health',praca:'work',podroz:'camera',cz2:'arrow',uczucia:'heart',b1:'chat',tel:'phone',lacz:'link',wspom:'camera',sprawy:'doc',relacje:'people',swiat:'globe',rozwoj:'cap',my:'star',
+  rozumiem:'ear',mow:'mic',zapis:'letters',luki:'gap',pisz:'pen',sluch:'ear',szyk:'blocks',pary:'pairs',rozmowa:'chat',
   slowka:'cards',cwicz:'pen',fiszki:'cards',tlumacz:'swap',gram:'gram',rozmowki:'quote',dialogi:'chat',czytanki:'doc',wymowa:'wave',alfabet:'letters',dzwieki:'ear',slowa:'swap',idiomy:'quote',ustawienia:'gear',sciezka:'path',powtorki:'repeat'
 };
 const iconKey=href=>{const [a,b,c]=href.replace(/^#\//,'').split('/');

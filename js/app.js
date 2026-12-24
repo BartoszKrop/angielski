@@ -20,14 +20,16 @@ let SES=null;
 const nextHref=()=>SES?(SES.i+1<SES.steps.length?SES.steps[SES.i+1]:'koniec'):null;
 const stepBtn=()=>{const n=nextHref();return n?`<a class="btn primary big" href="#/${n}">Dalej →</a>`:'';};
 /* @@CZESCI: stała lista części jednostki; następna jednostka zaczyna się po przejściu wszystkich.
-   Znaczniki w S.seen: g: gramatyka, d: dialog, r: czytanka, t: zdania, l: luki, p: pisanie */
+   Znaczniki w S.seen: g: gramatyka, d: dialog, r: czytanka, w: wymowa, t: zdania, m: mówienie, l: luki, p: pisanie */
 function unitParts(u){
   const title=(list,id)=>(list.find(x=>x.id===id)||{}).title||'';
   const p=[{n:'Słówka',d:`${deckWords(u.deck).length} ${plural(deckWords(u.deck).length)}, poznane: ${deckWords(u.deck).length-newWords(u.deck).length}`,done:!newWords(u.deck).length,href:(newWords(u.deck).length?'fiszki/unit:'+u.id:'fiszki/'+u.deck),step:'fiszki/unit:'+u.id}];
+  if(u.snd){const [k,i]=u.snd.split('/');p.push({n:'Wymowa',d:k==='dzwieki'?SOUNDS[i][0]:k==='alfabet'?'Alfabet i literowanie':'Podobne słowa',done:!!S.seen['w:'+u.snd],href:'wymowa/'+u.snd});}
   [u.gram,u.gram2].filter(Boolean).forEach(g=>p.push({n:'Gramatyka',d:title(GRAMMAR,g),done:!!S.seen['g:'+g],href:'gram/'+g}));
   if(u.dlg)p.push({n:'Dialog',d:title(DLG,u.dlg),done:!!S.seen['d:'+u.dlg],href:'dialogi/'+u.dlg});
   if(u.read)p.push({n:'Czytanka',d:title(READINGS,u.read),done:!!S.seen['r:'+u.read],href:'czytanki/'+u.read});
-  p.push({n:'Zdania do przetłumaczenia',d:'krótkie zdania z poznanych słówek',done:!!S.seen['t:'+u.id],href:'tlumacz/'+u.set+'/'+u.id});
+  p.push({n:'Zdania do przetłumaczenia',d:'krótkie zdania z poznanych słówek',done:!!S.seen['t:'+u.id],href:'tlumacz/'+u.set+'/'+u.id,afterWords:true});
+  p.push({n:'Mówienie',d:'posłuchaj i powiedz na głos',done:!!S.seen['m:'+u.id],href:'cwicz/mow/'+u.id,afterWords:true});
   p.push({n:'Luki w zdaniach',d:'wybierz brakujące słowo',done:!!S.seen['l:'+u.deck],href:'cwicz/luki/'+u.deck,afterWords:true});
   p.push({n:'Pisanie słówek',d:'po polsku → po angielsku',done:!!S.seen['p:'+u.deck],href:'cwicz/pisz/'+u.deck,afterWords:true});
   return p;
@@ -37,31 +39,15 @@ const unitDone=u=>{if(!S.fin[u.id]&&unitParts(u).every(x=>x.done)){S.fin[u.id]=1
 const currentUnit=()=>UNITS.find(u=>!unitDone(u))||null;
 const partText=u=>{const p=unitParts(u),i=p.findIndex(x=>!x.done);return `część ${i<0?p.length:i+1} z ${p.length}`;};
 const seen=key=>{S.seen[key]=1;save();};
-/* postępy sprzed podziału na części: w jednostkach, które są już za nami, nowe rodzaje części liczą się jako zrobione */
-if(!S.parts){
-  const last=UNITS.reduce((m,u,i)=>newWords(u.deck).length<deckWords(u.deck).length?i:m,-1);
-  UNITS.slice(0,Math.max(last,0)).forEach(u=>{if(!newWords(u.deck).length)['t:'+u.id,'l:'+u.deck,'p:'+u.deck].forEach(k=>S.seen[k]=1);});
-  S.parts=1;save();
-}
-/* przebudowa ścieżki 2026-12-24 (inna kolejność, dwie jednostki podzielone, dopisane słówka i części):
-   co było zaliczone według starej listy, zostaje zaliczone */
-if(!S.path2){
-  const OLD=[['u1',['a0'],'byc','powitanie'],['u2',['liczby','kolory'],'an','pogoda'],['u3',['ja'],'mam','poznajemy','r1'],['u4',['dom'],'jest','dom','r2'],['u5',['jedz'],'would','kawiarnia'],['u6',['czas'],'przyim','plany','r3'],['u7',['cz1','cz1b'],'pres'],['u8',['przym'],'przym'],['u9',['miasto'],'rozk','droga','r4'],['u10',['pyt'],'pyt'],['u11',['zak'],'policz','sklep'],['u12',['cialo'],'musze','lekarz'],['u13',['praca'],'cont'],['u14',['podroz'],'past','hotel','r5'],['u15',['cz2'],'past2','lotnisko'],['u16',['uczucia'],'por'],['u17',['b1'],'fut',null,'r6'],['u18',['tel'],'perf','telefon'],['u19',['lacz'],'cond','reklamacja']];
-  OLD.forEach(([id,decks,g,d,r])=>{
-    const words=decks.every(k=>deckWords(k).every(w=>S.srs[w.id]||NEWER.has(w.id)));
-    if(words&&S.seen['g:'+g]&&(!d||S.seen['d:'+d])&&(!r||S.seen['r:'+r])&&['t:'+id,'l:'+decks[0],'p:'+decks[0]].every(k=>S.seen[k])){
-      S.fin[id]=1;if(decks[1])S.fin[id+'b']=1;}
-  });
-  S.path2=1;save();
-}
 /* słówka dopisane do jednostek, które są już za nami: po kilka przy okazji lekcji */
 const extraWords=()=>UNITS.filter(u=>S.fin[u.id]).flatMap(u=>newWords(u.deck));
 function startLesson(){
   const u=currentUnit(),steps=[],fresh=u?newWords(u.deck).length:0;
+  /* układ lekcji: powtórka, nowe słówka, trening tych słówek, jedna część jednostki (dwie, gdy słówka już poznane) */
+  if(!S.seen['w:zapis'])steps.push('wymowa/zapis');
   if(dueWords().length)steps.push('fiszki/due');
-  if(fresh)steps.push('fiszki/unit:'+u.id);else if(extraWords().length)steps.push('fiszki/extra');
-  const part=u&&unitParts(u).slice(1).find(x=>!x.done&&!(x.afterWords&&fresh));
-  if(part)steps.push(part.href);
+  if(fresh)steps.push('fiszki/unit:'+u.id,'cwicz/dzis');else if(extraWords().length)steps.push('fiszki/extra','cwicz/dzis');
+  if(u)unitParts(u).slice(1).filter(x=>!x.done&&!(x.afterWords&&fresh)).slice(0,fresh?1:2).forEach(x=>steps.push(x.href));
   if(!steps.length)steps.push('tlumacz/mix');
   SES={steps,i:0};location.hash='#/'+steps[0];
 }
@@ -147,7 +133,7 @@ const vSciezka=()=>{
     html+=`<li class="sign ${us[0].n<=at?'past':''}"><h2>${LVL[l]}</h2></li>`+us.map(u=>{
       const parts=unitParts(u),n=parts.filter(x=>x.done).length,done=unitDone(u),on=nu&&nu.id===u.id;
       const inner=`<h3>${esc(u.title)}</h3><p>${esc(u.info)}</p>`;
-      return `<li class="${u.n<at?'past':on?'cur':''}"><a class="stop ${on?'card':''}" href="#/jednostka/${u.id}" ${on?'aria-current="step"':''}><span class="no ${done?'done':''}">${done?'✓':u.n}</span><div>${on?`<p class="here">Tu jesteś, ${partText(u)}</p>`:''}${inner}${on?dots(parts):n&&!done?`<p class="here">zrobione ${n} z ${parts.length}</p>`:''}</div></a></li>`;}).join('');
+      return `<li class="${u.n<at?'past':on?'cur':''}"><a class="stop ${on?'card':''}" href="#/jednostka/${u.id}" ${on?'aria-current="step"':''}><span class="no ${done?'done':''}">${done?'✓':u.n}</span><div>${on?`<p class="here">Tu jesteś, ${partText(u)}</p>`:''}${inner}${on?dots(parts):n&&!done?`<p class="here">zrobione ${n} z ${parts.length}</p>`:''}</div></a></li>`;}).join('')+`<li class="${us[us.length-1].n<at?'past':''}"><a class="stop" href="#/cwicz/poziom/${l}"><span class="no">↻</span><div><h3>Powtórka poziomu ${l}</h3><p>15 zadań z całego poziomu</p></div></a></li>`;
   });
   view.innerHTML=html+`<li class="sign end ${nu?'':'past'}"><h2>${svgIc('flag')} Cel: swobodna rozmowa (B1)</h2></li></ol>`;
   if(nu&&nu.n>2)setTimeout(()=>{const c=$('.road .cur');if(c)window.scrollTo(0,c.offsetTop-140);},0);
@@ -155,7 +141,7 @@ const vSciezka=()=>{
 const vJednostka=id=>{
   const u=UNITS.find(x=>x.id===id);if(!u)return go('sciezka');
   const parts=unitParts(u),fresh=newWords(u.deck).length,next=parts.find(x=>!x.done&&!(x.afterWords&&fresh));
-  const PI={'Słówka':'cards','Gramatyka':'gram','Dialog':'chat','Czytanka':'doc','Zdania do przetłumaczenia':'swap','Luki w zdaniach':'gap','Pisanie słówek':'pen'};
+  const PI={'Słówka':'cards','Gramatyka':'gram','Dialog':'chat','Czytanka':'doc','Zdania do przetłumaczenia':'swap','Wymowa':'wave','Mówienie':'mic','Luki w zdaniach':'gap','Pisanie słówek':'pen'};
   view.innerHTML=head(`${u.n}. ${esc(u.title)}`,esc(u.info),'sciezka')+
   (next?`<section class="card lead"><p class="here">${partText(u)[0].toUpperCase()+partText(u).slice(1)}</p><h2>${next.n}</h2><p>${esc(next.d)}</p>${dots(parts)}<a class="btn primary big wide" href="#/${next.href}">${next.n==='Słówka'&&learned(u.deck)?'Uczymy się dalej':'Zaczynamy'}</a></section>`:'<p class="ok big">Jednostka zrobiona.</p>')+
   `<ol class="list parts">${parts.map((x,i)=>`<li><a class="tile ${x.done?'done':''}" href="#/${x.href}"><span class="ti">${svgIc(PI[x.n])}</span><div><h3><span class="nr">${i+1}.</span> ${x.n}</h3><p>${esc(x.d)}</p></div><span class="no small ${x.done?'done':''}">${x.done?'✓':''}</span>${x.done?'<span class="sr">zrobione</span>':''}</a></li>`).join('')}
@@ -197,7 +183,7 @@ const vFiszki=(src='due')=>{
   const back=w=>`<div class="ans">${rev(w)?`${esc(w.en)} ${say(w.en)}${pr(w)}`:esc(w.pl)}</div>${w.forms?`<em>formy: ${esc(w.forms)}</em>`:''}${w.ex?`<p class="exq">${tap(w.ex.replace(/[\[\]]/g,''))} ${say(w.ex)}</p><p class="muted">${esc(w.expl)}</p>`:''}`;
   const draw=()=>{
     if(phase==='learn'){
-      if(i>=learn.length){phase='test';q=shuffle(learn);total=q.length;i=0;shown=false;return draw();}
+      if(i>=learn.length){phase='test';S.fresh=learn.map(w=>w.id);save();q=shuffle(learn);total=q.length;i=0;shown=false;return draw();}
       const w=learn[i];
       view.innerHTML=head('Poznajemy nowe słówka',`${i+1} z ${learn.length}`,up('sciezka'))+`<div class="flash open">${pic(w)}<div class="en">${esc(w.en)} ${say(w.en)}</div>${pr(w)}<hr><div class="ans">${esc(w.pl)}</div>${w.forms?`<em>formy: ${esc(w.forms)}</em>`:''}${w.ex?`<p class="exq">${tap(w.ex.replace(/[\[\]]/g,''))} ${say(w.ex)}</p><p class="muted">${esc(w.expl)}</p>`:''}</div>
       <div class="row"><button class="btn primary big wide" id="nx">${i+1<learn.length?'Dalej':'Sprawdźmy, co zostało w głowie'}</button></div>`;
@@ -257,9 +243,29 @@ function gapOthers(w){
   add(known.filter(x=>x.deck===w.deck));add(known);add(deckWords('a0'));
   return out;
 }
+/* ćwiczenie jednego słówka: hear = ze słuchu, en = po angielsku, gap = luka w zdaniu */
+function others(w,f){
+  const out=[],taken=new Set([fold(f(w))]);
+  const add=ws=>shuffle(ws).forEach(x=>{if(out.length<3&&!taken.has(fold(f(x)))&&!synonyms(w,x)){out.push(f(x));taken.add(fold(f(x)));}});
+  const known=WORDS.filter(x=>S.srs[x.id]);
+  add(known.filter(x=>x.deck===w.deck));add(known);add(deckWords('a0'));
+  return out;
+}
+const hasVoice='speechSynthesis' in window;
+function wordTask({w,t},box,next){
+  const model=`<p class="model">${esc(w.en)} ${say(w.en)}${pr(w)}</p><p class="muted">${esc(w.pl)}</p>`;
+  if(t==='hear'&&hasVoice){
+    choice(box,`Co słyszysz? ${say(w.en)}`,[w.pl,...others(w,x=>x.pl)],w.pl,next,model);setTimeout(()=>speak(w.en),300);
+  }else if(t==='gap'){
+    const ans=gapWord(w);
+    choice(box,`${esc(w.ex.replace(/\[[^\]]+\]/,'_____'))}<br><small class="muted">${esc(w.expl)}</small>`,[ans,...gapOthers(w)],ans,next,`<p class="model">${esc(w.ex.replace(/[\[\]]/g,''))} ${say(w.ex)}</p>`);
+  }else choice(box,`Jak to jest po angielsku?<br><b>${esc(w.pl)}</b>`,[w.en,...others(w,x=>x.en)],w.en,next,model);
+}
 const vCwicz=(kind,deck)=>{
   if(!kind){
     view.innerHTML=head('Ćwiczenia','Wybierz, co chcesz robić. Słówka są z tego, co już poznano.','wiecej')+`<div class="list">
+    ${tile('#/cwicz/rozumiem','Słuchanie','słuchasz zdania i wybierasz, co znaczy')}
+    ${tile('#/cwicz/mow','Mówienie','słuchasz i mówisz na głos')}
     ${tile('#/cwicz/luki','Luki w zdaniach','wybierz brakujące słowo')}
     ${tile('#/cwicz/pisz','Pisanie słówek','po polsku → po angielsku')}
     ${tile('#/cwicz/sluch','Dyktando','słuchasz zdania i je zapisujesz')}
@@ -271,7 +277,41 @@ const vCwicz=(kind,deck)=>{
     ${tile('#/wymowa','Wymowa','alfabet i trudne dźwięki')}</div>`;return;
   }
   const ws=poolWords(deck);
-  if(kind==='luki'){
+  if(kind==='dzis'){
+    /* trening po nowych słówkach: każde dwa razy, za każdym razem inaczej */
+    let f=S.fresh.map(id=>BY_ID[id]).filter(Boolean);if(!f.length)f=shuffle(poolWords()).slice(0,6);
+    const T=['hear','en','gap'];
+    const items=[...shuffle(f).map((w,i)=>({w,t:T[i%2]})),...shuffle(f).map(w=>({w,t:'gap'}))];
+    run('Trening nowych słówek','cwicz',items,wordTask);
+  }else if(kind==='poziom'){
+    const us=UNITS.filter(u=>u.lvl===deck);if(!us.length)return go('sciezka');
+    const T=['hear','en','gap'],items=shuffle(us.flatMap(u=>shuffle(deckWords(u.deck)).slice(0,3))).slice(0,15).map((w,i)=>({w,t:T[i%3]}));
+    run('Powtórka poziomu '+deck,'sciezka',items,wordTask);
+  }else if(kind==='rozumiem'){
+    const ks=knownSent();
+    run('Słuchanie','cwicz',shuffle(ks).slice(0,6),(s,box,next)=>{
+      const opts=[s.pl,...shuffle(ks.filter(x=>x!==s)).slice(0,2).map(x=>x.pl)];
+      choice(box,`Co znaczy to zdanie? ${say(s.en[0])}`,opts,s.pl,next,`<p class="model">${tap(s.en[0])} ${say(s.en[0])}</p>`);
+      $('.prompt',box).insertAdjacentHTML('beforeend',` <button class="btn mini" data-say="${esc(s.en[0])}" data-slow="1">Wolniej</button>`);
+      setTimeout(()=>speak(s.en[0]),300);
+    });
+  }else if(kind==='mow'){
+    const own=deck&&SENT.filter(s=>s.set===deck),items=shuffle(own&&own.length?own:knownSent()).slice(0,5);
+    run('Mówienie','cwicz',items,(s,box,next)=>{
+      const en=s.en[0];
+      box.innerHTML=`<p class="prompt">Posłuchaj i powiedz na głos.</p><p class="big">${tap(en)}</p><p class="muted">${esc(s.pl)}</p><div class="row">${say(en)}<button class="btn" data-say="${esc(en)}" data-slow="1">Wolniej</button></div><div id="heard" role="status"></div><div class="acts">${SR?'<button class="btn primary big wide" id="mic">Powiedz do telefonu</button>':''}<button class="btn ${SR?'':'primary big'} wide" id="ok">${SR?'Dalej bez sprawdzania':'Powiedziane, dalej'}</button></div>`;
+      setTimeout(()=>speak(en),300);
+      $('#ok').onclick=()=>next(true);
+      const m=$('#mic');if(m)m.onclick=()=>{speechSynthesis.cancel();const r=new SR();r.lang=S.accent;m.textContent='Słucham…';m.disabled=true;
+        r.onresult=e=>{const h=e.results[0][0].transcript,b=closest(h,s.en),good=b.score>=.75;
+          if(!$('#heard'))return;
+          $('#heard').innerHTML=`<div class="res ${good?'good':''}"><p class="verdict">${good?'Świetnie, zrozumiale!':'Prawie. Posłuchaj i spróbuj jeszcze raz.'}</p><p><small>Telefon usłyszał</small><br>${b.you||'—'}</p></div>`;
+          $('#ok').textContent='Dalej';if(good)$('#ok').classList.add('primary','big');};
+        r.onerror=()=>toast('Mikrofon nie zadziałał. Można iść dalej bez niego.');
+        r.onend=()=>{if(m.isConnected){m.disabled=false;m.textContent='Powiedz jeszcze raz';}};
+        try{r.start();}catch(e){m.disabled=false;toast('Mikrofon nie zadziałał.');}};
+    },deck&&(()=>seen('m:'+deck)));
+  }else if(kind==='luki'){
     const items=shuffle(ws.filter(w=>/\[/.test(w.ex))).slice(0,8);
     run('Luki w zdaniach','cwicz',items,(w,box,next)=>{
       const ans=gapWord(w),opts=[ans,...gapOthers(w)];
@@ -388,20 +428,27 @@ const vCzytanki=(id,sub)=>{
 /* ================= WYMOWA ================= */
 const spellOut=w=>w.toLowerCase().split('').filter(c=>LETTERSAY[c]).map(c=>(c==='z'&&S.accent==='en-US')?'zee':LETTERSAY[c]).join(', ');
 const vWymowa=(part,nr)=>{
+  const key='w:'+[part,nr].filter(Boolean).join('/');
+  if(part){S.seen[key]=1;save();}
+  /* w lekcji i po wejściu z jednostki: jeden przycisk dalej / powrotu */
+  const nextBtn=SES?`<div class="acts">${stepBtn()}</div>`:FROM?`<div class="acts"><a class="btn primary big wide" href="#/jednostka/${FROM}">Wróć do jednostki</a></div>`:'';
+  if(part==='zapis'){
+    view.innerHTML=head('Jak czytać wymowę','Pod każdym słówkiem jest zapis po polsku. Czytaj go zwyczajnie, jak polskie słowo. Tylko kilka znaków jest innych.',up('wymowa'))+`<ul class="words">${KEYS.map(([k,d,w,p])=>`<li><div>${say(w)}<span><b>${esc(k)}</b> <span class="pr">${esc(w)} = ${esc(p)}</span><br>${esc(d)}</span></div></li>`).join('')}</ul><p class="muted">Zapis jest przybliżony. Najważniejszy jest głos: słuchaj i powtarzaj.</p>${nextBtn}`;return;
+  }
   if(part==='alfabet'){
-    view.innerHTML=head('Alfabet','Dotknij litery, żeby usłyszeć. Pod literą jest jej nazwa po polsku.','wymowa')+`<div class="alpha">${ALPHABET.map(([l,n])=>`<button class="letter" data-spell="${l}"><b>${l}</b><span>${n}</span></button>`).join('')}</div>
-    <section class="card"><h2>Literowanie przez telefon</h2><p class="muted">Wpisz słowo i posłuchaj.</p><div class="row"><input id="sp" placeholder="np. Kowalska" autocapitalize="none" aria-label="Słowo do przeliterowania"><button class="btn primary wide" id="spb">Przeliteruj</button></div></section>`;
+    view.innerHTML=head('Alfabet','Dotknij litery, żeby usłyszeć. Pod literą jest jej nazwa po polsku.',up('wymowa'))+`<div class="alpha">${ALPHABET.map(([l,n])=>`<button class="letter" data-spell="${l}"><b>${l}</b><span>${n}</span></button>`).join('')}</div>
+    <section class="card"><h2>Literowanie przez telefon</h2><p class="muted">Wpisz słowo i posłuchaj.</p><div class="row"><input id="sp" placeholder="np. Kowalska" autocapitalize="none" aria-label="Słowo do przeliterowania"><button class="btn primary wide" id="spb">Przeliteruj</button></div></section>${nextBtn}`;
     $('#spb').onclick=()=>{const w=$('#sp').value.trim();if(w)speak(spellOut(w),true);};return;
   }
   if(part==='dzwieki'){
     const i=Math.min(SOUNDS.length-1,Math.max(0,+nr||0)),s=SOUNDS[i],last=i===SOUNDS.length-1;
-    view.innerHTML=head(esc(s[0]),`Dźwięk ${i+1} z ${SOUNDS.length}`,'wymowa')+`<div class="card"><p>${esc(s[1])}</p><div class="sounds">${s[2].map(x=>{const [w,p]=x.split('|');return `<button class="btn big" data-say="${esc(w)}">${esc(w)} <span class="pr">${esc(p)}</span></button>`;}).join('')}</div></div>
-    <div class="acts"><a class="btn primary big wide" href="#/${last?'wymowa':'wymowa/dzwieki/'+(i+1)}">${last?'Koniec':'Dalej →'}</a>${i?`<div class="cols"><a class="btn" href="#/wymowa/dzwieki/${i-1}">Poprzedni</a></div>`:''}</div>`;return;
+    view.innerHTML=head(esc(s[0]),`Dźwięk ${i+1} z ${SOUNDS.length}`,up('wymowa'))+`<div class="card"><p>${esc(s[1])}</p><div class="sounds">${s[2].map(x=>{const [w,p]=x.split('|');return `<button class="btn big" data-say="${esc(w)}">${esc(w)} <span class="pr">${esc(p)}</span></button>`;}).join('')}</div></div>
+    ${nextBtn||`<div class="acts"><a class="btn primary big wide" href="#/${last?'wymowa':'wymowa/dzwieki/'+(i+1)}">${last?'Koniec':'Dalej →'}</a>${i?`<div class="cols"><a class="btn" href="#/wymowa/dzwieki/${i-1}">Poprzedni</a></div>`:''}</div>`}`;return;
   }
   if(part==='slowa'){
-    view.innerHTML=head('Podobne słowa','Brzmią podobnie, znaczą co innego. Dotknij, żeby posłuchać różnicy.','wymowa')+MINIMAL.map(m=>`<div class="pair2"><button class="btn" data-say="${m[0]}">${m[0]} <span class="pr">${esc(m[1])}</span></button><span>≠</span><button class="btn" data-say="${m[2]}">${m[2]} <span class="pr">${esc(m[3])}</span></button></div>`).join('');return;
+    view.innerHTML=head('Podobne słowa','Brzmią podobnie, znaczą co innego. Dotknij, żeby posłuchać różnicy.',up('wymowa'))+MINIMAL.map(m=>`<div class="pair2"><button class="btn" data-say="${m[0]}">${m[0]} <span class="pr">${esc(m[1])}</span></button><span>≠</span><button class="btn" data-say="${m[2]}">${m[2]} <span class="pr">${esc(m[3])}</span></button></div>`).join('')+nextBtn;return;
   }
-  view.innerHTML=head('Wymowa','Przy każdym słówku w aplikacji jest zapis wymowy po polsku. Tutaj najważniejsze zasady.','wiecej')+`<div class="list">${tile('#/wymowa/alfabet','Alfabet','nazwy liter i literowanie')}${tile('#/wymowa/dzwieki/0','Trudne dźwięki',SOUNDS.length+' dźwięków, po jednym na ekranie')}${tile('#/wymowa/slowa','Podobne słowa','na przykład ship i sheep')}</div>`;
+  view.innerHTML=head('Wymowa','Przy każdym słówku w aplikacji jest zapis wymowy po polsku. Tutaj najważniejsze zasady.','wiecej')+`<div class="list">${tile('#/wymowa/zapis','Jak czytać zapis','co znaczy th, dh, ł')}${tile('#/wymowa/alfabet','Alfabet','nazwy liter i literowanie')}${tile('#/wymowa/dzwieki/0','Trudne dźwięki',SOUNDS.length+' dźwięków, po jednym na ekranie')}${tile('#/wymowa/slowa','Podobne słowa','na przykład ship i sheep')}</div>`;
 };
 const vRozmowki=n=>{
   if(n===undefined){view.innerHTML=head('Rozmówki','Gotowe zdania na różne sytuacje.','wiecej')+`<div class="list">${PHRASES.map(([t,x],i)=>tile('#/rozmowki/'+i,esc(t),lines(x).length+' zdań')).join('')}</div>`;return;}
@@ -424,7 +471,7 @@ const vPowtorki=()=>{
 };
 const MORE=[
   ['Słówka',[['slowka','Wszystkie słówka','listy tematami i szukanie'],['slowka/my','Moje słówka','oznaczone gwiazdką']]],
-  ['Ćwiczenia',[['cwicz','Ćwiczenia','luki, dyktando, pary i inne'],['tlumacz','Tłumaczenie zdań','pisanie po angielsku']]],
+  ['Ćwiczenia',[['cwicz','Ćwiczenia','słuchanie, mówienie, luki i inne'],['tlumacz','Tłumaczenie zdań','pisanie po angielsku']]],
   ['Czytanie i rozmowy',[['rozmowki','Rozmówki','gotowe zdania na różne sytuacje'],['dialogi','Dialogi','rozmowy z życia'],['czytanki','Czytanki','krótkie teksty i pytania'],['idiomy','Zwroty i przysłowia','jak mówią Amerykanie']]],
   ['Zasady',[['gram','Gramatyka',GRAMMAR.length+' krótkich notatek z quizem'],['wymowa','Wymowa','alfabet i trudne dźwięki']]],
   ['Aplikacja',[['ustawienia','Ustawienia','rozmiar tekstu, głos, kopia postępów']]]];

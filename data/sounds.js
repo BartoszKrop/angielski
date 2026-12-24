@@ -15,7 +15,19 @@ window.SOUNDS=[
 ['Końcówka -ing','Czytamy lekko, prawie jak "yn", bez wyraźnego "g": morning (mornyn), meeting (mityn).',['morning|mornyn','meeting|mityn','shopping|szopyn','reading|ridyn']],
 ['Końcówka -ed','Czytamy jako t, d albo id: walked (łokt), played (plejd), wanted (łontyd).',['walked|łokt','played|plejd','wanted|łontyd','visited|wyzytyd']],
 ['Nieme litery','Niektórych liter się nie czyta: know (noł), write (rajt), walk (łok), Wednesday (łenzdej).',['know|noł','write|rajt','walk|łok','island|ajlend']],
-['Akcent w słowie','Zwykle jedna sylaba jest mocniejsza. Po polsku akcent jest na przedostatniej, po angielsku bywa inaczej: hotel (hoł-TEL), doctor (DOK-ter), banana (ba-NA-na).',['hotel|hołtel','doctor|dokter','banana|banana','Wednesday|łenzdej']]
+['Akcent w słowie','Zwykle jedna sylaba jest mocniejsza. Po polsku akcent jest na przedostatniej, po angielsku bywa inaczej: hotel (hoł-TEL), doctor (DOK-ter), banana (ba-NA-na).',['hotel|hołtel','doctor|dokter','banana|banana','Wednesday|łenzdej']],
+['Amerykańskie t w środku','Amerykanie między samogłoskami mówią t bardzo miękko, prawie jak "d". Water brzmi wtedy jak "łoder", better jak "beder". Można mówić zwykłe t, każdy zrozumie, ale warto to rozpoznać ze słuchu.',['water|łoter','better|beter','city|siti','daughter|doter']],
+['Łączenie słów','W zwykłej mowie słowa zlewają się w jedno. Końcówka jednego słowa przechodzi na początek następnego.',['an apple|e-napl','turn on|ter-non','pick up|py-kap','not at all|no-te-tol']],
+['Gonna, wanna, gotta','W szybkiej mowie going to brzmi jak "gona", want to jak "łona", got to jak "gota". Trzeba to rozumieć, ale samemu można mówić pełne formy.',["I'm gonna call you|ajm gona kol ju","I wanna go home|aj łona goł hołm","I gotta go|aj gota goł"]]
+];
+// Jak czytać zapis wymowy: [znak, wyjaśnienie, słowo, wymowa]
+window.KEYS=[
+['th','Język lekko między zębami i dmuchasz, bez głosu. Trochę jak "s" albo "f".','thanks','thenks'],
+['dh','To samo ułożenie języka, ale z głosem. Trochę jak "d" albo "z".','mother','madher'],
+['ł','Zwykłe polskie "ł".','water','łoter'],
+['y','Krótkie "y", lekko w stronę "i".','sister','syster'],
+['h','Lekki oddech, delikatniej niż polskie "ch".','hello','heloł'],
+['r','Miękkie, język niczego nie dotyka.','red','red']
 ];
 window.MINIMAL=[['ship','szyp','sheep','szip'],['full','ful','fool','ful (dłuższe u)'],['bad','bed (szerokie e)','bed','bed'],['cat','ket','cut','kat'],['think','thynk','sink','synk'],['three','thri','tree','tri'],['west','łest','vest','west'],['wine','łajn','vine','wajn'],['hat','het','hot','hot'],['live','lyw','leave','liw'],['bit','byt','beat','bit']];
 // Jak syntezator ma "powiedzieć" nazwę litery (samo "A" czytałby jako "capital A")

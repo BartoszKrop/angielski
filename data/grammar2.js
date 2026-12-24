@@ -46,7 +46,101 @@ body:`<p>Po czasowniku i po słowach takich jak for, with, to używamy innych fo
 <div class="ex">we → Come with <mark>us</mark>. (nami)</div>
 <div class="ex">they → I see <mark>them</mark>. (ich, je)</div>
 <p><b>You</b> i <b>it</b> się nie zmieniają: <i>I love you. I like it.</i></p>`,
-quiz:[['Pomóż mi: Help ___.','me',['me','I','my']],['Znam go: I know ___.','him',['him','he','his']],['This is Ewa. I like ___.','her',['her','she','hers']],['My parents are here. I see ___.','them',['them','they','their']],['Chodź z nami: Come with ___.','us',['us','we','our']],['To dla ciebie: This is for ___.','you',['you','your','yours']]]}
+quiz:[['Pomóż mi: Help ___.','me',['me','I','my']],['Znam go: I know ___.','him',['him','he','his']],['This is Ewa. I like ___.','her',['her','she','hers']],['My parents are here. I see ___.','them',['them','they','their']],['Chodź z nami: Come with ___.','us',['us','we','our']],['To dla ciebie: This is for ___.','you',['you','your','yours']]]},
+
+{id:'ten',title:'Ten, tamten: this, that, these, those',short:'this / these, that / those',
+body:`<p>Liczy się, czy rzecz jest blisko i czy jest jedna.</p>
+<div class="ex"><mark>this</mark> cup (ta filiżanka, tutaj)</div>
+<div class="ex"><mark>these</mark> cups (te filiżanki, tutaj)</div>
+<div class="ex"><mark>that</mark> car (tamten samochód)</div>
+<div class="ex"><mark>those</mark> cars (tamte samochody)</div>
+<p>W pytaniu "Co to jest?" mówimy <i>What is this?</i>, a o kilku rzeczach <i>What are these?</i></p>
+<p>Odpowiadamy: <i>It is a key. They are keys.</i></p>`,
+quiz:[['Ta torba (blisko): ___ bag','this',['this','these','those']],['Te klucze (blisko): ___ keys','these',['these','this','that']],['Tamten pies: ___ dog','that',['that','those','these']],['Tamte książki: ___ books','those',['those','that','this']],['What ___ these?','are',['are','is','do']],['Is ___ your phone?','this',['this','these','those']]]},
+
+{id:'lubic',title:'Lubię: I like, I love, I don\'t like',short:'like + rzecz, like + -ing',
+body:`<p>Po <b>like</b> i <b>love</b> stawiamy rzecz. O rzeczach ogólnie mówimy bez "the".</p>
+<div class="ex">I <mark>like</mark> cheese. (lubię ser)</div>
+<div class="ex">I <mark>love</mark> strawberries. (uwielbiam truskawki)</div>
+<div class="ex">I <mark>don't like</mark> onions. (nie lubię cebuli)</div>
+<p>Gdy lubimy coś robić, dodajemy <b>-ing</b> albo <b>to</b>.</p>
+<div class="ex">I like <mark>reading</mark>. (lubię czytać)</div>
+<div class="ex">I like <mark>to read</mark>. (to samo)</div>
+<p>He, she, it: <i>she <b>likes</b>, he <b>loves</b></i>.</p>`,
+quiz:[['I ___ apples.','like',['like','likes','am like']],['She ___ milk.','likes',['likes','like','liking']],['I ___ like fish.','don\'t',['don\'t','doesn\'t','not']],['I like ___ books.','reading',['reading','read','reads']],['He loves ___ tea.','— (nic)',['— (nic)','the','a']],['___ you like cheese?','Do',['Do','Are','Does']]]},
+
+{id:'czesto',title:'Jak często: always, often, never',short:'miejsce słowa w zdaniu',
+body:`<p>Od najczęściej do nigdy: <b>always, usually, often, sometimes, never</b>.</p>
+<p>Stoją przed czasownikiem.</p>
+<div class="ex">I <mark>always</mark> drink tea.</div>
+<div class="ex">She <mark>often</mark> walks in the park.</div>
+<p>Ale po <b>am, is, are</b>.</p>
+<div class="ex">It is <mark>often</mark> cold in winter.</div>
+<div class="ex">I am <mark>never</mark> late.</div>
+<p><b>Never</b> samo zaprzecza, więc nie dodajemy "don't": <i>I never eat meat.</i></p>`,
+quiz:[['Zawsze piję herbatę: I ___ tea.','always drink',['always drink','drink always','am always drink']],['Nigdy nie jestem spóźniona: I ___ late.','am never',['am never','never am','don\'t never']],['It ___ in winter.','often snows',['often snows','snows often is','is often snows']],['Nigdy nie piję piwa: I ___ beer.','never drink',['never drink','don\'t never drink','drink never']],['She ___ happy.','is always',['is always','always is','does always']],['Czasami pada: ___ it rains.','Sometimes',['Sometimes','Never','Always']]]},
+
+{id:'pastcont',title:'Co się wtedy działo: I was cooking',short:'was / were + -ing',
+body:`<p>Coś trwało w przeszłości, gdy stało się coś innego: <b>was / were + czasownik z -ing</b>.</p>
+<div class="ex">I <mark>was cooking</mark> when she called. (gotowałam, kiedy zadzwoniła)</div>
+<div class="ex">They <mark>were sleeping</mark> at ten. (spali o dziesiątej)</div>
+<p>Długa czynność: was cooking. Krótkie zdarzenie w środku: called.</p>
+<p>Łączymy przez <b>when</b> (kiedy) i <b>while</b> (podczas gdy).</p>
+<div class="ex"><mark>While</mark> I was walking home, it started to rain.</div>`,
+quiz:[['I ___ TV when he came home.','was watching',['was watching','watched','am watching']],['They ___ dinner at seven.','were having',['were having','was having','are have']],['She called while I ___.','was working',['was working','worked','work']],['What ___ you doing yesterday at six?','were',['were','was','did']],['I was sleeping when the phone ___.','rang',['rang','was ringing','rings']],['It ___ raining all day.','was',['was','were','did']]]},
+
+{id:'usedto',title:'Kiedyś było inaczej: used to',short:'I used to live in…',
+body:`<p>O tym, co kiedyś było zwyczajem albo trwało długo, a teraz już nie: <b>used to + czasownik</b>.</p>
+<div class="ex">I <mark>used to</mark> live in a village. (kiedyś mieszkałam na wsi)</div>
+<div class="ex">We <mark>used to</mark> play outside every day.</div>
+<p>Przeczenie i pytanie z <b>did</b>, wtedy bez -d: <b>use to</b>.</p>
+<div class="ex">I <mark>didn't use to</mark> like coffee.</div>
+<div class="ex"><mark>Did</mark> you <mark>use to</mark> have a dog?</div>
+<p>O jednym zdarzeniu mówimy zwykłym Past Simple: <i>I went there once.</i></p>`,
+quiz:[['I ___ live in a village.','used to',['used to','use to','am used']],['She used to ___ long hair.','have',['have','had','having']],['Did you ___ have a pet?','use to',['use to','used to','using to']],['I didn\'t ___ like fish.','use to',['use to','used to','to use']],['Raz, wczoraj: Yesterday I ___ to the store.','went',['went','used to go','go']],['We used to ___ in the lake.','swim',['swim','swam','swimming']]]},
+
+{id:'bierna',title:'Zostało zrobione: strona bierna',short:'is made, was sent',
+body:`<p>Gdy ważne jest, co się stało, a nie kto to zrobił: <b>be + trzecia forma</b>.</p>
+<div class="ex">English <mark>is spoken</mark> here. (mówi się tu po angielsku)</div>
+<div class="ex">The package <mark>was sent</mark> yesterday. (paczka została wysłana)</div>
+<div class="ex">It <mark>will be delivered</mark> tomorrow. (zostanie dostarczona)</div>
+<p>Jeśli chcemy powiedzieć, kto to zrobił, dodajemy <b>by</b>.</p>
+<div class="ex">The house was built <mark>by</mark> my grandfather.</div>`,
+quiz:[['The package ___ sent yesterday.','was',['was','were','did']],['This cheese is ___ in Poland.','made',['made','make','making']],['The house was ___ in 1950.','built',['built','build','building']],['The letters ___ delivered every morning.','are',['are','is','do']],['The book was written ___ a teacher.','by',['by','from','of']],['It will ___ repaired tomorrow.','be',['be','is','been']]]},
+
+{id:'ktory',title:'Który, która: who, which, that',short:'the woman who called',
+body:`<p>Tak łączymy dwa zdania w jedno.</p>
+<p><b>who</b>: o ludziach, <b>which</b>: o rzeczach, <b>that</b>: o jednym i drugim.</p>
+<div class="ex">The woman <mark>who</mark> called is my sister. (kobieta, która dzwoniła)</div>
+<div class="ex">I have a phone <mark>which</mark> is very old.</div>
+<div class="ex">This is the book <mark>that</mark> I like.</div>
+<p><b>where</b>: o miejscach.</p>
+<div class="ex">This is the house <mark>where</mark> I grew up.</div>
+<p>W takich zdaniach nie stawiamy przecinka przed who, which, that.</p>`,
+quiz:[['The man ___ lives here is a doctor.','who',['who','which','where']],['I have a car ___ is very old.','which',['which','who','where']],['This is the town ___ I was born.','where',['where','which','who']],['She is the friend ___ I trust.','that',['that','which','where']],['The cake ___ you made is delicious.','that',['that','who','where']],['I know a woman ___ speaks five languages.','who',['who','which','she']]]},
+
+{id:'mowa',title:'Co ktoś powiedział: she said that…',short:'said, told',
+body:`<p>Gdy powtarzamy czyjeś słowa później, czasownik zwykle cofa się o krok w przeszłość.</p>
+<div class="ex">"I <mark>am</mark> tired." She said that she <mark>was</mark> tired.</div>
+<div class="ex">"I <mark>live</mark> here." He said that he <mark>lived</mark> here.</div>
+<div class="ex">"I <mark>will</mark> call." She said that she <mark>would</mark> call.</div>
+<div class="ex">"I <mark>can</mark> help." He said that he <mark>could</mark> help.</div>
+<p><b>said</b> bez osoby, <b>told</b> z osobą: <i>She <b>said</b> that… She <b>told me</b> that…</i></p>
+<p>Słowo that można opuścić.</p>`,
+quiz:[['She said that she ___ tired.','was',['was','is','be']],['He said that he ___ call me.','would',['would','will','can']],['She ___ me that she was sick.','told',['told','said','say']],['He ___ that he liked the movie.','said',['said','told','tell']],['They said that they ___ help us.','could',['could','can','are']],['Ewa told me that she ___ in Krakow.','lived',['lived','live','living']]]},
+
+{id:'inging',title:'To czy -ing: want to go, enjoy going',short:'dwa czasowniki obok siebie',
+body:`<p>Po jednych czasownikach stoi <b>to</b>, po innych <b>-ing</b>.</p>
+<p>Z <b>to</b>: want, need, decide, hope, promise, plan, learn.</p>
+<div class="ex">I want <mark>to learn</mark> English.</div>
+<div class="ex">We decided <mark>to stay</mark>.</div>
+<p>Z <b>-ing</b>: enjoy, avoid, finish, keep, give up.</p>
+<div class="ex">I enjoy <mark>cooking</mark>.</div>
+<div class="ex">Keep <mark>practicing</mark>!</div>
+<p>Po przyimkach też -ing.</p>
+<div class="ex">Thank you for <mark>helping</mark> me.</div>
+<div class="ex">I look forward to <mark>seeing</mark> you.</div>`,
+quiz:[['I want ___ English.','to learn',['to learn','learning','learn']],['I enjoy ___ to music.','listening',['listening','to listen','listen']],['She decided ___ a new job.','to find',['to find','finding','find']],['Thank you for ___ me.','helping',['helping','to help','help']],['Don\'t give up ___!','trying',['trying','to try','try']],['I look forward to ___ you.','seeing',['seeing','see','saw']]]}
 );
 const MOREQ={
 byc:[['They ___ my friends.','are',['are','is','am']],['It ___ cold today.','is',['is','are','am']],['Nie jestem zmęczona: I am ___ tired.','not',['not','no','don\'t']],['___ he a doctor?','Is',['Is','Are','Am']]],

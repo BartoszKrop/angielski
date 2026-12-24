@@ -97,5 +97,45 @@ pl:`Zaczęłam uczyć się angielskiego w zeszłym roku. Na początku było trud
 W zeszłym tygodniu byłam na lotnisku, kiedy pewna kobieta poprosiła mnie o pomoc. Zgubiła się i nie mówiła po polsku.
 Chociaż byłam zdenerwowana, wyjaśniłam jej drogę po angielsku. Oczywiście zrobiłam kilka błędów, ale ona wszystko zrozumiała!
 Gdybym miała więcej czasu, uczyłabym się dwie godziny dziennie. Ale nawet piętnaście minut wystarczy, jeśli robi się to codziennie.`,
-q:[['Gdzie była rozmowa po angielsku?','na lotnisku',['na lotnisku','w hotelu','w sklepie']],['Dlaczego kobieta prosiła o pomoc?','zgubiła się',['zgubiła się','była chora','nie miała biletu']],['Ile nauki dziennie wystarczy?','piętnaście minut',['piętnaście minut','dwie godziny','cały wieczór']]]}
+q:[['Gdzie była rozmowa po angielsku?','na lotnisku',['na lotnisku','w hotelu','w sklepie']],['Dlaczego kobieta prosiła o pomoc?','zgubiła się',['zgubiła się','była chora','nie miała biletu']],['Ile nauki dziennie wystarczy?','piętnaście minut',['piętnaście minut','dwie godziny','cały wieczór']]]},
+{id:'r11',title:'Kiedy byłam mała',lvl:'B1',
+en:`I was born in a small village in 1976. My parents had a farm, and we used to get up very early to help them.
+We didn't have many toys, but we were never bored. In summer we used to swim in the lake, and in winter we played in the snow.
+One day, while I was walking home from school, I found a small black dog. He was hungry and cold. My father was strict, but he said, "He can stay."
+We called him Max. He lived with us for twelve years. It is still my favorite childhood memory.`,
+pl:`Urodziłam się w małej wsi w 1976 roku. Moi rodzice mieli gospodarstwo i wstawaliśmy bardzo wcześnie, żeby im pomagać.
+Nie mieliśmy wielu zabawek, ale nigdy się nie nudziliśmy. Latem pływaliśmy w jeziorze, a zimą bawiliśmy się na śniegu.
+Pewnego dnia, kiedy wracałam ze szkoły do domu, znalazłam małego czarnego psa. Był głodny i zmarznięty. Tata był surowy, ale powiedział: "Może zostać."
+Nazwaliśmy go Max. Mieszkał z nami dwanaście lat. To wciąż moje ulubione wspomnienie z dzieciństwa.`,
+q:[['Co rodzina robiła latem?','pływała w jeziorze',['pływała w jeziorze','jeździła nad morze','chodziła po górach']],['Kiedy znalazł się pies?','w drodze ze szkoły',['w drodze ze szkoły','podczas zakupów','na wakacjach']],['Jak długo pies był z rodziną?','dwanaście lat',['dwa lata','pięć lat','dwanaście lat']]]},
+{id:'r12',title:'Sąsiad, który nie mówił „dzień dobry”',lvl:'B1',
+en:`When we moved to our new apartment, there was one neighbor who never said hello. His name was Mr. Green. Everyone thought that he was selfish.
+One winter evening our heater was broken, and it was very cold. Someone knocked on the door. It was Mr. Green, with an old heater that he didn't need.
+"I'm sorry that I never say hello," he said. "I don't hear very well, and I'm shy."
+Now he is the neighbor that we trust the most. We often have tea together, and we have a lot in common.`,
+pl:`Kiedy przeprowadziliśmy się do nowego mieszkania, był tam jeden sąsiad, który nigdy nie mówił „dzień dobry”. Nazywał się pan Green. Wszyscy myśleli, że jest samolubny.
+Pewnego zimowego wieczoru nasz grzejnik się zepsuł i było bardzo zimno. Ktoś zapukał do drzwi. To był pan Green ze starym grzejnikiem, którego nie potrzebował.
+„Przepraszam, że nigdy nie mówię »dzień dobry«” powiedział. „Niezbyt dobrze słyszę i jestem nieśmiały.”
+Teraz to sąsiad, któremu ufamy najbardziej. Często pijemy razem herbatę i mamy ze sobą dużo wspólnego.`,
+q:[['Co myśleli ludzie o panu Greenie?','że jest samolubny',['że jest samolubny','że jest zabawny','że jest bogaty']],['Co przyniósł pan Green?','grzejnik',['grzejnik','herbatę','ciasto']],['Dlaczego nie mówił „dzień dobry”?','źle słyszy i jest nieśmiały',['źle słyszy i jest nieśmiały','nie lubił sąsiadów','nie mówił po angielsku']]]},
+{id:'r13',title:'Czysta rzeka',lvl:'B1',
+en:`Ten years ago the river in our town was full of garbage. According to an old newspaper article, there were no fish in it.
+Then a teacher from our school said that we could change it. Every Saturday she cleaned the river with her students. At first people laughed, but later many of them came to help.
+Last week I read a new article. It said that the water was clean and that the fish were back.
+The teacher is retired now. When a reporter asked her about it, she said, "I only started. The town did the rest."`,
+pl:`Dziesięć lat temu rzeka w naszym mieście była pełna śmieci. Według starego artykułu z gazety nie było w niej ryb.
+Wtedy nauczycielka z naszej szkoły powiedziała, że możemy to zmienić. W każdą sobotę sprzątała rzekę ze swoimi uczniami. Na początku ludzie się śmiali, ale później wielu z nich przyszło pomóc.
+W zeszłym tygodniu przeczytałam nowy artykuł. Napisano w nim, że woda jest czysta i że ryby wróciły.
+Nauczycielka jest teraz na emeryturze. Kiedy reporter zapytał ją o to, powiedziała: "Ja tylko zaczęłam. Resztę zrobiło miasto."`,
+q:[['Jaka była rzeka dziesięć lat temu?','pełna śmieci',['pełna śmieci','pełna ryb','bardzo czysta']],['Kto zaczął sprzątać rzekę?','nauczycielka z uczniami',['nauczycielka z uczniami','reporter','rząd']],['Co napisano w nowym artykule?','że ryby wróciły',['że ryby wróciły','że była powódź','że szkoła jest zamknięta']]]},
+{id:'r14',title:'Nigdy nie jest za późno',lvl:'B1',
+en:`Many people think that learning a language is only for the young. In fact, adults have some advantages. They know how to work hard, and they know why they are learning.
+Of course, there are challenges. It is easy to forget new words, and it is normal to be afraid of speaking. On the other hand, a small habit can change a lot. If you learn six words a day, you will know more than two thousand after a year!
+The most important thing is to keep going. Don't avoid making mistakes, because mistakes show that you are trying.
+So the next time someone asks you a question in English, don't give up. Smile, take your time, and answer.`,
+pl:`Wiele osób myśli, że nauka języka jest tylko dla młodych. Tak naprawdę dorośli mają pewne zalety. Wiedzą, jak ciężko pracować, i wiedzą, dlaczego się uczą.
+Oczywiście są też wyzwania. Łatwo zapomnieć nowe słowa i to normalne, że człowiek boi się mówić. Z drugiej strony mały nawyk może dużo zmienić. Jeśli uczysz się sześciu słów dziennie, po roku będziesz znać ponad dwa tysiące!
+Najważniejsze to nie przestawać. Nie unikaj robienia błędów, bo błędy pokazują, że próbujesz.
+Więc kiedy następnym razem ktoś zada ci pytanie po angielsku, nie poddawaj się. Uśmiechnij się, nie spiesz się i odpowiedz.`,
+q:[['Jaką zaletę mają dorośli?','wiedzą, dlaczego się uczą',['wiedzą, dlaczego się uczą','mają więcej czasu','nigdy nie zapominają']],['Ile słów to sześć dziennie przez rok?','ponad dwa tysiące',['około pięciuset','ponad dwa tysiące','dziesięć tysięcy']],['Co pokazują błędy?','że próbujesz',['że próbujesz','że trzeba przestać','że tekst jest za trudny']]]}
 ];

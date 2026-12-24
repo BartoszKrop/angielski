@@ -9,9 +9,8 @@ Działa w przeglądarce, na telefonie można ją dodać do ekranu głównego (PW
 - `index.html` strona, `css/style.css` wygląd, `manifest.webmanifest` i `icons/` instalacja na ekranie głównym
 - `sw.js` praca bez internetu; `V` to numer wersji, `FILES` to lista plików do zapisania
 - `js/core.js` silnik (dane, zapis postępów, powtórki, mowa, porównywanie odpowiedzi), `js/app.js` ekrany, `js/profile.js` klucz zapisu (jedna osoba, bez logowania)
-- `data/path.js` ścieżka: 21 jednostek, każda ma słówka, notatkę gramatyczną, zdania, dialog i często czytankę
-- `data/vocab*.js` słówka, format linii: `angielski~formy|polski|Zdanie z [słowem].|tłumaczenie|wymowa po polsku`
-- `data/vocab4.js` słówka dopisane później, wstawiane w środek talii (`addWords`)
+- `data/path.js` ścieżka: 30 jednostek, każda ma słówka, zwykle wymowę, notatkę gramatyczną, zdania, dialog i często czytankę
+- `data/vocab1-4.js` słówka poziomami A0, A1, A2, B1 (kolejność w talii = kolejność nauki), format linii: `angielski~formy|polski|Zdanie z [słowem].|tłumaczenie|wymowa po polsku`
 - `data/obrazki.js` rysunki SVG na fiszkach (znacznik `@@OBRAZKI`), `js/ikony.js` ikony list
 - `data/sentences.js` zdania do tłumaczenia, osobny zestaw dla każdej jednostki, `data/dialogs.js` dialogi (rola użytkownika: `You`)
 - `data/grammar.js` i `data/grammar2.js` notatki z quizami, `data/readings.js` czytanki, `data/sounds.js` wymowa

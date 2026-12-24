@@ -223,3 +223,99 @@ You|Not yet. Oh, wait. It's her!|Jeszcze nie. O, poczekaj. To ona!
 Emma|And?|I co?
 You|She passed! I'm so proud of her!|Zdała! Jestem z niej taka dumna!
 `);
+
+addDlg('skad','Skąd jesteś?','Na kursie',`
+Tom|Hi! My name is Tom. And you?|Cześć! Mam na imię Tom. A ty?
+You|Hi, Tom. I'm Anna. Nice to meet you.|Cześć, Tom. Jestem Anna. Miło cię poznać.
+Tom|Are you from Poland?|Jesteś z Polski?
+You|Yes, I am. I'm from Krakow. And you?|Tak. Jestem z Krakowa. A ty?
+Tom|I'm English. I'm from London. And who is she?|Jestem Anglikiem. Jestem z Londynu. A kim jest ona?
+You|She is my friend. Her name is Ewa.|To moja przyjaciółka. Ma na imię Ewa.
+Tom|Hello, Ewa! Nice to meet you!|Cześć, Ewa! Miło cię poznać!
+`);
+
+addDlg('okulary','Gdzie są moje okulary?','W domu',`
+You|Where are my glasses?|Gdzie są moje okulary?
+Marek|Are these your glasses?|Czy to są twoje okulary?
+You|No, those are your glasses!|Nie, tamte są twoje!
+Marek|Is this your bag?|Czy to jest twoja torba?
+You|Yes, it is. But there is only a phone and a key in it.|Tak. Ale jest w niej tylko telefon i klucz.
+Marek|Look under the book.|Spójrz pod książkę.
+You|Here they are! Thank you!|Tu są! Dziękuję!
+`);
+
+addDlg('lista','Co mamy kupić?','W kuchni',`
+Marek|I'm going to the store. What do we need?|Idę do sklepu. Czego potrzebujemy?
+You|We need bread, butter and eggs.|Potrzebujemy chleba, masła i jajek.
+Marek|Do you want some fruit?|Chcesz jakieś owoce?
+You|Yes, please. I love strawberries.|Tak, poproszę. Uwielbiam truskawki.
+Marek|And vegetables?|A warzywa?
+You|Tomatoes and carrots. But no onions! I don't like onions.|Pomidory i marchewki. Ale bez cebuli! Nie lubię cebuli.
+Marek|OK. And chocolate?|Dobrze. A czekolada?
+You|Of course!|Oczywiście!
+`);
+
+addDlg('godzina','Która jest godzina?','Na przystanku',`
+Woman|Excuse me, what time is it?|Przepraszam, która jest godzina?
+You|It's half past eight.|Jest wpół do dziewiątej.
+Woman|Oh no, I'm late! When is the next bus?|O nie, jestem spóźniona! Kiedy jest następny autobus?
+You|In ten minutes, at eight forty.|Za dziesięć minut, o ósmej czterdzieści.
+Woman|Thank you. I have a doctor's appointment at nine.|Dziękuję. O dziewiątej mam wizytę u lekarza.
+You|Don't worry. You have time.|Proszę się nie martwić. Ma pani czas.
+`);
+
+addDlg('wspomnienia','Stare zdjęcia','Przy albumie',`
+Emma|Who is this little girl in the photo?|Kim jest ta mała dziewczynka na zdjęciu?
+You|That's me! I was five. We were visiting my grandparents.|To ja! Miałam pięć lat. Byliśmy z wizytą u dziadków.
+Emma|Did they live in a village?|Mieszkali na wsi?
+You|Yes, they used to have a small farm with horses.|Tak, mieli kiedyś małe gospodarstwo z końmi.
+Emma|And what were you doing here? You look dirty!|A co tu robiłaś? Jesteś cała brudna!
+You|I was playing in the garden when suddenly it started to rain.|Bawiłam się w ogrodzie, kiedy nagle zaczęło padać.
+Emma|What a lovely memory!|Jakie cudowne wspomnienie!
+You|Yes. Life used to be so simple.|Tak. Życie było kiedyś takie proste.
+`);
+
+addDlg('paczka','Gdzie jest moja paczka?','Przez telefon',`
+Agent|Customer service, good morning. How can I help you?|Obsługa klienta, dzień dobry. W czym mogę pomóc?
+You|Good morning. My package was sent a week ago, but it hasn't arrived.|Dzień dobry. Moja paczka została wysłana tydzień temu, ale nie dotarła.
+Agent|I'm sorry about that. What is your order number?|Przykro mi. Jaki jest numer zamówienia?
+You|It's four, seven, one, nine.|Cztery, siedem, jeden, dziewięć.
+Agent|I see. It was delivered to the wrong address.|Rozumiem. Została dostarczona pod zły adres.
+You|Can I get a refund?|Czy mogę dostać zwrot pieniędzy?
+Agent|Of course, or we can send a new one today.|Oczywiście, albo możemy dziś wysłać nową.
+You|A new one, please. When will it be delivered?|Poproszę nową. Kiedy zostanie dostarczona?
+Agent|On Thursday, before noon.|W czwartek, przed południem.
+`);
+
+addDlg('przyjaciolka','O przyjaźni','Na spacerze',`
+Emma|Who was the woman who called you?|Kim była ta kobieta, która do ciebie dzwoniła?
+You|That was Ewa. We have known each other for thirty years.|To była Ewa. Znamy się od trzydziestu lat.
+Emma|Wow! What is she like?|Wow! Jaka ona jest?
+You|She's generous and very talkative. She's the person that I trust the most.|Jest hojna i bardzo gadatliwa. To osoba, której ufam najbardziej.
+Emma|Do you ever argue?|Kłócicie się czasem?
+You|Sometimes, but we always apologize.|Czasami, ale zawsze się przepraszamy.
+Emma|You're lucky to have a friend like that.|Masz szczęście, że masz taką przyjaciółkę.
+You|I know. We support each other.|Wiem. Wspieramy się nawzajem.
+`);
+
+addDlg('wiadomosci','Słyszałaś wiadomości?','Przy śniadaniu',`
+Marek|Did you hear the news? There was a big storm last night.|Słyszałaś wiadomości? W nocy była wielka burza.
+You|Yes, Ewa said that many trees fell down.|Tak, Ewa mówiła, że przewróciło się dużo drzew.
+Marek|According to the newspaper, there is no electricity in five villages.|Według gazety w pięciu wsiach nie ma prądu.
+You|That's terrible. Is the river safe?|To okropne. Czy rzeka jest bezpieczna?
+Marek|They said that there was no flood.|Powiedzieli, że nie było powodzi.
+You|Good. I told Ewa that she could stay with us.|To dobrze. Powiedziałam Ewie, że może u nas zostać.
+Marek|Great idea. What did she say?|Świetny pomysł. Co powiedziała?
+You|She said that she would call us later.|Powiedziała, że później do nas zadzwoni.
+`);
+
+addDlg('nauka','Twój angielski jest świetny!','Na przyjęciu',`
+Emma|Anna, your English is so much better!|Anno, mówisz po angielsku o wiele lepiej!
+You|Thank you! It seems that practicing every day really works.|Dziękuję! Wygląda na to, że codzienne ćwiczenie naprawdę działa.
+Emma|What was the most difficult thing?|Co było najtrudniejsze?
+You|Speaking. I was afraid of making mistakes.|Mówienie. Bałam się robić błędy.
+Emma|And now?|A teraz?
+You|Now I enjoy talking to people. In fact, I'm looking forward to my next trip.|Teraz lubię rozmawiać z ludźmi. Tak naprawdę to już się cieszę na następną podróż.
+Emma|Did you ever want to give up?|Chciałaś kiedyś zrezygnować?
+You|Yes, but I kept learning. And now I can talk to you!|Tak, ale uczyłam się dalej. I teraz mogę z tobą rozmawiać!
+`);

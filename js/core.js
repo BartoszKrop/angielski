@@ -11,13 +11,6 @@ const DAY=864e5;
 
 /* ---------- treść ---------- */
 const WORDS=[],BY_ID={};
-/* dopisane słówka (data/vocab4.js) wchodzą w środek talii, po podanym haśle */
-const NEWER=new Set();
-ADDED.forEach(({deck,after,text})=>{
-  const d=VOCAB.find(x=>x.id===deck),L=d.text.trim().split('\n'),i=L.findIndex(l=>l.split(/[~|]/)[0]===after);
-  const add=text.trim().split('\n');add.forEach(l=>NEWER.add(deck+':'+l.split(/[~|]/)[0]));
-  L.splice(i<0?L.length:i+1,0,...add);d.text=L.join('\n');
-});
 VOCAB.forEach(deck=>lines(deck.text).forEach(([en,pl,ex,expl,pron])=>{
   const [head,forms]=en.split('~');
   const w={id:deck.id+':'+head,deck:deck.id,en:head,forms:forms||'',pl,ex:ex||'',expl:expl||'',pron:pron||''};
@@ -33,7 +26,7 @@ const deckInfo=id=>VOCAB.find(d=>d.id===id);
 
 /* ---------- zapis postępów ---------- */
 const KEY=PKEY||'angielski.guest';
-const DEFAULT={srs:{},days:{},met:{},goal:20,rate:0.85,accent:'en-US',fs:2,newN:6,showPron:true,rev:false,seen:{},stars:{},mistakes:[],fin:{}};
+const DEFAULT={srs:{},days:{},met:{},goal:20,rate:0.85,accent:'en-US',fs:2,newN:6,showPron:true,rev:false,fresh:[],seen:{},stars:{},mistakes:[],fin:{}};
 let S;
 try{S=Object.assign(structuredClone(DEFAULT),JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){S=structuredClone(DEFAULT);}
 let storageOk=true;
@@ -42,9 +35,7 @@ const applyFs=()=>{document.documentElement.style.fontSize=[16,18,21,24][S.fs]+'
 
 /* ---------- powtórki (uproszczone SM-2): 0 = nie wiem, 2 = wiem ---------- */
 /* hasła, które zmieniły zapis: przenosimy postępy i gwiazdki na nowe id */
-const RENAMED={'miasto:straight on':'miasto:straight ahead','praca:sport':'praca:sports','miasto:opposite':'miasto:across from','uczucia:clever':'uczucia:smart','cialo:tablet':'cialo:pill','a0:Mr':'a0:Mr.','a0:Mrs':'a0:Mrs.'};
-/* talie podzielone na dwie: miesiące i kolory były w „liczby”, połowa czasowników w „cz1” */
-[['liczby','kolory'],['cz1','cz1b']].forEach(([a,b])=>WORDS.filter(w=>w.deck===b).forEach(w=>RENAMED[a+':'+w.en]=b+':'+w.en));
+const RENAMED={};
 Object.entries(RENAMED).forEach(([a,b])=>['srs','stars'].forEach(k=>{if(S[k][a]){S[k][b]??=S[k][a];delete S[k][a];}}));
 const allWords=()=>WORDS;
 const deckWords=id=>id==='all'?WORDS:id==='my'?WORDS.filter(w=>S.stars[w.id]):WORDS.filter(w=>w.deck===id);

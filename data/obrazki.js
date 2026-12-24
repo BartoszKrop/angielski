@@ -3,6 +3,20 @@
    Zapis: "kolor kształt;kolor kształt", kształt to ścieżka SVG albo o cx cy r (koło), e cx cy rx ry (elipsa), r x y szer wys zaokrąglenie.
    Kolory: a morski, b piaskowy, c czerwony, y żółty, g zielony, n brązowy, w biały, s szary, x bez wypełnienia */
 const DRAW={
+tree:'n r 28 38 8 20 1;g o 32 24 18;x M14 58h36',
+flower:'x M32 34v24;g M32 50c8-10 14-8 16-8c-2 8-8 12-16 10z;c o 32 11 7;c o 42 19 7;c o 38 30 7;c o 26 30 7;c o 22 19 7;y o 32 21 6',
+umbrella:'c M8 32a24 24 0 0148 0c-4-4-8-4-12 0c-4-4-8-4-12 0c-4-4-8-4-12 0c-4-4-8-4-12 0z;x M32 32v20a5 5 0 0010 0;x M32 4v4',
+carrot:'c M20 22c8-6 16-6 24 0L32 60z;g M32 20C26 14 26 8 28 4c4 4 5 8 4 16z;g M32 20c2-8 6-12 12-14c0 6-4 12-12 14z;x M26 34h7M31 44h6',
+lemon:'y M6 32c4 0 6-4 10-9c8-10 24-10 32 0c4 5 6 9 10 9c-4 0-6 4-10 9c-8 10-24 10-32 0c-4-5-6-9-10-9z;x M22 26c4-5 9-6 13-6',
+strawberry:'c M12 22c8-8 32-8 40 0c4 14-10 30-20 36C22 52 8 36 12 22z;g M20 16c6 6 18 6 24 0c-4-4-8-2-12-8c-4 6-8 4-12 8z;x M24 30v2M32 28v2M40 30v2M28 40v2M36 40v2',
+glass:'w M18 10h28l-4 46H22z;a M20 26h24l-3 27H23z',
+mirror:'n e 32 28 19 24;w e 32 28 14 19;x M26 24l8-8M28 32l12-12;n M22 54h20v5H22z',
+desk:'n r 6 26 52 7 1;b r 38 33 16 14 1;x M10 33v25M54 47v11M38 47v11M43 40h6;a r 16 12 20 14 2',
+'ice cream':'c o 32 20 13;w o 23 27 9;y o 41 27 9;n M18 32h28L32 60z;x M25 38l12 12M39 38L27 50',
+sandwich:'b M8 24c0-12 48-12 48 0z;g M6 24c5 7 9 0 13 4s8-3 13 0s8 3 13 0s8 3 13-4z;y r 10 32 44 6 1;c r 10 38 44 5 1;b r 8 43 48 10 4',
+skirt:'c M20 12h24l12 42H8z;n r 20 8 24 6 1;x M26 18l-6 34M38 18l6 34M32 18v34',
+sweater:'a M22 10L8 22l4 26h8V32v24h24V32v16h8l4-26l-14-12c-4 6-16 6-20 0z;x M20 50h24',
+socks:'c M22 6h16v30l-4 6c-8 10-22 14-24 6c-1-5 6-7 9-11l3-3z;w r 21 6 18 8 2;x M16 48c5 0 10-3 12-8',
 house:'b M12 30h40v26H12z;c M6 32L32 10l26 22z;n r 27 40 11 16 0;a r 16 38 8 8 0;a r 41 38 8 8 0',
 apartment:'b r 14 8 36 48 2;a r 20 14 8 8 0;a r 36 14 8 8 0;a r 20 28 8 8 0;a r 36 28 8 8 0;n r 27 42 10 14 0;x M8 56h48',
 kitchen:'s r 10 26 44 30 2;w r 16 34 18 16 2;x M40 34v16;c M16 26v-8h16v8z;x M12 18h24;a o 44 21 5;x M49 21h6',
@@ -91,7 +105,7 @@ receipt:'w M16 6h32v52l-5-4-5 4-6-4-6 4-5-4-5 4z;x M23 18h18M23 26h18M23 34h11',
 baby:'b o 32 34 21;x M24 33v2M40 33v2M26 43q6 5 12 0M32 13q6-6 8 0-1 5-6 3',
 };
 /* słówko (id = zestaw:hasło) -> nazwa rysunku; to samo hasło w innym zestawie dostaje ten sam rysunek */
-const PIC_DECKS=new Set(['a0','ja','dom','jedz','czas','miasto','zak','podroz','tel']);
+const PIC_DECKS=new Set(['a0','ja','rodzina','dom','rzeczy','jedz','rest','czas','pogoda','miasto','zak','podroz','tel']);
 const PICS={};
 function pic(w){
   const d=PIC_DECKS.has(w.deck)&&DRAW[w.en]; if(!d)return '';

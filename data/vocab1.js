@@ -1,5 +1,5 @@
+// Słówka poziomami: vocab1 = A0, vocab2 = A1, vocab3 = A2, vocab4 = B1. Kolejność w talii = kolejność nauki.
 // Format linii: angielski~formy nieregularne|polski|przykład z [luką]|tłumaczenie przykładu|wymowa po polsku
-// (pola w kodzie: en/pl/ex/expl/pron)
 window.VOCAB = window.VOCAB || [];
 const addDeck = (id, name, icon, text) => VOCAB.push({id, name, icon, text});
 
@@ -7,12 +7,14 @@ addDeck('a0','Pierwsze słowa','A0',`
 hello|cześć, dzień dobry|[Hello], my name is Anna.|Dzień dobry, mam na imię Anna.|heloł
 hi|cześć (swobodnie)|[Hi]! How are you?|Cześć! Jak się masz?|haj
 goodbye|do widzenia|[Goodbye], see you tomorrow.|Do widzenia, do zobaczenia jutro.|gudbaj
+bye|pa, cześć (na pożegnanie)|[Bye], see you soon!|Pa, do zobaczenia wkrótce!|baj
 good morning|dzień dobry (rano)|[Good morning], Tom!|Dzień dobry, Tom!|gud mornyn
 good evening|dobry wieczór|[Good evening], everyone.|Dobry wieczór wszystkim.|gud iwnyn
 good night|dobranoc|[Good night], sleep well.|Dobranoc, śpij dobrze.|gud najt
 please|proszę|Water, [please].|Wodę, proszę.|pliz
 thank you|dziękuję|[Thank you] very much.|Dziękuję bardzo.|thenk ju
 thanks|dzięki|[Thanks] for your help.|Dzięki za pomoc.|thenks
+you're welcome|proszę bardzo (odpowiedź na „dziękuję”)|Thank you! [You're welcome].|Dziękuję! Proszę bardzo.|jor łelkam
 sorry|przepraszam, przykro mi|I am [sorry].|Przepraszam.|sori
 excuse me|przepraszam (zwrócenie uwagi)|[Excuse me], where is the restroom?|Przepraszam, gdzie jest toaleta?|ekskjuz mi
 yes|tak|[Yes], I can.|Tak, mogę.|jes
@@ -50,10 +52,21 @@ nine|dziewięć|The bus comes at [nine].|Autobus przyjeżdża o dziewiątej.|naj
 ten|dziesięć|I have [ten] minutes.|Mam dziesięć minut.|ten
 eleven|jedenaście|He is [eleven] years old.|On ma jedenaście lat.|ilewn
 twelve|dwanaście|There are [twelve] eggs in the box.|W pudełku jest dwanaście jajek.|tłelw
+thirteen|trzynaście|The girl is [thirteen].|Dziewczynka ma trzynaście lat.|thertin
+fourteen|czternaście|Two weeks is [fourteen] days.|Dwa tygodnie to czternaście dni.|fortin
 fifteen|piętnaście|It costs [fifteen] dollars.|To kosztuje piętnaście dolarów.|fyftin
+sixteen|szesnaście|My room is number [sixteen].|Mój pokój ma numer szesnaście.|sykstin
+seventeen|siedemnaście|He is [seventeen] years old.|On ma siedemnaście lat.|sewntin
+eighteen|osiemnaście|My daughter is [eighteen].|Moja córka ma osiemnaście lat.|ejtin
+nineteen|dziewiętnaście|I have [nineteen] books.|Mam dziewiętnaście książek.|najntin
 twenty|dwadzieścia|I have [twenty] dollars.|Mam dwadzieścia dolarów.|tłenti
 thirty|trzydzieści|She is [thirty] years old.|Ona ma trzydzieści lat.|therti
+forty|czterdzieści|My husband is [forty].|Mój mąż ma czterdzieści lat.|forti
 fifty|pięćdziesiąt|My mother is [fifty] now.|Moja mama ma teraz pięćdziesiąt lat.|fifti
+sixty|sześćdziesiąt|One hour is [sixty] minutes.|Godzina to sześćdziesiąt minut.|syksti
+seventy|siedemdziesiąt|My father is [seventy].|Mój tata ma siedemdziesiąt lat.|sewnti
+eighty|osiemdziesiąt|It costs [eighty] dollars.|To kosztuje osiemdziesiąt dolarów.|ejti
+ninety|dziewięćdziesiąt|My grandmother is [ninety].|Moja babcia ma dziewięćdziesiąt lat.|najnti
 hundred|sto|One [hundred] percent.|Sto procent.|handred
 thousand|tysiąc|It costs a [thousand] dollars.|To kosztuje tysiąc dolarów.|thauzend
 Monday|poniedziałek|I work on [Monday].|W poniedziałek pracuję.|mandej
@@ -65,32 +78,7 @@ Saturday|sobota|We rest on [Saturday].|W sobotę odpoczywamy.|saterdej
 Sunday|niedziela|We visit family on [Sunday].|W niedzielę odwiedzamy rodzinę.|sandej
 `);
 
-addDeck('kolory','Miesiące i kolory','A1',`
-January|styczeń|It is cold in [January].|W styczniu jest zimno.|dżenjueri
-February|luty|[February] is short.|Luty jest krótki.|februeri
-March|marzec|Spring starts in [March].|Wiosna zaczyna się w marcu.|marcz
-April|kwiecień|[April] is rainy.|Kwiecień jest deszczowy.|ejpryl
-May|maj|My birthday is in [May].|Moje urodziny są w maju.|mej
-June|czerwiec|We often travel in [June].|W czerwcu często podróżujemy.|dżun
-July|lipiec|[July] is hot.|Lipiec jest upalny.|dżulaj
-August|sierpień|We go to the beach in [August].|W sierpniu jeździmy na plażę.|ogest
-September|wrzesień|School starts in [September].|Szkoła zaczyna się we wrześniu.|september
-October|październik|[October] is golden.|Październik jest złoty.|oktołber
-November|listopad|[November] is gray.|Listopad jest szary.|nołwember
-December|grudzień|Christmas is in [December].|Boże Narodzenie jest w grudniu.|dysember
-red|czerwony|I like the [red] dress.|Lubię czerwoną sukienkę.|red
-blue|niebieski|The sky is [blue].|Niebo jest niebieskie.|blu
-green|zielony|The garden is [green].|Ogród jest zielony.|grin
-yellow|żółty|I have a [yellow] bag.|Mam żółtą torbę.|jeloł
-black|czarny|My coat is [black].|Mój płaszcz jest czarny.|blek
-white|biały|The wall is [white].|Ściana jest biała.|łajt
-brown|brązowy|The dog is [brown].|Pies jest brązowy.|braun
-gray|szary|It is a [gray] day.|To szary dzień.|grej
-orange|pomarańczowy|The sun is [orange].|Słońce jest pomarańczowe.|oryndż
-pink|różowy|She likes [pink] flowers.|Ona lubi różowe kwiaty.|pynk
-`);
-
-addDeck('ja','Ja i moja rodzina','A0',`
+addDeck('ja','O mnie i innych ludziach','A0',`
 I|ja|[I] am from Poland.|Jestem z Polski.|aj
 you|ty, wy, pan, pani|How are [you]?|Jak się masz?|ju
 he|on|[He] is my husband.|On jest moim mężem.|hi
@@ -99,7 +87,28 @@ we|my|[We] live in Warsaw.|Mieszkamy w Warszawie.|łi
 they|oni, one|[They] are my friends.|Oni są moimi przyjaciółmi.|dhej
 my|mój, moja|This is [my] son.|To jest mój syn.|maj
 your|twój, wasz, pański|What is [your] name?|Jak masz na imię?|jor
+his|jego|This is [his] car.|To jest jego samochód.|hyz
+her|jej, ją|What is [her] name?|Jak ona ma na imię?|her
+our|nasz, nasza|This is [our] house.|To jest nasz dom.|auer
+their|ich|[Their] son is five.|Ich syn ma pięć lat.|dher
 name|imię|My [name] is Ewa.|Mam na imię Ewa.|nejm
+friend~friends|przyjaciel, przyjaciółka|She is my best [friend].|Ona jest moją najlepszą przyjaciółką.|frend
+neighbor|sąsiad, sąsiadka|My [neighbor] is nice.|Mój sąsiad jest miły.|nejbor
+man~men|mężczyzna|That [man] is my uncle.|Ten mężczyzna to mój wujek.|men
+woman~women|kobieta|That [woman] is my aunt.|Ta kobieta to moja ciocia.|łumen
+people|ludzie|There are many [people] here.|Jest tu dużo ludzi.|pipl
+boy|chłopiec|The [boy] plays outside.|Chłopiec bawi się na dworze.|boj
+girl|dziewczynka|The [girl] reads a book.|Dziewczynka czyta książkę.|gerl
+old|stary|My car is [old].|Mój samochód jest stary.|ołld
+young|młody|My son is [young].|Mój syn jest młody.|jang
+Poland|Polska|I am from [Poland].|Jestem z Polski.|połlend
+Polish|polski, Polak, Polka|I speak [Polish].|Mówię po polsku.|połlysz
+English|angielski|I learn [English] every day.|Codziennie uczę się angielskiego.|ynglysz
+from|z, od|I am [from] Poland.|Jestem z Polski.|from
+country~countries|kraj|My [country] is beautiful.|Mój kraj jest piękny.|kantri
+`);
+
+addDeck('rodzina','Rodzina','A0',`
 family|rodzina|I love my [family].|Kocham swoją rodzinę.|femili
 mother~mothers|matka, mama|My [mother] is kind.|Moja mama jest miła.|madher
 father~fathers|ojciec, tata|My [father] is tall.|Mój tata jest wysoki.|fadher
@@ -108,27 +117,45 @@ sister~sisters|siostra|I have one [sister].|Mam jedną siostrę.|syster
 brother~brothers|brat|My [brother] is a doctor.|Mój brat jest lekarzem.|bradher
 son~sons|syn|My [son] lives in London.|Mój syn mieszka w Londynie.|san
 daughter~daughters|córka|My [daughter] is a teacher.|Moja córka jest nauczycielką.|doter
+child~children|dziecko|Every [child] needs love.|Każde dziecko potrzebuje miłości.|czajld
+baby|niemowlę|The [baby] is asleep.|Niemowlę śpi.|bejbi
 husband|mąż|My [husband] cooks well.|Mój mąż dobrze gotuje.|hazbend
 wife~wives|żona|His [wife] is Anna.|Jego żona to Anna.|łajf
+married|zamężna, żonaty|I am [married].|Jestem mężatką.|meryd
+single|stanu wolnego, bez pary|My brother is [single].|Mój brat jest stanu wolnego.|syngl
 grandmother|babcia|I am a [grandmother].|Jestem babcią.|grendmadher
 grandfather|dziadek|My [grandfather] was a farmer.|Mój dziadek był rolnikiem.|grendfadher
 grandson|wnuk|My [grandson] is five.|Mój wnuk ma pięć lat.|grendsan
 granddaughter|wnuczka|My [granddaughter] sings.|Moja wnuczka śpiewa.|grenddoter
-child~children|dziecko|Every [child] needs love.|Każde dziecko potrzebuje miłości.|czajld
-friend~friends|przyjaciel, przyjaciółka|She is my best [friend].|Ona jest moją najlepszą przyjaciółką.|frend
-neighbor|sąsiad, sąsiadka|My [neighbor] is nice.|Mój sąsiad jest miły.|nejbor
-man~men|mężczyzna|That [man] is my uncle.|Ten mężczyzna to mój wujek.|men
-woman~women|kobieta|That [woman] is my aunt.|Ta kobieta to moja ciocia.|łumen
-boy|chłopiec|The [boy] plays outside.|Chłopiec bawi się na dworze.|boj
-girl|dziewczynka|The [girl] reads a book.|Dziewczynka czyta książkę.|gerl
-baby|niemowlę|The [baby] is asleep.|Niemowlę śpi.|bejbi
-married|zamężna, żonaty|I am [married].|Jestem mężatką.|meryd
-single|stanu wolnego, bez pary|My brother is [single].|Mój brat jest stanu wolnego.|syngl
-old|stary|My car is [old].|Mój samochód jest stary.|ołld
-young|młody|My son is [young].|Mój syn jest młody.|jang
-Poland|Polska|I am from [Poland].|Jestem z Polski.|połlend
-Polish|polski, Polak, Polka|I speak [Polish].|Mówię po polsku.|połlysz
-English|angielski|I learn [English] every day.|Codziennie uczę się angielskiego.|ynglysz
-from|z, od|I am [from] Poland.|Jestem z Polski.|from
-country~countries|kraj|My [country] is beautiful.|Mój kraj jest piękny.|kantri
+aunt|ciocia|My [aunt] lives in Poland.|Moja ciocia mieszka w Polsce.|ant
+uncle|wujek|My [uncle] is funny.|Mój wujek jest zabawny.|ankl
+`);
+
+addDeck('cz1','Najważniejsze czasowniki','A0',`
+be~am/is/are, was/were, been|być|I want to [be] happy.|Chcę być szczęśliwa.|bi
+have~has, had, had|mieć|I [have] two sons.|Mam dwóch synów.|hew
+want|chcieć|I [want] some tea.|Chcę trochę herbaty.|łont
+like|lubić|I [like] flowers.|Lubię kwiaty.|lajk
+need|potrzebować|I [need] help.|Potrzebuję pomocy.|nid
+love|kochać|I [love] my family.|Kocham swoją rodzinę.|law
+go~went, gone|iść, jechać|I [go] to the store every day.|Codziennie chodzę do sklepu.|goł
+come~came, come|przychodzić|Please [come] in.|Proszę wejść.|kam
+live|mieszkać, żyć|Where do you [live]?|Gdzie mieszkasz?|lyw
+work|pracować, praca|I [work] in a store.|Pracuję w sklepie.|łerk
+do~does, did, done|robić|What do you [do]?|Czym się zajmujesz?|du
+speak~spoke, spoken|mówić|I [speak] a little English.|Mówię trochę po angielsku.|spik
+understand~understood, understood|rozumieć|I [understand] you.|Rozumiem cię.|anderstend
+know~knew, known|znać, wiedzieć|I [know] him well.|Dobrze go znam.|noł
+can|móc, umieć|I [can] swim.|Umiem pływać.|ken
+think~thought, thought|myśleć|I [think] it is good.|Myślę, że to dobre.|thynk
+say~said, said|powiedzieć|What did you [say]?|Co powiedziałeś?|sej
+learn|uczyć się|I [learn] new words every day.|Codziennie uczę się nowych słów.|lern
+read~read, read|czytać|I [read] the news.|Czytam wiadomości.|rid
+write~wrote, written|pisać|I [write] letters to my son.|Piszę listy do syna.|rajt
+see~saw, seen|widzieć|I [see] a bird.|Widzę ptaka.|si
+look|patrzeć, wyglądać|[Look] at this!|Spójrz na to!|luk
+listen|słuchać|I [listen] to music.|Słucham muzyki.|lysn
+ask|pytać, prosić|Can I [ask] a question?|Mogę zadać pytanie?|ask
+buy~bought, bought|kupować|I [buy] bread every day.|Codziennie kupuję chleb.|baj
+wait|czekać|Please [wait] here.|Proszę tu poczekać.|łejt
 `);

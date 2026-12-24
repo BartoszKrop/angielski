@@ -5,12 +5,11 @@ srv=subprocess.Popen(['python3','-m','http.server','8124'],stdout=subprocess.DEV
 JS=r'''()=>{
  const o=[],bad=(...x)=>o.push(x.join(' '));
  // słowa z notatek gramatycznych i nazwy własne; poznane są też słowa z przykładów, notatek i dialogów do danej jednostki
- const FREE=new Set(`i a an the is am are it its do does not to of in at on he she we you they my your and s today tomorrow anna tom kowalska krakow london england max have me us them mine sushi`.split(' '));
+ const FREE=new Set(`i a an the is am are it its do does not to of in at on he she we you they my your and s today tomorrow anna tom kowalska krakow london england max have me us them mine  sushi 1950`.split(' '));
  const ids=new Set();
  WORDS.forEach(w=>{if(ids.has(w.id))bad('powtórzone hasło',w.id);ids.add(w.id);
    if(!w.pl||!w.ex||!w.expl||!w.pron)bad('brak pola',w.id);
    if(!/\[[^\]]+\]/.test(w.ex))bad('brak luki',w.id);});
- ADDED.forEach(a=>{if(!BY_ID[a.deck+':'+a.after])bad('zła pozycja',a.deck,a.after);});
  const used={d:new Set(),r:new Set(),g:new Set()};
  UNITS.forEach(u=>{
    if(!deckWords(u.deck).length)bad('brak talii',u.id);

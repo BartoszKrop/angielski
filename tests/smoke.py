@@ -10,7 +10,7 @@ try:
     pg.add_init_script("localStorage.setItem('angielski.profiles',JSON.stringify([{id:'t',name:'Test',key:'angielski.v1',pin:''}]));sessionStorage.setItem('angielski.user','t');if(!localStorage.getItem('angielski.v1'))localStorage.setItem('angielski.v1',JSON.stringify({intro:1}))")
     base='http://localhost:8123/index.html'
     pg.goto(base);pg.wait_for_selector('.hero')
-    routes=['start','powtorki','sciezka','jednostka/u1','jednostka/u19','slowka','slowka/a0','slowka/my','fiszki/due','fiszki/unit:u1','fiszki/a0','fiszki/extra','rozmowki','rozmowki/0','cwicz','cwicz/rozmowa','cwicz/luki','cwicz/pisz','cwicz/sluch','cwicz/szyk','cwicz/pary','cwicz/czas','cwicz/luki/dom','tlumacz','tlumacz/mix','tlumacz/u19','gram','gram/byc','gram/byc/quiz','dialogi','dialogi/powitanie','czytanki','czytanki/r1','czytanki/r1/quiz','wymowa','wymowa/alfabet','wymowa/dzwieki/0','wymowa/dzwieki/13','wymowa/slowa','idiomy','wiecej','ustawienia','koniec']
+    routes=['start','powtorki','sciezka','jednostka/u1','jednostka/u19','slowka','slowka/a0','slowka/my','fiszki/due','fiszki/unit:u1','fiszki/a0','fiszki/extra','rozmowki','rozmowki/0','cwicz','cwicz/rozmowa','cwicz/dzis','cwicz/rozumiem','cwicz/mow','cwicz/mow/u1','cwicz/poziom/A0','cwicz/poziom/B1','wymowa/zapis','wymowa/dzwieki/16','cwicz/luki','cwicz/pisz','cwicz/sluch','cwicz/szyk','cwicz/pary','cwicz/czas','cwicz/luki/dom','tlumacz','tlumacz/mix','tlumacz/u19','gram','gram/byc','gram/byc/quiz','dialogi','dialogi/powitanie','czytanki','czytanki/r1','czytanki/r1/quiz','wymowa','wymowa/alfabet','wymowa/dzwieki/0','wymowa/dzwieki/13','wymowa/slowa','idiomy','wiecej','ustawienia','koniec']
     for r in routes:
       pg.goto(base+'#/'+r);pg.reload();pg.wait_for_timeout(120)
       n=len(pg.inner_text('#view').strip())
@@ -85,25 +85,23 @@ try:
     def stan(js):
       pg.evaluate("localStorage.setItem('angielski.v1',JSON.stringify(%s))"%js);pg.goto(base+'#/start');pg.reload();pg.wait_for_selector('.hero')
     a0="Object.fromEntries(deckWords('a0').map(w=>[w.id,{ivl:3,due:4e12}]))"
-    stan("{intro:1,parts:1,srs:%s}"%a0)
+    stan("{intro:1,seen:{'w:zapis':1},srs:%s}"%a0)
     if 'jednostka 1,' not in pg.inner_text('.hero') or 'część 2 z' not in pg.inner_text('.hero'):errs.append('po słówkach powinna zostać jednostka 1: '+pg.inner_text('.hero'))
     pg.click('#go');pg.wait_for_timeout(150)
+    if not pg.url.endswith('#/wymowa/dzwieki/0'):errs.append('lekcja nie prowadzi do wymowy: '+pg.url)
+    pg.click('#view a.primary');pg.wait_for_timeout(150)
     if not pg.url.endswith('#/gram/byc'):errs.append('lekcja nie prowadzi do gramatyki: '+pg.url)
     # zdania zaliczają się po zrobieniu do końca
     pg.goto(base+'#/tlumacz/u1/u1');pg.reload()
     for _ in range(12):pg.click('#ck');pg.click('#nx')
     if not pg.evaluate("S.seen['t:u1']"):errs.append('zdania nie zaliczone')
-    stan("{intro:1,parts:1,srs:%s,seen:{'g:byc':1,'d:powitanie':1,'t:u1':1,'l:a0':1,'p:a0':1}}"%a0)
+    stan("{intro:1,parts:1,srs:%s,seen:{'g:byc':1,'d:powitanie':1,'t:u1':1,'l:a0':1,'p:a0':1,'m:u1':1,'w:dzwieki/0':1,'w:zapis':1}}"%a0)
     if 'jednostka 2,' not in pg.inner_text('.hero'):errs.append('po wszystkich częściach powinna być jednostka 2')
-    # dawne postępy: jednostki za nami nie wracają przez nowe rodzaje części
-    stan("{srs:Object.assign(%s,{['liczby:'+deckWords('liczby')[0].en]:{ivl:1,due:4e12}}),seen:{'g:byc':1,'d:powitanie':1}}"%a0)
-    if 'jednostka 2,' not in pg.inner_text('.hero'):errs.append('dawne postępy cofnęły na jednostkę 1')
-    # stara ścieżka: zaliczone jednostki zostają zaliczone mimo nowej kolejności, dopisanych słówek i nowych dialogów
-    stan("{intro:1,parts:1,srs:Object.fromEntries(WORDS.filter(w=>['a0','liczby','kolory'].includes(w.deck)&&!NEWER.has(w.id)).map(w=>[(w.deck==='kolory'?'liczby':w.deck)+':'+w.en,{ivl:3,due:4e12}])),seen:{'g:byc':1,'d:powitanie':1,'t:u1':1,'l:a0':1,'p:a0':1,'g:an':1,'d:pogoda':1,'t:u2':1,'l:liczby':1,'p:liczby':1}}")
-    if pg.evaluate("Object.keys(S.fin).sort().join()")!='u1,u2,u2b' or 'jednostka 3,' not in pg.inner_text('.hero'):errs.append('migracja ścieżki: '+pg.inner_text('.hero'))
-    if not pg.evaluate("S.srs['kolory:January']&&!S.srs['liczby:January']&&extraWords().length>0"):errs.append('migracja słówek')
+    # jednostka raz zaliczona zostaje zaliczona, a dopisane do niej słówka wchodzą do lekcji
+    stan("{intro:1,fin:{u1:1},seen:{'w:zapis':1},srs:Object.fromEntries(deckWords('a0').slice(1).map(w=>[w.id,{ivl:3,due:4e12}]).concat(deckWords('liczby').map(w=>[w.id,{ivl:3,due:4e12}])))}")
+    if 'jednostka 2,' not in pg.inner_text('.hero'):errs.append('zaliczona jednostka wróciła')
     pg.click('#go');pg.wait_for_timeout(100)
-    if not pg.url.endswith('#/fiszki/unit:u3'):errs.append('lekcja po migracji: '+pg.url)
+    if not pg.url.endswith('#/fiszki/extra'):errs.append('dopisane słówka poza lekcją: '+pg.url)
     # literówka przechodzi, inne prawdziwe słowo nie; synonim w pisaniu
     if pg.evaluate("[typo('I have two sisterz','I have two sisters'),typo('I like here','I live here'),typo('I am tierd','I am tired')].join()")!='true,false,true':errs.append('literówki')
     if not pg.evaluate("synonyms(BY_ID['miasto:town'],BY_ID['miasto:city'])"):errs.append('synonimy')
@@ -118,7 +116,7 @@ try:
     nowa.click('[data-fs="3"]')
     if nowa.evaluate("document.documentElement.scrollWidth")>320:errs.append('powitanie wystaje w bok')
     nowa.click('#next');nowa.wait_for_timeout(200)
-    if not nowa.url.endswith('#/fiszki/unit:u1') or not nowa.is_visible('#nav'):errs.append('po powitaniu nie ma lekcji: '+nowa.url)
+    if not nowa.url.endswith('#/wymowa/zapis') or not nowa.is_visible('#nav'):errs.append('po powitaniu nie ma lekcji: '+nowa.url)
     nowa.goto(base+'#/start');nowa.reload();nowa.wait_for_selector('.hero')
     nowa.close()
     # cztery zakładki; jednostka pokazuje części po kolei, z zaliczonymi
@@ -126,20 +124,17 @@ try:
     pg.goto(base+'#/jednostka/u1');pg.reload()
     if pg.locator('#nav a span').all_inner_texts()!=['Start','Ścieżka','Powtórki','Więcej']:errs.append('złe zakładki')
     nry=pg.locator('.parts .no').all_inner_texts()
-    if nry[:3]!=['','✓',''] or not pg.inner_text('.parts li >> nth=2').strip().startswith('3.'):errs.append('części jednostki: %s'%nry)
-    if pg.inner_text('.lead h2')!='Słówka' or 'Część 1 z 6' not in pg.inner_text('.lead'):errs.append('karta następnej części: '+pg.inner_text('.lead'))
+    if nry[:3]!=['','','✓'] or not pg.inner_text('.parts li >> nth=2').strip().startswith('3.'):errs.append('części jednostki: %s'%nry)
+    if pg.inner_text('.lead h2')!='Słówka' or 'Część 1 z 8' not in pg.inner_text('.lead'):errs.append('karta następnej części: '+pg.inner_text('.lead'))
     # droga: jedno „tu jesteś”
     pg.goto(base+'#/sciezka');pg.reload()
-    if pg.locator('.road li.cur').count()!=1 or pg.locator('.road .stop').count()!=21:errs.append('droga: zła liczba przystanków')
+    if pg.locator('.road li.cur').count()!=1 or pg.locator('.road .stop').count()!=len(pg.evaluate('UNITS.map(u=>u.id)'))+4:errs.append('droga: zła liczba przystanków')
     pg.goto(base+'#/jednostka/u1');pg.reload()
     # rysunki: każdy pasuje do jakiegoś słówka; na pytaniu po angielsku nie zdradza odpowiedzi
     brak=pg.evaluate("Object.keys(DRAW).filter(k=>!WORDS.some(w=>w.en===k&&pic(w)))")
     if brak:errs.append('rysunki bez słówka: %s'%brak)
     pg.evaluate("vFiszki('dom')")
     if pg.locator('.pic').count():errs.append('rysunek zdradza odpowiedź')
-    # stare id po zmianie hasła przenosi postępy
-    stan("{intro:1,parts:1,srs:{'miasto:straight on':{ivl:3,due:4e12}}}")
-    if not pg.evaluate("S.srs['miasto:straight ahead']&&!S.srs['miasto:straight on']"):errs.append('postępy nie przeszły na nowe hasło')
     pg.evaluate("localStorage.setItem('angielski.v1',JSON.stringify({intro:1,parts:1,seen:{'g:byc':1}}))")
     pg.goto(base+'#/jednostka/u1');pg.reload()
     # z jednostki do gramatyki i z powrotem do jednostki
