@@ -15,6 +15,11 @@ const bar=p=>`<div class="bar"><i style="width:${Math.round(p*100)}%"></i></div>
 const pr=w=>S.showPron&&w.pron?`<span class="pr">${esc(w.pron)}</span>`:'';
 const plural=n=>n===1?'słówko':(n%10>=2&&n%10<=4&&(n%100<10||n%100>20))?'słówka':'słówek';
 
+/* odliczanie przed czytaniem itp. kasuje się przy zmianie ekranu */
+let WAIT=[];
+const later=(fn,ms)=>WAIT.push(setTimeout(fn,ms));
+const dropWaits=()=>{WAIT.forEach(clearTimeout);WAIT=[];};
+
 /* ---------- lekcja dnia: kroki prowadzone jeden po drugim ---------- */
 let SES=null;
 /* przerwana lekcja: kroki i miejsce w kroku leżą w S.ses, ważne do końca dnia */
@@ -107,7 +112,7 @@ function vPowitanie(step=1){
     <div class="acts"><button class="btn primary big wide" id="next">Tak, słyszę</button><button class="btn wide" id="no">Nie słyszę</button></div>`;
     $('#play').onclick=()=>speak('Hello');
     $('#no').onclick=()=>{$('#help').hidden=false;$('#no').hidden=true;$('#next').textContent='Dalej';};
-    setTimeout(()=>{if($('#play'))speak('Hello');},350);
+    later(()=>{if($('#play'))speak('Hello');},350);
   }else{
     view.innerHTML=top('Wielkość tekstu')+`<div class="flash open"><div class="en">hello</div><span class="pr">heloł</span><div class="ans">cześć, dzień dobry</div></div>
     <div class="sizes">${['Mały','Średni','Duży','Bardzo duży'].map((n,i)=>`<button class="btn ${S.fs===i?'on':''}" data-fs="${i}">${n}</button>`).join('')}</div>
@@ -115,7 +120,7 @@ function vPowitanie(step=1){
     $$('[data-fs]').forEach(b=>b.onclick=()=>{S.fs=+b.dataset.fs;applyFs();save();$$('[data-fs]').forEach(x=>x.classList.toggle('on',x===b));});
   }
   const prev=$('#prev');if(prev)prev.onclick=()=>vPowitanie(step-1);
-  $('#next').onclick=()=>{if(step<3)return vPowitanie(step+1);S.intro=1;save();document.body.classList.remove('intro');startLesson();};
+  $('#next').onclick=()=>{dropWaits();if(step<3)return vPowitanie(step+1);S.intro=1;save();document.body.classList.remove('intro');startLesson();};
 }
 
 /* ================= START ================= */
@@ -215,7 +220,7 @@ const vFiszki=(src='due')=>{
       const w=learn[i];mark();
       view.innerHTML=head('Poznajemy nowe słówka',`${i+1} z ${learn.length}`,up('sciezka'))+`<div class="flash open">${pic(w)}<div class="en">${esc(w.en)} ${say(w.en)}</div>${pr(w)}<hr><div class="ans">${esc(w.pl)}</div>${w.forms?`<em>formy: ${esc(w.forms)}</em>`:''}${w.ex?`<p class="exq">${tap(w.ex.replace(/[\[\]]/g,''))} ${say(w.ex)}</p><p class="muted">${esc(w.expl)}</p>`:''}</div>
       <div class="row"><button class="btn primary big wide" id="nx">${i+1<learn.length?'Dalej':'Sprawdźmy, co zostało w głowie'}</button></div>`;
-      fit();$('#nx').onclick=()=>{i++;draw();};setTimeout(()=>speak(w.en),250);return;
+      fit();$('#nx').onclick=()=>{i++;draw();};later(()=>speak(w.en),250);return;
     }
     if(i>=q.length)return finish('Sesja skończona',`Przećwiczone słówka: ${total}.`,list);
     const w=q[i];mark();
@@ -285,7 +290,7 @@ const hasVoice='speechSynthesis' in window;
 function wordTask({w,t},box,next){
   const model=`<p class="model">${esc(w.en)} ${say(w.en)}${pr(w)}</p><p class="muted">${esc(w.pl)}</p>`;
   if(t==='hear'&&hasVoice){
-    choice(box,`Co słyszysz? ${say(w.en)}`,[w.pl,...others(w,x=>x.pl)],w.pl,next,model);setTimeout(()=>speak(w.en),300);
+    choice(box,`Co słyszysz? ${say(w.en)}`,[w.pl,...others(w,x=>x.pl)],w.pl,next,model);later(()=>speak(w.en),300);
   }else if(t==='gap'){
     const ans=gapWord(w);
     choice(box,`${esc(w.ex.replace(/\[[^\]]+\]/,'_____'))}<br><small class="muted">${esc(w.expl)}</small>`,[ans,...gapOthers(w)],ans,next,`<p class="model">${esc(w.ex.replace(/[\[\]]/g,''))} ${say(w.ex)}</p>`);
@@ -323,14 +328,14 @@ const vCwicz=(kind,deck)=>{
       const opts=[s.pl,...shuffle(ks.filter(x=>x!==s)).slice(0,2).map(x=>x.pl)];
       choice(box,`Co znaczy to zdanie? ${say(s.en[0])}`,opts,s.pl,next,`<p class="model">${tap(s.en[0])} ${say(s.en[0])}</p>`);
       $('.prompt',box).insertAdjacentHTML('beforeend',` <button class="btn mini" data-say="${esc(s.en[0])}" data-slow="1">Wolniej</button>`);
-      setTimeout(()=>speak(s.en[0]),300);
+      later(()=>speak(s.en[0]),300);
     });
   }else if(kind==='mow'){
     const own=deck&&SENT.filter(s=>s.set===deck),items=shuffle(own&&own.length?own:knownSent()).slice(0,5);
     run('Mówienie','cwicz',items,(s,box,next)=>{
       const en=s.en[0];
       box.innerHTML=`<p class="prompt">Posłuchaj i powiedz na głos.</p><p class="big">${tap(en)}</p><p class="muted">${esc(s.pl)}</p><div class="row">${say(en)}<button class="btn" data-say="${esc(en)}" data-slow="1">Wolniej</button></div><div id="heard" role="status"></div><div class="acts">${SR?'<button class="btn primary big wide" id="mic">Powiedz do telefonu</button>':''}<button class="btn ${SR?'':'primary big'} wide" id="ok">${SR?'Dalej bez sprawdzania':'Powiedziane, dalej'}</button></div>`;
-      setTimeout(()=>speak(en),300);
+      later(()=>speak(en),300);
       $('#ok').onclick=()=>next(true);
       const m=$('#mic');if(m)m.onclick=()=>{speechSynthesis.cancel();const r=new SR();r.lang=S.accent;m.textContent='Słucham…';m.disabled=true;
         r.onresult=e=>{const h=e.results[0][0].transcript,b=closest(h,s.en),good=b.score>=.75;
@@ -362,7 +367,7 @@ const vCwicz=(kind,deck)=>{
     const items=shuffle(knownSent().filter(s=>s.en[0].split(' ').length<=9)).slice(0,5);
     run('Dyktando','cwicz',items,(s,box,next)=>{
       box.innerHTML=`<p class="prompt">Posłuchaj i napisz, co usłyszano.</p><div class="row">${say(s.en[0])}<button class="btn" data-say="${esc(s.en[0])}" data-slow="1">Wolniej</button></div><textarea id="ans" rows="2" autocapitalize="none" spellcheck="false"></textarea><div class="acts"><button class="btn primary big wide" id="ck">Sprawdź</button><div class="cols"><button class="btn" id="hn">Pokaż po polsku</button></div></div>`;
-      setTimeout(()=>speak(s.en[0]),300);
+      later(()=>speak(s.en[0]),300);
       $('#hn').onclick=()=>toast(s.pl);
       $('#ck').onclick=()=>{$('#ck').disabled=true;const v=$('#ans').value,b=closest(v,s.en),ok=s.en.some(m=>same(v,m))||(s.en.some(m=>typo(v,m))&&'typo');
         after(box,ok,`${ok?'':`<p><small>Twoje</small><br>${b.you||'—'}</p><p><small>Poprawnie</small><br>${b.good}</p>`}<p class="model">${esc(b.m)}</p><p class="muted">${esc(s.pl)}</p>`,next);};
@@ -388,7 +393,7 @@ const vCwicz=(kind,deck)=>{
       const en=b.dataset.l;if(en)speak(BY_ID[en].en);
       if(!a||!!a.dataset.l===!!en){if(a)a.classList.remove('sel');b.classList.add('sel');a=b;return;}
       if((a.dataset.l||a.dataset.r)===(en||b.dataset.r)){a.disabled=b.disabled=true;a.classList.add('right');b.classList.add('right');a.classList.remove('sel');a=null;track(1);
-        if(++done===items.length)setTimeout(()=>finish('Gotowe',errs?`Pomyłek: ${errs}.`:'Bez pomyłek!','cwicz'),500);}
+        if(++done===items.length)later(()=>finish('Gotowe',errs?`Pomyłek: ${errs}.`:'Bez pomyłek!','cwicz'),500);}
       else{errs++;b.classList.add('wrongo');setTimeout(()=>b.classList.remove('wrongo'),500);}});
   }else if(kind==='rozmowa'){
     const items=shuffle(SIMS).slice(0,2).flatMap(s=>s.turns.map(t=>({s,t})));
@@ -447,7 +452,7 @@ const vDialogi=id=>{
   $('#plon').onchange=e=>view.classList.toggle('hide-tr',!e.target.checked);view.classList.remove('hide-tr');
   const chat=$('.chat');$('#rola').onchange=e=>{chat.classList.toggle('hide-me',e.target.checked);$$('.msg.show',chat).forEach(x=>x.classList.remove('show'));};
   $$('.msg.me',chat).forEach(m=>m.addEventListener('click',e=>{if(chat.classList.contains('hide-me')&&!m.classList.contains('show')&&!e.target.closest('button')){m.classList.add('show');e.stopPropagation();}}));
-  $('#all').onclick=()=>{if(!('speechSynthesis' in window))return;let k=0;const nx=()=>{if(k>=d.lines.length||!location.hash.includes('dialogi'))return;const u=utter(d.lines[k++].en);u.onend=()=>setTimeout(nx,350);speechSynthesis.speak(u);};speechSynthesis.cancel();nx();};
+  $('#all').onclick=()=>{if(!('speechSynthesis' in window))return;let k=0;const nx=()=>{if(k>=d.lines.length||!chat.isConnected)return;const u=utter(d.lines[k++].en);u.onend=()=>setTimeout(nx,350);speechSynthesis.speak(u);};speechSynthesis.cancel();nx();};
 };
 const vCzytanki=(id,sub)=>{
   if(!id){view.innerHTML=head('Czytanki','Krótkie teksty. Dotknij słowa, żeby zobaczyć tłumaczenie.','wiecej')+`<div class="list">${READINGS.map(r=>tile('#/czytanki/'+r.id,esc(r.title),r.lvl,S.seen['r:'+r.id]?'<small class="muted">przeczytana</small>':'')).join('')}</div>`;return;}
@@ -545,7 +550,7 @@ function route(){
   if(LAST&&LAST!==h)POS[LAST]=window.scrollY;
   LAST=h;
   if(SES){const j=SES.steps.indexOf(h);if(j>=0){if(j!==SES.i)SES.w=null;SES.i=j;keep();}else if(name!=='koniec'&&!h.startsWith(SES.steps[SES.i]+'/'))SES=null;}
-  document.body.classList.remove('intro');($('#pop')).hidden=true;if('speechSynthesis' in window)speechSynthesis.cancel();
+  dropWaits();document.body.classList.remove('intro');($('#pop')).hidden=true;if('speechSynthesis' in window)speechSynthesis.cancel();
   if(name==='jednostka')FROM=args[0];
   else if(['start','sciezka','powtorki','wiecej','koniec'].includes(name)||(!args.length&&['slowka','cwicz','tlumacz','gram','dialogi','czytanki'].includes(name)))FROM=null;
   const done=SES&&SES.w&&SES.w.route===h&&SES.w.done;
