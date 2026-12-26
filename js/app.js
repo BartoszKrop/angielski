@@ -186,6 +186,9 @@ const vSlowka=id=>{
 };
 
 /* ---------- fiszki ---------- */
+/* długie hasło dostaje mniejszą czcionkę, żeby zmieściło się w karcie */
+const fit=()=>$$('.flash .en,.flash .ans',view).forEach(e=>{e.style.fontSize='';
+  for(let px=parseFloat(getComputedStyle(e).fontSize);e.scrollWidth>e.clientWidth&&px>16;)e.style.fontSize=--px+'px';});
 const vFiszki=(src='due')=>{
   let learn=[],q;
   if(src==='due')q=shuffle(dueWords()).slice(0,15);
@@ -211,7 +214,7 @@ const vFiszki=(src='due')=>{
       const w=learn[i];mark();
       view.innerHTML=head('Poznajemy nowe słówka',`${i+1} z ${learn.length}`,up('sciezka'))+`<div class="flash open">${pic(w)}<div class="en">${esc(w.en)} ${say(w.en)}</div>${pr(w)}<hr><div class="ans">${esc(w.pl)}</div>${w.forms?`<em>formy: ${esc(w.forms)}</em>`:''}${w.ex?`<p class="exq">${tap(w.ex.replace(/[\[\]]/g,''))} ${say(w.ex)}</p><p class="muted">${esc(w.expl)}</p>`:''}</div>
       <div class="row"><button class="btn primary big wide" id="nx">${i+1<learn.length?'Dalej':'Sprawdźmy, co zostało w głowie'}</button></div>`;
-      $('#nx').onclick=()=>{i++;draw();};setTimeout(()=>speak(w.en),250);return;
+      fit();$('#nx').onclick=()=>{i++;draw();};setTimeout(()=>speak(w.en),250);return;
     }
     if(i>=q.length)return finish('Sesja skończona',`${total} ${plural(total)} przećwiczone.`,list);
     const w=q[i];mark();
@@ -219,7 +222,7 @@ const vFiszki=(src='due')=>{
     <div class="flash ${shown?'open':''}" id="flash" tabindex="0">${shown||rev(w)?pic(w):''}<div class="en">${sideA(w)}</div>
     ${shown?`<hr>${back(w)}`:`<p class="muted">${rev(w)?'Powiedz to po angielsku, potem sprawdź.':'Dotknij karty, żeby zobaczyć odpowiedź.'}</p>`}</div>
     ${shown?`<div class="grades"><button class="btn g0 big" data-g="0">Nie wiem</button><button class="btn g2 big" data-g="2">Wiem</button></div>`:`<div class="row"><button class="btn primary big wide" id="rv">Pokaż odpowiedź</button></div>`}`;
-    const rv=$('#rv');if(rv)rv.onclick=()=>{shown=true;draw();};
+    fit();const rv=$('#rv');if(rv)rv.onclick=()=>{shown=true;draw();};
     $('#flash').onclick=e=>{if(!e.target.closest('button,.w')&&!shown){shown=true;draw();}};
     $$('[data-g]').forEach(b=>b.onclick=()=>{const g=+b.dataset.g;rate(w.id,g);if(g===0&&q.length<total*2)q.push(w);i++;shown=false;draw();});
   };

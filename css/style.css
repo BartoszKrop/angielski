@@ -46,6 +46,7 @@ button.icon{border:0;background:#0f6e6e1a;color:var(--acc);width:42px;height:42p
 .words li>div{display:flex;gap:12px;align-items:flex-start}.words small{display:block;color:var(--mut);margin-top:2px}
 .mini.star,button.star{border:0;background:none;font-size:1.4rem;color:#c9bdaa;cursor:pointer;padding:4px 8px}.star.on{color:#e8a317}
 .flash{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:28px 20px;text-align:center;box-shadow:var(--shadow);margin-bottom:14px;min-height:200px}
+.flash .en,.flash .ans{overflow-wrap:break-word}
 .flash .en{font-size:2rem;font-weight:700;margin-bottom:6px}.flash .pr{display:block;font-size:1.2rem;margin-bottom:6px}.flash .ans{font-size:1.6rem;font-weight:600;color:var(--acc)}.flash hr{border:0;border-top:1px solid var(--line);margin:14px 0}.flash em{display:block;color:var(--mut)}
 .exq{margin-top:12px;font-size:1.1rem}
 .grades{display:grid;grid-template-columns:1fr 1fr;gap:12px}.g0{border-color:var(--bad);color:var(--bad)}.g2{background:var(--ok);border-color:var(--ok);color:#fff}
