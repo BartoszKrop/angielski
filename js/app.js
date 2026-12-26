@@ -95,6 +95,23 @@ function backupDue(){
   S.remindAt=Date.now();S.remindDay=today();save();return true;
 }
 
+/* przed wczytaniem kopii: dwie liczby obok siebie i decyzja; nic się nie zapisuje bez „Wczytaj kopię” */
+const words=(n,one,few,many)=>n===1?one:(n%10>=2&&n%10<=4&&(n%100<10||n%100>20))?few:many;
+const lastDay=d=>Object.keys(d.days).sort().pop()||'';
+function askImport(copy){
+  const now=Object.keys(S.srs),then=Object.keys(copy.srs),lost=now.filter(id=>!copy.srs[id]).length;
+  const when=copy.backupAt?today(new Date(copy.backupAt)):lastDay(copy);
+  const date=when?'z '+new Date(when+'T12:00').toLocaleDateString('pl-PL',{day:'numeric',month:'long'}):'';
+  const older=when&&when<lastDay(S);
+  const col=(t,n,d,cls='')=>`<div><p class="muted">${t}</p><b class="${cls}">${n}</b><p>${plural(n)}</p><p class="muted">${d}</p></div>`;
+  view.innerHTML=head('Wczytać tę kopię?','')+`<div class="card center"><div class="compare">${col('w telefonie',now.length,'')}${col('w kopii',then.length,date,then.length<now.length?'less':'')}</div>
+    <p>${older?'Kopia jest starsza. ':''}${lost?`Po wczytaniu ${words(lost,'zniknie','znikną','zniknie')} ${lost} ${plural(lost)}.`:'Żadne słówko nie zniknie.'}</p>
+    <div class="acts"><button class="btn primary big wide" id="keep">Zostaw, jak jest</button><button class="btn danger big wide" id="load">Wczytaj kopię</button></div></div>`;
+  window.scrollTo(0,0);
+  $('#keep').onclick=route;
+  $('#load').onclick=()=>{$('#load').disabled=true;S=copy;save();toast('Wczytano.');setTimeout(()=>location.reload(),600);};
+}
+
 /* ================= PIERWSZE URUCHOMIENIE ================= */
 const HOWTO=`<details class="howto"><summary>Dodaj aplikację na ekran telefonu</summary>
   <h3>iPhone (przeglądarka Safari)</h3><ol><li>Stuknij przycisk „Udostępnij” (kwadrat ze strzałką w górę). Czasem chowa się pod trzema kropkami.</li><li>Wybierz „Do ekranu początkowego”.</li><li>Stuknij „Dodaj”.</li></ol>
@@ -564,7 +581,7 @@ const vUstawienia=()=>{
   bind('pron',t=>S.showPron=t.checked);bind('rev',t=>S.rev=t.checked);
   $('#test').onclick=()=>speak('Hello! How are you today?');
   $('#exp').onclick=backup;
-  $('#imp').onchange=e=>{const f=e.target.files[0];if(!f)return;e.target.value='';f.text().then(t=>{const c=readBackup(t);if(!c)return toast('To nie jest kopia postępów.');S=c;save();toast('Wczytano.');setTimeout(()=>location.reload(),600);});};
+  $('#imp').onchange=e=>{const f=e.target.files[0];if(!f)return;e.target.value='';f.text().then(t=>{const c=readBackup(t);if(!c)return toast('To nie jest kopia postępów.');askImport(c);});};
   $('#rst').onclick=()=>{if(confirm('Na pewno skasować wszystkie postępy?')){S=structuredClone(DEFAULT);save();location.hash='#/start';location.reload();}};
 };
 
