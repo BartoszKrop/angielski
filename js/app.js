@@ -219,11 +219,12 @@ const vFiszki=(src='due')=>{
     if(i>=q.length)return finish('Sesja skończona',`Przećwiczone słówka: ${total}.`,list);
     const w=q[i];mark();
     view.innerHTML=head('Fiszki',`${i+1} z ${q.length}`,up(list))+`
-    <div class="flash ${shown?'open':''}" id="flash" tabindex="0">${shown||rev(w)?pic(w):''}<div class="en">${sideA(w)}</div>
+    <div class="flash ${shown?'open':''}" id="flash" tabindex="0" ${shown?'':'role="button" aria-label="Pokaż odpowiedź"'}>${shown||rev(w)?pic(w):''}<div class="en">${sideA(w)}</div>
     ${shown?`<hr>${back(w)}`:`<p class="muted">${rev(w)?'Powiedz to po angielsku, potem sprawdź.':'Dotknij karty, żeby zobaczyć odpowiedź.'}</p>`}</div>
     ${shown?`<div class="grades"><button class="btn g0 big" data-g="0">Nie wiem</button><button class="btn g2 big" data-g="2">Wiem</button></div>`:`<div class="row"><button class="btn primary big wide" id="rv">Pokaż odpowiedź</button></div>`}`;
     fit();const rv=$('#rv');if(rv)rv.onclick=()=>{shown=true;draw();};
     $('#flash').onclick=e=>{if(!e.target.closest('button,.w')&&!shown){shown=true;draw();}};
+    $('#flash').onkeydown=e=>{if(e.target===e.currentTarget&&!shown&&(e.key==='Enter'||e.key===' ')){e.preventDefault();shown=true;draw();}};
     $$('[data-g]').forEach(b=>b.onclick=()=>{const g=+b.dataset.g;rate(w.id,g);if(g===0&&q.length<total*2)q.push(w);i++;shown=false;draw();});
   };
   draw();
