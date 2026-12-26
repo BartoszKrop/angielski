@@ -59,10 +59,11 @@ function startLesson(){
   if(!steps.length)steps.push('tlumacz/mix');
   SES={steps,i:0};keep();location.hash='#/'+steps[0];
 }
-function finish(title,msg,back){
+function finish(title,msg,back,again=true){
   const n=nextHref();
   if(SES){SES.w={route:here(),done:[title,msg,back]};keep();}
-  view.innerHTML=head(title,'',up(back||'start'))+`<div class="card center"><p class="big">${msg}</p><div class="row center">${n?stepBtn():`<a class="btn primary big" href="#/${FROM?'jednostka/'+FROM:'start'}">${FROM?'Wróć do jednostki':'Na start'}</a>${back?`<a class="btn big" href="#/${back}">Jeszcze raz</a>`:''}`}</div></div>`;
+  view.innerHTML=head(title,'',up(back||'start'))+`<div class="card center"><p class="big">${msg}</p><div class="row center">${n?stepBtn():`<a class="btn primary big" href="#/${FROM?'jednostka/'+FROM:'start'}">${FROM?'Wróć do jednostki':'Na start'}</a>${back&&again?`<button class="btn big" id="again">Jeszcze raz</button>`:''}`}</div></div>`;
+  const a=$('#again');if(a)a.onclick=route; /* ten sam adres, więc to samo ćwiczenie od nowa */
 }
 const vKoniec=()=>{
   if(SES){S.met[today()]=1;save();} /* skończona lekcja zalicza dzień */
@@ -194,7 +195,7 @@ const vFiszki=(src='due')=>{
   const mine=SES&&SES.steps[SES.i]===here(),old=mine&&SES.w&&SES.w.route===here()&&SES.w.q?SES.w:null;
   const byId=a=>a.map(id=>BY_ID[id]).filter(Boolean);
   if(old){learn=byId(old.learn);q=byId(old.q);}
-  if(!learn.length&&!q.length)return finish('Nic na teraz','Nie ma tu nic do ćwiczenia.',src==='due'?'powtorki':'slowka');
+  if(!learn.length&&!q.length)return finish('Nic na teraz','Nie ma tu nic do ćwiczenia.',src==='due'?'powtorki':'slowka',false);
   const list=src==='due'?'powtorki':src.startsWith('unit:')||src==='new'||src==='extra'?'slowka':'slowka/'+src;
   let i=0,shown=false,phase=learn.length?'learn':'test',total=0;
   if(phase==='test')total=q.length;
