@@ -153,7 +153,7 @@ const vSciezka=()=>{
       return `<li class="${u.n<at?'past':on?'cur':''}"><a class="stop ${on?'card':''}" href="#/jednostka/${u.id}" ${on?'aria-current="step"':''}><span class="no ${done?'done':''}">${done?'✓':u.n}</span><div>${on?`<p class="here">Tu jesteś, ${partText(u)}</p>`:''}${inner}${on?dots(parts):n&&!done?`<p class="here">zrobione ${n} z ${parts.length}</p>`:''}</div></a></li>`;}).join('')+`<li class="${us[us.length-1].n<at?'past':''}"><a class="stop" href="#/cwicz/poziom/${l}"><span class="no">↻</span><div><h3>Powtórka poziomu ${l}</h3><p>15 zadań z całego poziomu</p></div></a></li>`;
   });
   view.innerHTML=html+`<li class="sign end ${nu?'':'past'}"><h2>${svgIc('flag')} Cel: swobodna rozmowa (B1)</h2></li></ol>`;
-  if(nu&&nu.n>2)setTimeout(()=>{const c=$('.road .cur');if(c)window.scrollTo(0,c.offsetTop-140);},0);
+  if(nu&&nu.n>2&&POS.sciezka===undefined)setTimeout(()=>{const c=$('.road .cur');if(c)window.scrollTo(0,c.offsetTop-140);},0);
 };
 const vJednostka=id=>{
   const u=UNITS.find(x=>x.id===id);if(!u)return go('sciezka');
@@ -530,10 +530,16 @@ const vUstawienia=()=>{
 /* ================= ROUTER, PODPOWIEDŹ SŁOWA ================= */
 const ROUTES={start:vStart,powtorki:vPowtorki,sciezka:vSciezka,jednostka:vJednostka,slowka:vSlowka,fiszki:vFiszki,cwicz:vCwicz,tlumacz:vTlumacz,gram:(id,s)=>s==='quiz'?vGramQuiz(id):vGram(id),dialogi:vDialogi,czytanki:vCzytanki,wymowa:vWymowa,idiomy:vIdiomy,rozmowki:vRozmowki,wiecej:vWiecej,ustawienia:vUstawienia,koniec:vKoniec};
 const go=h=>{location.hash='#/'+h;};
+/* spisy pamiętają przewinięcie, ćwiczenia i lekcje zaczynają się od góry */
+const POS={},LISTS=/^(sciezka|wiecej|slowka(\/[^/]+)?|cwicz|tlumacz|gram|dialogi|czytanki|rozmowki|jednostka\/[^/]+)$/;
+let LAST=null;
+if('scrollRestoration' in history)history.scrollRestoration='manual';
 function route(){
   if(!ME)return;
   const h=(location.hash.replace(/^#\/?/,'')||'start');
   const [name,...args]=h.split('/');
+  if(LAST&&LAST!==h)POS[LAST]=window.scrollY;
+  LAST=h;
   if(SES){const j=SES.steps.indexOf(h);if(j>=0){if(j!==SES.i)SES.w=null;SES.i=j;keep();}else if(name!=='koniec'&&!h.startsWith(SES.steps[SES.i]+'/'))SES=null;}
   document.body.classList.remove('intro');($('#pop')).hidden=true;if('speechSynthesis' in window)speechSynthesis.cancel();
   if(name==='jednostka')FROM=args[0];
@@ -542,7 +548,7 @@ function route(){
   if(done)finish(...done);else (ROUTES[name]||vStart)(...args);
   const top={start:'start',koniec:'start',sciezka:'sciezka',jednostka:'sciezka',powtorki:'powtorki'}[name]||(h==='fiszki/due'?'powtorki':FROM?'sciezka':'wiecej');
   $$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.id===top));
-  window.scrollTo(0,0);updateChrome();
+  window.scrollTo(0,LISTS.test(h)&&POS[h]||0);updateChrome();
 }
 window.addEventListener('hashchange',route);
 /* po odświeżeniu w środku lekcji wracamy do tego samego kroku */
