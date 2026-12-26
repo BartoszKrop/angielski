@@ -43,6 +43,10 @@ const unitDone=u=>{if(!S.fin[u.id]&&unitParts(u).every(x=>x.done)){S.fin[u.id]=1
 const currentUnit=()=>UNITS.find(u=>!unitDone(u))||null;
 const partText=u=>{const p=unitParts(u),i=p.findIndex(x=>!x.done);return `część ${i<0?p.length:i+1} z ${p.length}`;};
 const seen=key=>{S.seen[key]=1;save();};
+/* materiał zalicza się po „Dalej” na końcu ekranu, nie po samym wejściu */
+const doneOn=key=>$$('[data-done]',view).forEach(a=>a.addEventListener('click',()=>seen(key)));
+/* przycisk na końcu materiału: w lekcji „Dalej”, poza nią „Gotowe” */
+const endBtn=list=>SES?stepBtn().replace('<a ','<a data-done '):`<a data-done class="btn primary big wide" href="#/${FROM?'jednostka/'+FROM:list}">Gotowe</a>`;
 /* słówka dopisane do jednostek, które są już za nami: po kilka przy okazji lekcji */
 const extraWords=()=>UNITS.filter(u=>S.fin[u.id]).flatMap(u=>newWords(u.deck));
 function startLesson(){
@@ -414,22 +418,22 @@ const vTlumacz=(set,unit)=>{
 const vGram=id=>{
   if(!id){view.innerHTML=head('Gramatyka','Krótkie notatki z przykładami i quizem.','wiecej')+`<div class="list">${GRAMMAR.map(g=>tile('#/gram/'+g.id,esc(g.title),esc(g.short),S.seen['g:'+g.id]?'<small class="muted">przeczytane</small>':'')).join('')}</div>`;return;}
   const g=GRAMMAR.find(x=>x.id===id);if(!g)return go('gram');
-  S.seen['g:'+id]=1;save();
-  view.innerHTML=head(esc(g.title),esc(g.short),up('gram'))+`<div class="card gram">${g.body}</div><div class="row"><a class="btn big" href="#/gram/${id}/quiz">Sprawdź się</a>${stepBtn()}</div>`;
+  view.innerHTML=head(esc(g.title),esc(g.short),up('gram'))+`<div class="card gram">${g.body}</div><div class="row"><a class="btn big" href="#/gram/${id}/quiz">Sprawdź się</a>${endBtn('gram')}</div>`;
+  doneOn('g:'+id);
   $$('.gram .ex',view).forEach(e=>e.insertAdjacentHTML('beforeend',' '+say(e.textContent.replace(/\([^)]*\)/g,'').replace(/→/g,',').replace(/\s+/g,' ').trim())));
 };
 /* pełne zdanie po odpowiedzi: bez polskiego wstępu („Plan na jutro: …”) i z uzupełnioną luką */
 const quizFull=q=>{const t=q[0].replace(/^.*[a-ząćęłńóśźż?)]: (?=\S)/i,'').replace(/\s*\([^)]*\)/g,'');return t.replace('___ ',q[1][0]==='—'?'':q[1]+' ').replace('___',q[1]);};
 const vGramQuiz=id=>{
   const g=GRAMMAR.find(x=>x.id===id);if(!g)return go('gram');
-  run('Quiz: '+esc(g.title),'gram/'+id,shuffle(g.quiz).slice(0,6),(q,box,next)=>{const f=quizFull(q);choice(box,esc(q[0]),q[2],q[1],next,`<p class="model">${esc(f)} ${say(f)}</p>`);});
+  run('Quiz: '+esc(g.title),'gram/'+id,shuffle(g.quiz).slice(0,6),(q,box,next)=>{const f=quizFull(q);choice(box,esc(q[0]),q[2],q[1],next,`<p class="model">${esc(f)} ${say(f)}</p>`);},()=>seen('g:'+id));
 };
 const vDialogi=id=>{
   if(!id){view.innerHTML=head('Dialogi','Posłuchaj, przeczytaj, powtórz na głos. Twoje kwestie są oznaczone kolorem.','wiecej')+`<div class="list">${DLG.map(d=>tile('#/dialogi/'+d.id,esc(d.title),esc(d.where),S.seen['d:'+d.id]?'<small class="muted">przeczytany</small>':'')).join('')}</div>`;return;}
   const d=DLG.find(x=>x.id===id);if(!d)return go('dialogi');
-  S.seen['d:'+id]=1;save();
   view.innerHTML=head(esc(d.title),esc(d.where),up('dialogi'))+`<label class="switch"><input type="checkbox" id="plon" checked> pokaż po polsku</label><label class="switch"><input type="checkbox" id="rola"> ukryj moje kwestie (powiedz je z pamięci)</label><div class="chat">${d.lines.map((l,i)=>`<div class="msg ${l.who==='You'?'me':''}"><small>${l.who==='You'?'Ty':esc(l.who)}</small><p class="line-en"><span>${tap(l.en)}</span> ${say(l.en)}</p><p class="tr">${esc(l.pl)}</p></div>`).join('')}</div>
-  <div class="row"><button class="btn primary big" id="all">Odtwórz cały dialog</button>${stepBtn()}</div>`;
+  <div class="row"><button class="btn big" id="all">Odtwórz cały dialog</button>${endBtn('dialogi')}</div>`;
+  doneOn('d:'+id);
   $('#plon').onchange=e=>view.classList.toggle('hide-tr',!e.target.checked);view.classList.remove('hide-tr');
   const chat=$('.chat');$('#rola').onchange=e=>{chat.classList.toggle('hide-me',e.target.checked);$$('.msg.show',chat).forEach(x=>x.classList.remove('show'));};
   $$('.msg.me',chat).forEach(m=>m.addEventListener('click',e=>{if(chat.classList.contains('hide-me')&&!m.classList.contains('show')&&!e.target.closest('button')){m.classList.add('show');e.stopPropagation();}}));
@@ -438,9 +442,9 @@ const vDialogi=id=>{
 const vCzytanki=(id,sub)=>{
   if(!id){view.innerHTML=head('Czytanki','Krótkie teksty. Dotknij słowa, żeby zobaczyć tłumaczenie.','wiecej')+`<div class="list">${READINGS.map(r=>tile('#/czytanki/'+r.id,esc(r.title),r.lvl,S.seen['r:'+r.id]?'<small class="muted">przeczytana</small>':'')).join('')}</div>`;return;}
   const r=READINGS.find(x=>x.id===id);if(!r)return go('czytanki');
-  if(sub==='quiz')return run('Pytania do tekstu','czytanki/'+id,shuffle(r.q),(q,box,next)=>choice(box,esc(q[0]),q[2],q[1],next,''));
-  S.seen['r:'+id]=1;save();
-  view.innerHTML=head(esc(r.title),r.lvl,up('czytanki'))+`<div class="card reading">${r.en.split('\n').map(p=>`<p>${tap(p)}</p>`).join('')}</div><div class="row"><button class="btn" id="rd">Odtwórz tekst</button><button class="btn" id="tr">Pokaż tłumaczenie</button></div><div class="card" id="trbox" hidden>${r.pl.split('\n').map(p=>`<p>${esc(p)}</p>`).join('')}</div><div class="row"><a class="btn primary big" href="#/czytanki/${id}/quiz">Pytania do tekstu</a>${stepBtn()}</div>`;
+  if(sub==='quiz')return run('Pytania do tekstu','czytanki/'+id,shuffle(r.q),(q,box,next)=>choice(box,esc(q[0]),q[2],q[1],next,''),()=>seen('r:'+id));
+  view.innerHTML=head(esc(r.title),r.lvl,up('czytanki'))+`<div class="card reading">${r.en.split('\n').map(p=>`<p>${tap(p)}</p>`).join('')}</div><div class="row"><button class="btn" id="rd">Odtwórz tekst</button><button class="btn" id="tr">Pokaż tłumaczenie</button></div><div class="card" id="trbox" hidden>${r.pl.split('\n').map(p=>`<p>${esc(p)}</p>`).join('')}</div><div class="row"><a class="btn big" href="#/czytanki/${id}/quiz">Pytania do tekstu</a>${endBtn('czytanki')}</div>`;
+  doneOn('r:'+id);
   $('#rd').onclick=()=>speak(r.en.replace(/\n/g,' '));$('#tr').onclick=()=>{$('#trbox').hidden=!$('#trbox').hidden;};
 };
 
@@ -448,9 +452,10 @@ const vCzytanki=(id,sub)=>{
 const spellOut=w=>w.toLowerCase().split('').filter(c=>LETTERSAY[c]).map(c=>(c==='z'&&S.accent==='en-US')?'zee':LETTERSAY[c]).join(', ');
 const vWymowa=(part,nr)=>{
   const key='w:'+[part,nr].filter(Boolean).join('/');
-  if(part){S.seen[key]=1;save();}
   /* w lekcji i po wejściu z jednostki: jeden przycisk dalej / powrotu */
-  const nextBtn=SES?`<div class="acts">${stepBtn()}</div>`:FROM?`<div class="acts"><a class="btn primary big wide" href="#/jednostka/${FROM}">Wróć do jednostki</a></div>`:'';
+  const nextBtn=SES||FROM?`<div class="acts">${endBtn('wymowa').replace('>Gotowe<','>Wróć do jednostki<')}</div>`:`<div class="acts">${endBtn('wymowa')}</div>`;
+  /* doneOn wywołujemy po narysowaniu ekranu */
+  if(part)queueMicrotask(()=>doneOn(key));
   if(part==='zapis'){
     view.innerHTML=head('Jak czytać wymowę','Pod każdym słówkiem jest zapis po polsku. Czytaj go zwyczajnie, jak polskie słowo. Tylko kilka znaków jest innych.',up('wymowa'))+`<ul class="words">${KEYS.map(([k,d,w,p])=>`<li><div>${say(w)}<span><b>${esc(k)}</b> <span class="pr">${esc(w)} = ${esc(p)}</span><br>${esc(d)}</span></div></li>`).join('')}</ul><p class="muted">Zapis jest przybliżony. Najważniejszy jest głos: słuchaj i powtarzaj.</p>${nextBtn}`;return;
   }
@@ -462,7 +467,7 @@ const vWymowa=(part,nr)=>{
   if(part==='dzwieki'){
     const i=Math.min(SOUNDS.length-1,Math.max(0,+nr||0)),s=SOUNDS[i],last=i===SOUNDS.length-1;
     view.innerHTML=head(esc(s[0]),`Dźwięk ${i+1} z ${SOUNDS.length}`,up('wymowa'))+`<div class="card"><p>${esc(s[1])}</p><div class="sounds">${s[2].map(x=>{const [w,p]=x.split('|');return `<button class="btn big" data-say="${esc(w)}">${esc(w)} <span class="pr">${esc(p)}</span></button>`;}).join('')}</div></div>
-    ${nextBtn||`<div class="acts"><a class="btn primary big wide" href="#/${last?'wymowa':'wymowa/dzwieki/'+(i+1)}">${last?'Koniec':'Dalej →'}</a>${i?`<div class="cols"><a class="btn" href="#/wymowa/dzwieki/${i-1}">Poprzedni</a></div>`:''}</div>`}`;return;
+    ${SES||FROM?nextBtn:`<div class="acts"><a data-done class="btn primary big wide" href="#/${last?'wymowa':'wymowa/dzwieki/'+(i+1)}">${last?'Koniec':'Dalej →'}</a>${i?`<div class="cols"><a class="btn" href="#/wymowa/dzwieki/${i-1}">Poprzedni</a></div>`:''}</div>`}`;return;
   }
   if(part==='slowa'){
     view.innerHTML=head('Podobne słowa','Brzmią podobnie, znaczą co innego. Dotknij, żeby posłuchać różnicy.',up('wymowa'))+MINIMAL.map(m=>`<div class="pair2"><button class="btn" data-say="${m[0]}">${m[0]} <span class="pr">${esc(m[1])}</span></button><span>≠</span><button class="btn" data-say="${m[2]}">${m[2]} <span class="pr">${esc(m[3])}</span></button></div>`).join('')+nextBtn;return;
