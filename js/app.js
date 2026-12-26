@@ -127,14 +127,32 @@ function vPowitanie(step=1){
 /* ================= START ================= */
 /* kropki części jednostki: zrobione, bieżąca, reszta */
 const dots=parts=>{const cur=parts.findIndex(x=>!x.done);return `<div class="dots" aria-hidden="true">${parts.map((x,i)=>`<i class="${x.done?'done':i===cur?'cur':''}"></i>`).join('')}</div>`;};
+/* przerwana dziś lekcja: co zostało i od którego miejsca */
+function pausedHero(p){
+  const w=p.w&&p.w.route===p.steps[p.i]?p.w:null,left=p.steps.length-p.i-(w&&w.done?1:0);
+  const title=!left?'Został sam koniec':left===1?'Został 1 krok':(left%10>=2&&left%10<=4&&(left%100<10||left%100>20))?`Zostały ${left} kroki`:`Zostało ${left} kroków`;
+  const at=new Date(p.at).toLocaleTimeString('pl-PL',{hour:'numeric',minute:'2-digit'});
+  const words=w&&w.q&&(w.phase==='learn'?w.learn.length:w.q.length);
+  return `<section class="hero"><small>Lekcja przerwana o ${at}</small><h1>${title}</h1>
+    ${words?`<p>${w.route==='fiszki/due'?'Powtórka':'Słówka'}: ${w.i} z ${words} za Tobą.</p>`:''}<button class="btn warm big wide" id="go">Dokończ lekcję</button></section>
+    <button class="btn wide" id="restart">Zacznij od początku</button>`;
+}
+function resumeLesson(){
+  const p=paused();if(!p)return startLesson();
+  SES={steps:p.steps,i:p.i,w:p.w};
+  let h=p.steps[p.i];
+  if(p.w&&p.w.route===h&&p.w.done){if(p.i+1<p.steps.length){SES.i++;SES.w=null;h=p.steps[SES.i];}else h='koniec';}
+  location.hash='#/'+h;
+}
 const vStart=()=>{
   if(firstRun())return vPowitanie();
   const u=currentUnit(),due=dueWords().length,n=S.days[today()]||0,st=streak();
-  view.innerHTML=`<section class="hero"><small>${new Date().toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'})}</small>
+  const p=paused();
+  view.innerHTML=(p?pausedHero(p):`<section class="hero"><small>${new Date().toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'})}</small>
     <h1>Dzień dobry!</h1>
     <p>${u?`Dziś: jednostka ${u.n}, „${esc(u.title)}”, ${partText(u)}.`:'Wszystkie jednostki za Tobą. Zostają powtórki.'}</p>${u?dots(unitParts(u)):''}
     <button class="btn warm big wide" id="go">Dzisiejsza lekcja</button>
-    <p class="mini">${n>=S.goal?'Cel na dziś zrobiony.':`Cel na dziś: ${Math.min(n,S.goal)} z ${S.goal} kroków.`}</p></section>
+    <p class="mini">${n>=S.goal?'Cel na dziś zrobiony.':`Cel na dziś: ${Math.min(n,S.goal)} z ${S.goal} kroków.`}</p></section>`)+`
   <section class="stats">
     <div><b>${st}</b><span>${st===1?'dzień nauki z rzędu':'dni nauki z rzędu'}</span></div>
     <div><b>${Object.keys(S.srs).length}</b><span>poznanych słówek</span></div>
@@ -142,7 +160,8 @@ const vStart=()=>{
   ${backupDue()?'<section class="card remind"><p>Warto co jakiś czas zapisać kopię postępów, żeby nic nie przepadło.</p><button class="btn wide" id="bk">Zapisz kopię</button></section>':''}
   <div class="list">${tile('#/sciezka','Cała ścieżka',UNITS.length+' jednostek od zera do B1')}${tile('#/wymowa','Wymowa','alfabet, trudne dźwięki')}</div>
   ${storageOk?'':'<p class="note">Przeglądarka nie pozwala zapisać postępów.</p>'}`;
-  $('#go').onclick=startLesson;
+  $('#go').onclick=p?resumeLesson:startLesson;
+  const re=$('#restart');if(re)re.onclick=startLesson;
   const bk=$('#bk');if(bk)bk.onclick=()=>{backup();$('.remind').remove();toast('Kopia zapisana w pobranych plikach.');};
 };
 
