@@ -193,8 +193,9 @@ const vSlowka=id=>{
 
 /* ---------- fiszki ---------- */
 /* długie hasło dostaje mniejszą czcionkę, żeby zmieściło się w karcie */
-const fit=()=>$$('.flash .en,.flash .ans',view).forEach(e=>{e.style.fontSize='';
-  for(let px=parseFloat(getComputedStyle(e).fontSize);e.scrollWidth>e.clientWidth&&px>16;)e.style.fontSize=--px+'px';});
+const fit=()=>$$('.flash .en,.flash .ans',view).forEach(e=>{e.style.fontSize='';e.style.overflowWrap='normal'; /* bez łamania, żeby było widać, że wystaje */
+  for(let px=parseFloat(getComputedStyle(e).fontSize);e.scrollWidth>e.clientWidth&&px>16;)e.style.fontSize=--px+'px';
+  e.style.overflowWrap='';});
 const vFiszki=(src='due')=>{
   let learn=[],q;
   if(src==='due')q=shuffle(dueWords()).slice(0,15);
