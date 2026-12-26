@@ -525,7 +525,7 @@ const vUstawienia=()=>{
   $('#test').onclick=()=>speak('Hello! How are you today?');
   $('#exp').onclick=backup;
   $('#imp').onchange=e=>{const f=e.target.files[0];if(!f)return;e.target.value='';f.text().then(t=>{const c=readBackup(t);if(!c)return toast('To nie jest kopia postępów.');S=c;save();toast('Wczytano.');setTimeout(()=>location.reload(),600);});};
-  $('#rst').onclick=()=>{if(confirm('Na pewno skasować wszystkie postępy tego profilu?')){S=structuredClone(DEFAULT);save();location.hash='#/start';location.reload();}};
+  $('#rst').onclick=()=>{if(confirm('Na pewno skasować wszystkie postępy?')){S=structuredClone(DEFAULT);save();location.hash='#/start';location.reload();}};
 };
 
 /* ================= ROUTER, PODPOWIEDŹ SŁOWA ================= */
