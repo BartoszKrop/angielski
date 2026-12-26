@@ -408,7 +408,9 @@ const vCwicz=(kind,deck)=>{
       $('#a1').focus();
       $('#a1').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#a2').focus();}};
       $('#a2').onkeydown=e=>{if(e.key==='Enter'&&!$('#ck').disabled){e.preventDefault();$('#ck').click();}};
-      $('#ck').onclick=()=>{$('#ck').disabled=true;const ok1=v[2].split('/').map(x=>x.trim()).includes(fold($('#a1').value.trim())),ok2=v[3].split('/').map(x=>x.trim()).includes(fold($('#a2').value.trim()));
+      $('#ck').onclick=()=>{$('#ck').disabled=true;/* przy dwóch formach (was / were) przyjmujemy jedną albo obie: ukośnik, przecinek, spacja */
+        const good=(typed,forms)=>{const ok=forms.split('/').map(x=>x.trim()),t=fold(typed).split(/[\s,\/]+/).filter(Boolean);return t.length>0&&t.every(x=>ok.includes(x));};
+        const ok1=good($('#a1').value,v[2]),ok2=good($('#a2').value,v[3]);
         after(box,ok1&&ok2,`<p class="model">${esc(v[0])} – ${esc(v[2])} – ${esc(v[3])}</p>`,next);};
     });
   }else go('cwicz');
