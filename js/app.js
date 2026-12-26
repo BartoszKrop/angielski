@@ -17,6 +17,10 @@ const plural=n=>n===1?'słówko':(n%10>=2&&n%10<=4&&(n%100<10||n%100>20))?'słó
 
 /* ---------- lekcja dnia: kroki prowadzone jeden po drugim ---------- */
 let SES=null;
+/* przerwana lekcja: kroki i miejsce w kroku leżą w S.ses, ważne do końca dnia */
+const keep=()=>{if(SES){S.ses={day:today(),at:Date.now(),steps:SES.steps,i:SES.i,w:SES.w||null};save();}};
+const paused=()=>S.ses&&S.ses.day===today()&&Array.isArray(S.ses.steps)&&S.ses.steps[S.ses.i]?S.ses:null;
+const here=()=>location.hash.replace(/^#\/?/,'');
 const nextHref=()=>SES?(SES.i+1<SES.steps.length?SES.steps[SES.i+1]:'koniec'):null;
 const stepBtn=()=>{const n=nextHref();return n?`<a class="btn primary big" href="#/${n}">Dalej →</a>`:'';};
 /* @@CZESCI: stała lista części jednostki; następna jednostka zaczyna się po przejściu wszystkich.
@@ -49,15 +53,16 @@ function startLesson(){
   if(fresh)steps.push('fiszki/unit:'+u.id,'cwicz/dzis');else if(extraWords().length)steps.push('fiszki/extra','cwicz/dzis');
   if(u)unitParts(u).slice(1).filter(x=>!x.done&&!(x.afterWords&&fresh)).slice(0,fresh?1:2).forEach(x=>steps.push(x.href));
   if(!steps.length)steps.push('tlumacz/mix');
-  SES={steps,i:0};location.hash='#/'+steps[0];
+  SES={steps,i:0};keep();location.hash='#/'+steps[0];
 }
 function finish(title,msg,back){
   const n=nextHref();
+  if(SES){SES.w={route:here(),done:[title,msg,back]};keep();}
   view.innerHTML=head(title,'',up(back||'start'))+`<div class="card center"><p class="big">${msg}</p><div class="row center">${n?stepBtn():`<a class="btn primary big" href="#/${FROM?'jednostka/'+FROM:'start'}">${FROM?'Wróć do jednostki':'Na start'}</a>${back?`<a class="btn big" href="#/${back}">Jeszcze raz</a>`:''}`}</div></div>`;
 }
 const vKoniec=()=>{
   if(SES){S.met[today()]=1;save();} /* skończona lekcja zalicza dzień */
-  SES=null;
+  SES=null;delete S.ses;save();
   const n=S.days[today()]||0;
   view.innerHTML=head('Lekcja skończona','','start')+`<div class="card center"><p class="big">Dobra robota. Na dziś wystarczy, ale możesz zrobić więcej.</p><p class="muted">Dzisiaj: ${n} z ${S.goal} kroków.</p>
   <div class="row center"><a class="btn primary big" href="#/start">Na start</a><a class="btn big" href="#/cwicz">Dodatkowe ćwiczenia</a></div></div>`;};
@@ -180,10 +185,15 @@ const vFiszki=(src='due')=>{
   else if(src.startsWith('unit:')){const u=UNITS.find(x=>x.id===src.slice(5));learn=newWords(u.deck).slice(0,S.newN);q=[];}
   else if(src==='new'||src==='extra'){learn=(src==='extra'?extraWords():newWords('all')).slice(0,S.newN);q=[];}
   else q=shuffle(deckWords(src)).sort((a,b)=>(S.srs[a.id]?.due||0)-(S.srs[b.id]?.due||0)).slice(0,20);
+  const mine=SES&&SES.steps[SES.i]===here(),old=mine&&SES.w&&SES.w.route===here()&&SES.w.q?SES.w:null;
+  const byId=a=>a.map(id=>BY_ID[id]).filter(Boolean);
+  if(old){learn=byId(old.learn);q=byId(old.q);}
   if(!learn.length&&!q.length)return finish('Nic na teraz','Nie ma tu nic do ćwiczenia.',src==='due'?'powtorki':'slowka');
   const list=src==='due'?'powtorki':src.startsWith('unit:')||src==='new'||src==='extra'?'slowka':'slowka/'+src;
   let i=0,shown=false,phase=learn.length?'learn':'test',total=0;
   if(phase==='test')total=q.length;
+  if(old){i=old.i;phase=old.phase;total=old.total;}
+  const mark=()=>{if(!mine||!SES)return;SES.w={route:here(),phase,i,total,learn:learn.map(w=>w.id),q:q.map(w=>w.id)};keep();};
   /* słówko dobrze znane (przerwa ponad 6 dni) wraca od strony polskiej: trzeba je samemu powiedzieć */
   const rev=w=>S.rev||(phase==='test'&&(S.srs[w.id]?.ivl||0)>6);
   const sideA=w=>rev(w)?esc(w.pl):`${esc(w.en)} ${say(w.en)}${pr(w)}`;
@@ -191,13 +201,13 @@ const vFiszki=(src='due')=>{
   const draw=()=>{
     if(phase==='learn'){
       if(i>=learn.length){phase='test';S.fresh=learn.map(w=>w.id);save();q=shuffle(learn);total=q.length;i=0;shown=false;return draw();}
-      const w=learn[i];
+      const w=learn[i];mark();
       view.innerHTML=head('Poznajemy nowe słówka',`${i+1} z ${learn.length}`,up('sciezka'))+`<div class="flash open">${pic(w)}<div class="en">${esc(w.en)} ${say(w.en)}</div>${pr(w)}<hr><div class="ans">${esc(w.pl)}</div>${w.forms?`<em>formy: ${esc(w.forms)}</em>`:''}${w.ex?`<p class="exq">${tap(w.ex.replace(/[\[\]]/g,''))} ${say(w.ex)}</p><p class="muted">${esc(w.expl)}</p>`:''}</div>
       <div class="row"><button class="btn primary big wide" id="nx">${i+1<learn.length?'Dalej':'Sprawdźmy, co zostało w głowie'}</button></div>`;
       $('#nx').onclick=()=>{i++;draw();};setTimeout(()=>speak(w.en),250);return;
     }
     if(i>=q.length)return finish('Sesja skończona',`${total} ${plural(total)} przećwiczone.`,list);
-    const w=q[i];
+    const w=q[i];mark();
     view.innerHTML=head('Fiszki',`${i+1} z ${q.length}`,up(list))+`
     <div class="flash ${shown?'open':''}" id="flash" tabindex="0">${shown||rev(w)?pic(w):''}<div class="en">${sideA(w)}</div>
     ${shown?`<hr>${back(w)}`:`<p class="muted">${rev(w)?'Powiedz to po angielsku, potem sprawdź.':'Dotknij karty, żeby zobaczyć odpowiedź.'}</p>`}</div>
@@ -511,16 +521,19 @@ function route(){
   if(!ME)return;
   const h=(location.hash.replace(/^#\/?/,'')||'start');
   const [name,...args]=h.split('/');
-  if(SES){const j=SES.steps.indexOf(h);if(j>=0)SES.i=j;else if(name!=='koniec'&&!h.startsWith(SES.steps[SES.i]+'/'))SES=null;}
+  if(SES){const j=SES.steps.indexOf(h);if(j>=0){if(j!==SES.i)SES.w=null;SES.i=j;keep();}else if(name!=='koniec'&&!h.startsWith(SES.steps[SES.i]+'/'))SES=null;}
   document.body.classList.remove('intro');($('#pop')).hidden=true;if('speechSynthesis' in window)speechSynthesis.cancel();
   if(name==='jednostka')FROM=args[0];
   else if(['start','sciezka','powtorki','wiecej','koniec'].includes(name)||(!args.length&&['slowka','cwicz','tlumacz','gram','dialogi','czytanki'].includes(name)))FROM=null;
-  (ROUTES[name]||vStart)(...args);
+  const done=SES&&SES.w&&SES.w.route===h&&SES.w.done;
+  if(done)finish(...done);else (ROUTES[name]||vStart)(...args);
   const top={start:'start',koniec:'start',sciezka:'sciezka',jednostka:'sciezka',powtorki:'powtorki'}[name]||(h==='fiszki/due'?'powtorki':FROM?'sciezka':'wiecej');
   $$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.id===top));
   window.scrollTo(0,0);updateChrome();
 }
 window.addEventListener('hashchange',route);
+/* po odświeżeniu w środku lekcji wracamy do tego samego kroku */
+{const p=paused(),h=here();if(p&&(p.steps[p.i]===h||h.startsWith(p.steps[p.i]+'/')||h==='koniec'&&p.i===p.steps.length-1))SES={steps:p.steps,i:p.i,w:p.w};}
 if(ME){route();if(!location.hash)location.hash='#/start';}
 document.addEventListener('click',e=>{
   const sp=e.target.closest('[data-spell]');if(sp){speak(spellOut(sp.dataset.spell),true);return;}
