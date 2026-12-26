@@ -133,8 +133,12 @@ function indexWord(w){
   [...w.ex.matchAll(/\[([^\]]+)\]/g)].forEach(m=>{if(!m[1].includes(' ')&&!MINI[fold(m[1])])add(m[1]);});
 }
 WORDS.forEach(indexWord);
-const tap=text=>esc(text).replace(/[A-Za-z]+(?:'[a-z]+)?/g,w=>`<span class="w" data-w="${w}">${w}</span>`).replace(/&<span class="w" data-w="(\w+)">\w+<\/span>;/g,'&$1;');
+/* skróty z apostrofem: pełna forma i znaczenie */
+const SHORT=Object.fromEntries(`i'm=I am = jestem|you're=you are = jesteś, jesteście|he's=he is / he has = on jest, on ma|she's=she is / she has = ona jest, ona ma|it's=it is = to jest|we're=we are = jesteśmy|they're=they are = oni są|isn't=is not = nie jest|aren't=are not = nie jesteś, nie są|wasn't=was not = nie był, nie była|weren't=were not = nie byli|don't=do not = nie (przeczenie)|doesn't=does not = nie (przeczenie: he, she, it)|didn't=did not = nie (przeczenie w przeszłości)|can't=cannot = nie mogę, nie umiem|won't=will not = nie będzie|haven't=have not = nie (przeczenie z „have”)|hasn't=has not = nie (przeczenie z „has”)|i'd=I would = chętnie, poproszę|you'd=you would = byś, byście|i'll=I will = zaraz to zrobię, będę|you'll=you will = będziesz|he'll=he will = on będzie|she'll=she will = ona będzie|it'll=it will = to będzie|we'll=we will = będziemy|they'll=they will = oni będą|i've=I have = mam|you've=you have = masz, macie|we've=we have = mamy|let's=let us = zróbmy coś razem|there's=there is = jest (gdzieś)|that's=that is = to jest|what's=what is = co to jest, jaki jest|where's=where is = gdzie jest|who's=who is = kto jest|mustn't=must not = nie wolno|shouldn't=should not = nie należy|couldn't=could not = nie dało się|wouldn't=would not = nie (przeczenie z „would”)|o'clock=godzina (pełna): five o'clock = piąta`.split('|').map(x=>{const i=x.indexOf('=');return [x.slice(0,i),x.slice(i+1)];}));
+/* słowa wyznaczamy w surowym tekście, a znaki na encje zamieniamy dopiero potem */
+const tap=text=>String(text).split(/([A-Za-z]+(?:['’][A-Za-z]+)?)/).map((p,i)=>i%2?`<span class="w" data-w="${esc(p)}">${esc(p)}</span>`:esc(p)).join('');
 function lookup(form){
+  const short=SHORT[fold(form)];if(short)return {mini:short};
   const f=fold(form).replace(/'s$/,'');
   const stems=[f,f.replace(/ies$/,'y'),f.replace(/es$/,''),f.replace(/s$/,''),f.replace(/ed$/,''),f.replace(/ed$/,'e'),f.replace(/(.)\1ed$/,'$1'),f.replace(/ing$/,''),f.replace(/ing$/,'e'),f.replace(/(.)\1ing$/,'$1'),f.replace(/ly$/,''),f.replace(/er$/,''),f.replace(/est$/,'')];
   for(const s of stems){if(s.length>1&&INDEX[s])return {w:INDEX[s]};if(MINI[s])return {mini:MINI[s],s};}
