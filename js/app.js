@@ -65,6 +65,11 @@ function backup(){
   S.backupAt=Date.now();S.remindDay=null;save();
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='angielski-'+today()+'.json';a.click();
 }
+/* kopia z tej apki ma słownik srs i słownik days; inny plik nie może nadpisać postępów */
+function readBackup(t){
+  const obj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+  try{const d=JSON.parse(t);return obj(d)&&obj(d.srs)&&obj(d.days)?Object.assign(structuredClone(DEFAULT),d):null;}catch(e){return null;}
+}
 function backupDue(){
   if(!Object.keys(S.srs).length)return false;
   if(S.remindDay===today())return true;
@@ -493,7 +498,7 @@ const vUstawienia=()=>{
   bind('pron',t=>S.showPron=t.checked);bind('rev',t=>S.rev=t.checked);
   $('#test').onclick=()=>speak('Hello! How are you today?');
   $('#exp').onclick=backup;
-  $('#imp').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{S=Object.assign(structuredClone(DEFAULT),JSON.parse(t));save();toast('Wczytano.');setTimeout(()=>location.reload(),600);}catch(x){toast('To nie jest kopia postępów.');}});};
+  $('#imp').onchange=e=>{const f=e.target.files[0];if(!f)return;e.target.value='';f.text().then(t=>{const c=readBackup(t);if(!c)return toast('To nie jest kopia postępów.');S=c;save();toast('Wczytano.');setTimeout(()=>location.reload(),600);});};
   $('#rst').onclick=()=>{if(confirm('Na pewno skasować wszystkie postępy tego profilu?')){S=structuredClone(DEFAULT);save();location.hash='#/start';location.reload();}};
 };
 
