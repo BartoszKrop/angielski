@@ -406,6 +406,8 @@ const vCwicz=(kind,deck)=>{
     run('Czasowniki nieregularne','cwicz',items,(v,box,next)=>{
       box.innerHTML=`<p class="big">${esc(v[0])} <span class="muted">(${esc(v[1])})</span></p><label>Czas przeszły<input id="a1" autocapitalize="none" autocomplete="off"></label><label>Trzecia forma (have ___)<input id="a2" autocapitalize="none" autocomplete="off"></label><div class="acts"><button class="btn primary big wide" id="ck">Sprawdź</button></div>`;
       $('#a1').focus();
+      $('#a1').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#a2').focus();}};
+      $('#a2').onkeydown=e=>{if(e.key==='Enter'&&!$('#ck').disabled){e.preventDefault();$('#ck').click();}};
       $('#ck').onclick=()=>{$('#ck').disabled=true;const ok1=v[2].split('/').map(x=>x.trim()).includes(fold($('#a1').value.trim())),ok2=v[3].split('/').map(x=>x.trim()).includes(fold($('#a2').value.trim()));
         after(box,ok1&&ok2,`<p class="model">${esc(v[0])} – ${esc(v[2])} – ${esc(v[3])}</p>`,next);};
     });
