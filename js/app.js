@@ -174,7 +174,8 @@ const vSlowka=id=>{
   if(id){
     const d=id==='my'?{name:'Moje słówka'}:deckInfo(id);if(!d)return go('slowka');
     const ws=deckWords(id);
-    view.innerHTML=head(esc(d.name),ws.length+' '+plural(ws.length),up('slowka'))+`<div class="acts"><a class="btn primary big wide" href="#/fiszki/${id}">Fiszki</a><div class="cols"><a class="btn" href="#/cwicz/luki/${id}">Luki</a><a class="btn" href="#/cwicz/pary/${id}">Pary</a><a class="btn" href="#/cwicz/pisz/${id}">Pisanie</a></div></div><ul class="words">${ws.map(wordRow).join('')||'<li>Pusto. Oznacz słówko gwiazdką.</li>'}</ul>`;
+    if(id==='my'&&!ws.length){view.innerHTML=head(esc(d.name),'',up('slowka'))+`<div class="card"><p>Nie ma tu jeszcze żadnych słówek.</p><p>Żeby dodać słówko, stuknij gwiazdkę ★ obok niego na liście słówek albo w dymku po dotknięciu słowa w tekście.</p></div><a class="btn primary big wide" href="#/slowka">Wszystkie słówka</a>`;return;}
+    view.innerHTML=head(esc(d.name),ws.length+' '+plural(ws.length),up('slowka'))+`<div class="acts"><a class="btn primary big wide" href="#/fiszki/${id}">Fiszki</a><div class="cols"><a class="btn" href="#/cwicz/luki/${id}">Luki</a><a class="btn" href="#/cwicz/pary/${id}">Pary</a><a class="btn" href="#/cwicz/pisz/${id}">Pisanie</a></div></div><ul class="words">${ws.map(wordRow).join('')}</ul>`;
     return;
   }
   view.innerHTML=head('Słówka','Fiszki powtarzają się w odpowiednich odstępach czasu, żeby zostały w głowie.','wiecej')+
@@ -234,6 +235,7 @@ const vFiszki=(src='due')=>{
 function run(title,back,items,render,done){
   /* pomyłka wraca raz na końcu; wynik liczy pierwszą próbę */
   items=[...items];const n=items.length;let i=0,pts=0;
+  if(!n)return finish('Nic na teraz','Nie ma tu nic do ćwiczenia.',back,false);
   const next=ok=>{if(i<n){pts+=ok?1:0;if(!ok)items.push(items[i]);}track(1);i++;step();};
   const step=()=>{
     if(i>=items.length){if(done)done();return finish('Gotowe',pts===n?'Wszystko dobrze!':`Dobrze za pierwszym razem: ${pts} z ${n}.`,back);}
@@ -379,6 +381,7 @@ const vCwicz=(kind,deck)=>{
   }else if(kind==='pary'){
     const items=shuffle(ws).slice(0,6);let a=null,done=0,errs=0;
     const L=shuffle(items),R=shuffle(items);
+    if(!items.length)return finish('Nic na teraz','Nie ma tu nic do ćwiczenia.','cwicz',false);
     view.innerHTML=head('Pary','Połącz angielskie słowo z polskim.','cwicz')+`<div class="pairs"><div>${L.map(w=>`<button class="btn pr1" data-l="${esc(w.id)}">${esc(w.en)}</button>`).join('')}</div><div>${R.map(w=>`<button class="btn pr2" data-r="${esc(w.id)}">${esc(w.pl)}</button>`).join('')}</div></div>`;
     /* można zacząć od dowolnej kolumny; drugie dotknięcie w tej samej zmienia wybór */
     $$('.pairs .btn').forEach(b=>b.onclick=()=>{if(b.disabled)return;
