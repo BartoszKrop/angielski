@@ -55,7 +55,9 @@ function finish(title,msg,back){
   const n=nextHref();
   view.innerHTML=head(title,'',up(back||'start'))+`<div class="card center"><p class="big">${msg}</p><div class="row center">${n?stepBtn():`<a class="btn primary big" href="#/${FROM?'jednostka/'+FROM:'start'}">${FROM?'Wróć do jednostki':'Na start'}</a>${back?`<a class="btn big" href="#/${back}">Jeszcze raz</a>`:''}`}</div></div>`;
 }
-const vKoniec=()=>{SES=null;
+const vKoniec=()=>{
+  if(SES){S.met[today()]=1;save();} /* skończona lekcja zalicza dzień */
+  SES=null;
   const n=S.days[today()]||0;
   view.innerHTML=head('Lekcja skończona','','start')+`<div class="card center"><p class="big">Dobra robota. Na dziś wystarczy, ale możesz zrobić więcej.</p><p class="muted">Dzisiaj: ${n} z ${S.goal} kroków.</p>
   <div class="row center"><a class="btn primary big" href="#/start">Na start</a><a class="btn big" href="#/cwicz">Dodatkowe ćwiczenia</a></div></div>`;};
