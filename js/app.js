@@ -216,7 +216,7 @@ const vFiszki=(src='due')=>{
       <div class="row"><button class="btn primary big wide" id="nx">${i+1<learn.length?'Dalej':'Sprawdźmy, co zostało w głowie'}</button></div>`;
       fit();$('#nx').onclick=()=>{i++;draw();};setTimeout(()=>speak(w.en),250);return;
     }
-    if(i>=q.length)return finish('Sesja skończona',`${total} ${plural(total)} przećwiczone.`,list);
+    if(i>=q.length)return finish('Sesja skończona',`Przećwiczone słówka: ${total}.`,list);
     const w=q[i];mark();
     view.innerHTML=head('Fiszki',`${i+1} z ${q.length}`,up(list))+`
     <div class="flash ${shown?'open':''}" id="flash" tabindex="0">${shown||rev(w)?pic(w):''}<div class="en">${sideA(w)}</div>
