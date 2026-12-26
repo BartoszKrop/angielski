@@ -376,9 +376,11 @@ const vCwicz=(kind,deck)=>{
     const items=shuffle(ws).slice(0,6);let a=null,done=0,errs=0;
     const L=shuffle(items),R=shuffle(items);
     view.innerHTML=head('Pary','Połącz angielskie słowo z polskim.','cwicz')+`<div class="pairs"><div>${L.map(w=>`<button class="btn pr1" data-l="${esc(w.id)}">${esc(w.en)}</button>`).join('')}</div><div>${R.map(w=>`<button class="btn pr2" data-r="${esc(w.id)}">${esc(w.pl)}</button>`).join('')}</div></div>`;
-    $$('[data-l]').forEach(b=>b.onclick=()=>{if(b.disabled)return;$$('[data-l]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');a=b;speak(BY_ID[b.dataset.l].en);});
-    $$('[data-r]').forEach(b=>b.onclick=()=>{if(!a||b.disabled)return;
-      if(a.dataset.l===b.dataset.r){a.disabled=b.disabled=true;a.classList.add('right');b.classList.add('right');a.classList.remove('sel');a=null;track(1);
+    /* można zacząć od dowolnej kolumny; drugie dotknięcie w tej samej zmienia wybór */
+    $$('.pairs .btn').forEach(b=>b.onclick=()=>{if(b.disabled)return;
+      const en=b.dataset.l;if(en)speak(BY_ID[en].en);
+      if(!a||!!a.dataset.l===!!en){if(a)a.classList.remove('sel');b.classList.add('sel');a=b;return;}
+      if((a.dataset.l||a.dataset.r)===(en||b.dataset.r)){a.disabled=b.disabled=true;a.classList.add('right');b.classList.add('right');a.classList.remove('sel');a=null;track(1);
         if(++done===items.length)setTimeout(()=>finish('Gotowe',errs?`Pomyłek: ${errs}.`:'Bez pomyłek!','cwicz'),500);}
       else{errs++;b.classList.add('wrongo');setTimeout(()=>b.classList.remove('wrongo'),500);}});
   }else if(kind==='rozmowa'){
