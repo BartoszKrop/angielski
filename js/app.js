@@ -3,7 +3,6 @@ const view=$('#view');
 const ic=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
 const NAV=[['start','Start','M3 11l9-8 9 8v10h-6v-6H9v6H3z'],['sciezka','Ścieżka','M5 21V4h11l-1.5 4L16 12H5'],['powtorki','Powtórki','M5 9a7 7 0 0112-3l2 2m0-4v4h-4M19 15a7 7 0 01-12 3l-2-2m0 4v-4h4'],['wiecej','Więcej','M4 6h16M4 12h16M4 18h16']];
 $('#nav').innerHTML=NAV.map(([id,n,d])=>`<a href="#/${id}" data-id="${id}">${ic(d)}<span>${n}</span></a>`).join('');
-window.updateChrome=()=>{const n=S.days[today()]||0;$('#todayN').textContent=Math.min(n,S.goal)+' z '+S.goal;$('#goalbar').style.width=Math.min(100,n/S.goal*100)+'%';};
 /* „wróć” z ekranu z materiałem: w trakcie lekcji na start, po wejściu z jednostki do jednostki */
 let FROM=null;
 const up=back=>SES?'start':FROM?'jednostka/'+FROM:back;
@@ -74,8 +73,8 @@ function finish(title,msg,back,again=true){
 const vKoniec=()=>{
   if(SES){S.met[today()]=1;save();} /* skończona lekcja zalicza dzień */
   SES=null;delete S.ses;save();
-  const n=S.days[today()]||0;
-  view.innerHTML=head('Lekcja skończona','','start')+`<div class="card center"><p class="big">Dobra robota. Na dziś wystarczy, ale możesz zrobić więcej.</p><p class="muted">Dzisiaj: ${n} z ${S.goal} kroków.</p>
+  const st=streak();
+  view.innerHTML=head('Lekcja zrobiona','','start')+`<div class="card center"><div class="tick" aria-hidden="true">${ic('M5 12l5 5 9-10')}</div><p class="big">Dobra robota. Na dziś wystarczy, ale możesz zrobić więcej.</p>${st?`<p class="muted">Dni nauki z rzędu: ${st}.</p>`:''}
   <div class="row center"><a class="btn primary big" href="#/start">Na start</a><a class="btn big" href="#/cwicz">Dodatkowe ćwiczenia</a></div></div>`;};
 
 /* @@KOPIA: łagodne przypomnienie o kopii postępów raz na 2 tygodnie */
@@ -146,13 +145,13 @@ function resumeLesson(){
 }
 const vStart=()=>{
   if(firstRun())return vPowitanie();
-  const u=currentUnit(),due=dueWords().length,n=S.days[today()]||0,st=streak();
+  const u=currentUnit(),due=dueWords().length,st=streak();
   const p=paused();
   view.innerHTML=(p?pausedHero(p):`<section class="hero"><small>${new Date().toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'})}</small>
     <h1>Dzień dobry!</h1>
     <p>${u?`Dziś: jednostka ${u.n}, „${esc(u.title)}”, ${partText(u)}.`:'Wszystkie jednostki za Tobą. Zostają powtórki.'}</p>${u?dots(unitParts(u)):''}
     <button class="btn warm big wide" id="go">Dzisiejsza lekcja</button>
-    <p class="mini">${n>=S.goal?'Cel na dziś zrobiony.':`Cel na dziś: ${Math.min(n,S.goal)} z ${S.goal} kroków.`}</p></section>`)+`
+    ${S.met[today()]?'<p class="mini">Dzisiejsza lekcja zrobiona.</p>':''}</section>`)+`
   <section class="stats">
     <div><b>${st}</b><span>${st===1?'dzień nauki z rzędu':'dni nauki z rzędu'}</span></div>
     <div><b>${Object.keys(S.srs).length}</b><span>poznanych słówek</span></div>
@@ -553,7 +552,6 @@ const vUstawienia=()=>{
   const sel=(id,opts,cur)=>`<select id="${id}">${opts.map(([v,n])=>`<option value="${v}" ${String(v)===String(cur)?'selected':''}>${n}</option>`).join('')}</select>`;
   view.innerHTML=head('Ustawienia','','wiecej')+`<div class="card form">
   <label>Rozmiar tekstu${sel('fs',[[0,'Mały'],[1,'Średni'],[2,'Duży'],[3,'Bardzo duży']],S.fs)}</label>
-  <label>Cel na dzień (kroków)${sel('goal',[10,15,20,30,40].map(n=>[n,n]),S.goal)}</label>
   <label>Nowych słówek w lekcji${sel('newN',[4,6,8,10].map(n=>[n,n]),S.newN)}</label>
   <label>Akcent${sel('accent',[['en-US','amerykański'],['en-GB','brytyjski']],S.accent)}</label>
   <label>Szybkość głosu${sel('rate',[[0.7,'Bardzo wolno'],[0.85,'Wolno'],[1,'Normalnie']],S.rate)}</label>
@@ -562,7 +560,7 @@ const vUstawienia=()=>{
   <div class="row"><button class="btn" id="test">Sprawdź głos</button></div></div>${HOWTO}
   <div class="card"><h2>Postępy</h2><div class="row"><button class="btn" id="exp">Zapisz kopię postępów</button><label class="btn">Wczytaj kopię<input type="file" id="imp" accept=".json" hidden></label><button class="btn danger" id="rst">Zacznij od zera</button></div></div>`;
   const bind=(id,fn)=>{$('#'+id).onchange=e=>{fn(e.target);save();};};
-  bind('fs',t=>{S.fs=+t.value;applyFs();});bind('goal',t=>{S.goal=+t.value;updateChrome();});bind('newN',t=>S.newN=+t.value);bind('accent',t=>S.accent=t.value);bind('rate',t=>S.rate=+t.value);
+  bind('fs',t=>{S.fs=+t.value;applyFs();});bind('newN',t=>S.newN=+t.value);bind('accent',t=>S.accent=t.value);bind('rate',t=>S.rate=+t.value);
   bind('pron',t=>S.showPron=t.checked);bind('rev',t=>S.rev=t.checked);
   $('#test').onclick=()=>speak('Hello! How are you today?');
   $('#exp').onclick=backup;
@@ -591,7 +589,7 @@ function route(){
   if(done)finish(...done);else (ROUTES[name]||vStart)(...args);
   const top={start:'start',koniec:'start',sciezka:'sciezka',jednostka:'sciezka',powtorki:'powtorki'}[name]||(h==='fiszki/due'?'powtorki':FROM?'sciezka':'wiecej');
   $$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.id===top));
-  window.scrollTo(0,LISTS.test(h)&&POS[h]||0);updateChrome();
+  window.scrollTo(0,LISTS.test(h)&&POS[h]||0);
 }
 window.addEventListener('hashchange',route);
 /* po odświeżeniu w środku lekcji wracamy do tego samego kroku */

@@ -49,10 +49,9 @@ const dueWords=()=>WORDS.filter(w=>S.srs[w.id]&&S.srs[w.id].due<=Date.now());
 const newWords=(deck='all')=>deckWords(deck).filter(w=>!S.srs[w.id]);
 const learned=deck=>deckWords(deck).filter(w=>S.srs[w.id]&&S.srs[w.id].ivl>=1).length;
 const solid=deck=>deckWords(deck).filter(w=>S.srs[w.id]&&S.srs[w.id].ivl>=3).length;
+/* S.days liczy zadania (potrzebne do przypomnienia o kopii); dzień zalicza dopiero skończona lekcja, S.met */
 function track(n){
-  const d=today();S.days[d]=(S.days[d]||0)+n;
-  const just=(S.days[d]>=S.goal&&!S.met[d]);if(just){S.met[d]=1;}
-  save();if(just)toast('Cel na dziś zrobiony. Dobra robota!');if(window.updateChrome)updateChrome();
+  const d=today();S.days[d]=(S.days[d]||0)+n;save();
 }
 function streak(){let n=0;const d=new Date();if(!S.met[today(d)])d.setDate(d.getDate()-1);while(S.met[today(d)]){n++;d.setDate(d.getDate()-1);}return n;}
 const unitProgress=u=>{const ws=deckWords(u.deck);return ws.length?solid(u.deck)/ws.length:0;};
