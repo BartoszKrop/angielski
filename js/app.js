@@ -161,6 +161,8 @@ const vJednostka=id=>{
 };
 
 /* ================= SŁÓWKA ================= */
+/* szukanie bez ogonków: „zona” znajduje „żona” */
+const plain=s=>fold(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l');
 const starBtn=w=>`<button class="mini star ${S.stars[w.id]?'on':''}" data-star="${esc(w.id)}" aria-label="Zapamiętaj na liście moich słówek">★</button>`;
 const wordRow=w=>`<li><div>${say(w.en)}<span><b>${esc(w.en)}</b> ${pr(w)}${w.forms?` <em>(${esc(w.forms)})</em>`:''}<br>${esc(w.pl)}${w.ex?`<small>${tap(w.ex.replace(/[\[\]]/g,''))}</small>`:''}</span></div>${starBtn(w)}</li>`;
 const vSlowka=id=>{
@@ -174,8 +176,8 @@ const vSlowka=id=>{
   `<div class="acts"><div class="cols"><a class="btn ${dueWords().length?'primary':''}" href="#/fiszki/due">Powtórki (${dueWords().length})</a><a class="btn" href="#/slowka/my">Moje (${deckWords('my').length})</a></div></div>
   <input id="q" class="search" placeholder="Szukaj po polsku lub angielsku…" aria-label="Szukaj"><ul class="words" id="found"></ul>
   <div class="list" id="decks">${VOCAB.map(d=>{const ws=deckWords(d.id);return tile('#/slowka/'+d.id,esc(d.name),`${d.icon} · ${ws.length} ${plural(ws.length)}`,bar(ws.length?solid(d.id)/ws.length:0));}).join('')}</div>`;
-  $('#q').oninput=e=>{const q=fold(e.target.value.trim());$('#decks').hidden=q.length>=2;
-    $('#found').innerHTML=q.length<2?'':WORDS.filter(w=>fold(w.en+' '+w.pl).includes(q)).slice(0,30).map(wordRow).join('')||'<li>Nic nie znaleziono.</li>';};
+  $('#q').oninput=e=>{const q=plain(e.target.value.trim());$('#decks').hidden=q.length>=2;
+    $('#found').innerHTML=q.length<2?'':WORDS.filter(w=>plain(w.en+' '+w.pl).includes(q)).slice(0,30).map(wordRow).join('')||'<li>Nic nie znaleziono.</li>';};
 };
 
 /* ---------- fiszki ---------- */
