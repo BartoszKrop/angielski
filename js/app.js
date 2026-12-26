@@ -261,8 +261,9 @@ function run(title,back,items,render,done){
 }
 function after(box,ok,html,next){
   $$('.acts',box).forEach(x=>x.hidden=true);
-  box.insertAdjacentHTML('beforeend',`<div class="res ${ok?'good':'wrong'}"><p class="verdict">${ok==='typo'?'Dobrze, tylko literówka':ok?'Dobrze!':'Jeszcze nie'}</p>${html||''}<button class="btn primary big wide" id="nx">Dalej</button></div>`);
-  const b=$('#nx');b.onclick=()=>next(ok);b.focus();
+  /* wynik wysuwa się od dołu, pytanie i odpowiedzi stoją w miejscu; przewija się tylko sam panel */
+  box.insertAdjacentHTML('beforeend',`<div class="res sheet ${ok?'good':'wrong'}" role="status"><div class="body"><p class="verdict">${ok==='typo'?'Dobrze, tylko literówka':ok?'Dobrze!':'Jeszcze nie'}</p>${html||''}</div><button class="btn primary big wide" id="nx">Dalej</button></div>`);
+  const b=$('#nx');b.onclick=()=>{next(ok);window.scrollTo(0,0);};b.focus({preventScroll:true});
 }
 function choice(box,prompt,opts,ans,next,extra){
   box.innerHTML=`<p class="prompt">${prompt}</p><div class="opts">${shuffle(opts).map(o=>`<button class="btn opt big" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
