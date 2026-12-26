@@ -66,6 +66,7 @@ function startLesson(){
 }
 function finish(title,msg,back,again=true){
   const n=nextHref();
+  document.body.classList.remove('study');
   if(SES){SES.w={route:here(),done:[title,msg,back]};keep();}
   view.innerHTML=head(title,'',up(back||'start'))+`<div class="card center"><p class="big">${msg}</p><div class="row center">${n?stepBtn():`<a class="btn primary big" href="#/${FROM?'jednostka/'+FROM:'start'}">${FROM?'Wróć do jednostki':'Na start'}</a>${back&&again?`<button class="btn big" id="again">Jeszcze raz</button>`:''}`}</div></div>`;
   const a=$('#again');if(a)a.onclick=route; /* ten sam adres, więc to samo ćwiczenie od nowa */
@@ -215,21 +216,29 @@ const vFiszki=(src='due')=>{
   const rev=w=>S.rev||(phase==='test'&&(S.srs[w.id]?.ivl||0)>6);
   const sideA=w=>rev(w)?esc(w.pl):`${esc(w.en)} ${say(w.en)}${pr(w)}`;
   const back=w=>`<div class="ans">${rev(w)?`${esc(w.en)} ${say(w.en)}${pr(w)}`:esc(w.pl)}</div>${w.forms?`<em>formy: ${esc(w.forms)}</em>`:''}${w.ex?`<p class="exq">${tap(w.ex.replace(/[\[\]]/g,''))} ${say(w.ex)}</p><p class="muted">${esc(w.expl)}</p>`:''}`;
+  /* nauka bez dolnego menu: krzyżyk, pasek postępu i przyciski zawsze w tym samym miejscu */
+  const study=(label,done,n,card,btns)=>{
+    document.body.classList.add('study');
+    view.innerHTML=`<header class="sh"><a class="back x" href="#/${up(list)}" aria-label="Zamknij">${ic('M6 6l12 12M18 6L6 18')}</a>
+      <div class="dots" aria-hidden="true">${Array.from({length:n},(_,k)=>`<i class="${k<done?'done':k===done?'cur':''}"></i>`).join('')}</div><span class="muted">${done+1} z ${n}</span></header>
+      <h1 class="sr">${label}</h1>${card}<div class="dock">${btns}</div>`;
+  };
+  let seenCard=null;
+  const top_=key=>{if(key!==seenCard){seenCard=key;window.scrollTo(0,0);}};
   const draw=()=>{
     if(phase==='learn'){
       if(i>=learn.length){phase='test';S.fresh=learn.map(w=>w.id);save();q=shuffle(learn);total=q.length;i=0;shown=false;return draw();}
       const w=learn[i];mark();
-      view.innerHTML=head('Poznajemy nowe słówka',`${i+1} z ${learn.length}`,up('sciezka'))+`<div class="flash open">${pic(w)}<div class="en">${esc(w.en)} ${say(w.en)}</div>${pr(w)}<hr><div class="ans">${esc(w.pl)}</div>${w.forms?`<em>formy: ${esc(w.forms)}</em>`:''}${w.ex?`<p class="exq">${tap(w.ex.replace(/[\[\]]/g,''))} ${say(w.ex)}</p><p class="muted">${esc(w.expl)}</p>`:''}</div>
-      <div class="row"><button class="btn primary big wide" id="nx">${i+1<learn.length?'Dalej':'Sprawdźmy, co zostało w głowie'}</button></div>`;
-      fit();$('#nx').onclick=()=>{i++;draw();};later(()=>speak(w.en),250);return;
+      study('Poznajemy nowe słówka',i,learn.length,`<div class="flash open">${pic(w)}<div class="en">${esc(w.en)} ${say(w.en)}</div>${pr(w)}<hr><div class="ans">${esc(w.pl)}</div>${w.forms?`<em>formy: ${esc(w.forms)}</em>`:''}${w.ex?`<p class="exq">${tap(w.ex.replace(/[\[\]]/g,''))} ${say(w.ex)}</p><p class="muted">${esc(w.expl)}</p>`:''}</div>`,
+      `<button class="btn primary big wide" id="nx">${i+1<learn.length?'Dalej':'Sprawdźmy, co zostało w głowie'}</button>`);
+      top_('l'+i);fit();$('#nx').onclick=()=>{i++;draw();};later(()=>speak(w.en),250);return;
     }
     if(i>=q.length)return finish('Sesja skończona',`Przećwiczone słówka: ${total}.`,list);
     const w=q[i];mark();
-    view.innerHTML=head('Fiszki',`${i+1} z ${q.length}`,up(list))+`
-    <div class="flash ${shown?'open':''}" id="flash" tabindex="0" ${shown?'':'role="button" aria-label="Pokaż odpowiedź"'}>${shown||rev(w)?pic(w):''}<div class="en">${sideA(w)}</div>
-    ${shown?`<hr>${back(w)}`:`<p class="muted">${rev(w)?'Powiedz to po angielsku, potem sprawdź.':'Dotknij karty, żeby zobaczyć odpowiedź.'}</p>`}</div>
-    ${shown?`<div class="grades"><button class="btn g0 big" data-g="0">Nie wiem</button><button class="btn g2 big" data-g="2">Wiem</button></div>`:`<div class="row"><button class="btn primary big wide" id="rv">Pokaż odpowiedź</button></div>`}`;
-    fit();const rv=$('#rv');if(rv)rv.onclick=()=>{shown=true;draw();};
+    study('Fiszki',i,q.length,`<div class="flash ${shown?'open':''}" id="flash" tabindex="0" ${shown?'':'role="button" aria-label="Pokaż odpowiedź"'}>${shown||rev(w)?pic(w):''}<div class="en">${sideA(w)}</div>
+    ${shown?`<hr>${back(w)}`:`<p class="muted">${rev(w)?'Powiedz to po angielsku, potem sprawdź.':'Dotknij karty, żeby zobaczyć odpowiedź.'}</p>`}</div>`,
+    shown?`<div class="grades"><button class="btn g0 big" data-g="0">Nie wiem</button><button class="btn g2 big" data-g="2">Wiem</button></div>`:`<button class="btn primary big wide" id="rv">Pokaż odpowiedź</button>`);
+    top_('t'+i);fit();const rv=$('#rv');if(rv)rv.onclick=()=>{shown=true;draw();};
     $('#flash').onclick=e=>{if(!e.target.closest('button,.w')&&!shown){shown=true;draw();}};
     $('#flash').onkeydown=e=>{if(e.target===e.currentTarget&&!shown&&(e.key==='Enter'||e.key===' ')){e.preventDefault();shown=true;draw();}};
     $$('[data-g]').forEach(b=>b.onclick=()=>{const g=+b.dataset.g;rate(w.id,g);if(g===0&&q.length<total*2)q.push(w);i++;shown=false;draw();});
@@ -555,7 +564,7 @@ function route(){
   if(LAST&&LAST!==h)POS[LAST]=window.scrollY;
   LAST=h;
   if(SES){const j=SES.steps.indexOf(h);if(j>=0){if(j!==SES.i)SES.w=null;SES.i=j;keep();}else if(name!=='koniec'&&!h.startsWith(SES.steps[SES.i]+'/'))SES=null;}
-  dropWaits();document.body.classList.remove('intro');($('#pop')).hidden=true;if('speechSynthesis' in window)speechSynthesis.cancel();
+  dropWaits();document.body.classList.remove('intro','study');($('#pop')).hidden=true;if('speechSynthesis' in window)speechSynthesis.cancel();
   if(name==='jednostka')FROM=args[0];
   else if(['start','sciezka','powtorki','wiecej','koniec'].includes(name)||(!args.length&&['slowka','cwicz','tlumacz','gram','dialogi','czytanki'].includes(name)))FROM=null;
   const done=SES&&SES.w&&SES.w.route===h&&SES.w.done;

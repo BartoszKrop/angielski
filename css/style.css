@@ -71,6 +71,15 @@ button.icon{border:0;background:#0f6e6e1a;color:var(--acc);width:42px;height:42p
 .form select{margin-top:6px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
+/* nauka na fiszkach: bez menu i górnej belki, przyciski przypięte na dole */
+.study #nav,.study #top{display:none}
+.study main{margin:0 auto;padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+.study #pop{bottom:calc(100px + env(safe-area-inset-bottom))}.study #toast{bottom:calc(108px + env(safe-area-inset-bottom))}
+.sh{display:flex;align-items:center;gap:10px;margin-bottom:10px}.sh .x{flex:none;width:44px;min-height:44px;padding:0;margin:0 0 0 -8px;justify-content:center;color:var(--mut)}.sh .x svg{width:26px;height:26px}
+.sh .dots{flex:1;margin:0;gap:4px}.sh .dots i{min-width:2px}.sh span{flex:none;font-size:.85rem}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);padding:10px 14px calc(14px + env(safe-area-inset-bottom))}
+.dock>*{max-width:732px;margin:0 auto}.dock .btn{min-height:60px}
+
 /* @@CSS-LISTY: karta główna (.hero, .lead) ma cień i jest jedna; reszta to spokojne listy z cienką linią */
 .card{box-shadow:none}.card.lead,.hero,.stop.card{box-shadow:var(--shadow)}
 .lead h2{font-size:1.4rem;margin:2px 0}.lead .btn{margin-top:6px}
